@@ -762,6 +762,65 @@ table.jt td{padding:9px 10px 9px 0;vertical-align:top}table.jt .jtag{margin-top:
 .rrv{display:inline-block;min-width:54px;text-align:center;padding:3px 8px;border-radius:999px;font-weight:600;font-size:12px}
 .rrv.hi{background:#F6E1DA;color:#A4432C}.rrv.mid{background:#F3F1EC;color:var(--ink)}.rrv.lo{background:#EEF2FD;color:#1E44B0}
 table.rr tr.me td{background:rgba(30,68,176,.07)}
+/* ===== brief layer ===== */
+.mut{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.two h3,.sec h3{margin:0 0 8px}
+ul.bl{margin:0;padding-left:18px}ul.bl li{margin:0 0 7px;line-height:1.45}
+.doms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.dom{border:1px solid var(--line,#E8E6E0);border-radius:14px;padding:14px 16px;background:#fff}
+.dom.nt{background:transparent;border-style:dashed}
+.dom h4{margin:0 0 8px;font-size:15px}
+.dom ul{list-style:none;margin:0;padding:0}
+.dom li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;border-top:1px solid #F1EEE8;font-size:13.5px}
+.dom li:first-child{border-top:0}.dom li b{text-align:right}.dom li em{grid-column:1/-1;font-style:normal;color:var(--muted);font-size:12.5px}
+.tcards,.fcards{display:grid;gap:18px;margin-top:14px}
+.tcard,.fcard{border:1px solid var(--line,#E8E6E0);border-radius:16px;padding:18px 20px;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.tchd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
+.tchd .eb{width:100%;margin:0}.tchd h3{margin:0}
+.tst{font-size:12.5px;padding:3px 10px;border-radius:99px;background:#F1EEE8;color:#161616}
+dl.tpl{display:grid;grid-template-columns:200px 1fr;gap:10px 18px;margin:0}
+dl.tpl dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+dl.tpl dd{margin:0;line-height:1.5}
+@media(max-width:700px){dl.tpl{grid-template-columns:1fr}dl.tpl dd{margin-bottom:6px}}
+.tvis{margin-top:10px;max-width:560px}.tvis .ftg{margin-top:14px}
+.trs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.tr1{border:1px solid #F1EEE8;border-radius:12px;padding:10px 12px;break-inside:avoid}
+.read.imp{margin-top:16px}
+.pri{font-size:12px;padding:2px 9px;border-radius:99px;white-space:nowrap;background:#F1EEE8}
+.pri.p-primary{background:#161616;color:#fff}.pri.p-secondary{background:#4F74DB;color:#fff}.pri.p-monitor{background:#DCE3FA;color:#1E44B0}.pri.p-maintain{background:#EEF1EA}.pri.p-insufficient{background:transparent;border:1px dashed #9E9C97}
+ul.evl{margin:6px 0 0;padding-left:16px;font-size:13px}ul.evl li{margin-bottom:2px}
+.cv-meta.bm{margin:6px 0 18px}
+.brief.b2 h3{margin-top:20px}
+table.at.th td{font-size:12.5px}
+@media print{
+ .tcard,.fcard,.dom,.tr1{break-inside:avoid;page-break-inside:avoid}
+ dl.tpl{grid-template-columns:150px 1fr;gap:6px 12px;font-size:12px}
+ .tcard,.fcard{padding:12px 14px}
+ .two{gap:18px}
+ .brief.b2{break-before:page}
+ .brief.b2.first{break-before:auto}
+}
+@media print{
+ main>.sec.nb{break-before:auto!important;page-break-before:auto!important;margin-top:26px!important}
+ .keep{break-inside:avoid;page-break-inside:avoid}
+ .tsp{break-inside:avoid}
+}
+.tsp{border:1px solid #F1EEE8;border-radius:12px;padding:10px 12px}
+@media print{
+ .dom{padding:9px 12px}.dom li{padding:3px 0;font-size:11.5px}.dom li em{font-size:10.5px}.doms{gap:10px}
+ main>.sec.nb:last-of-type{break-inside:avoid}
+ .sec .read.imp{break-inside:avoid}
+}
+@media print{main>.sec.keepsec{break-inside:avoid;page-break-inside:avoid}}
+@media print{main>.sec.nb .tw,main>.sec.nb table{break-inside:auto!important;page-break-inside:auto!important} main>.sec.nb tr{break-inside:avoid}}
+.cv-meta.bm{display:flex;flex-wrap:wrap;gap:10px 28px}
+.cv-meta.bm b{color:#161616;display:block;font-size:16px;font-weight:500}.cv-meta.bm span{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+@media print{table.at.th td,table.at.th th{font-size:10px;padding:4px 5px}}
+@media print{table.at.th .ec{display:none} table.at.th{table-layout:auto;width:100%} table.at.th th{font-size:8.5px;letter-spacing:.04em}}
+@media print{main>.sec.first + .sec.first{break-before:page;page-break-before:always}}
+@media print{.mpin{break-before:page;page-break-before:always}} .mpin .btns{margin:8px 0}
 
 </style>
 <table class="ptab" role="presentation"><thead><tr><td><div class="prh"><img class="plogo" src="data:image/png;base64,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" alt="FootballFit"><span id="phdTxt"></span></div></td></tr></thead>
@@ -820,7 +879,7 @@ table.rr tr.me td{background:rgba(30,68,176,.07)}
 <tfoot><tr><td><div class="pft"></div></td></tr></tfoot></table>
 
 <script>
-const BUILD='Build 78 · 29 Nov 2026';
+const BUILD='Build 82 · 30 Nov 2026';
 const LOGO=document.getElementById('ffLogo').getAttribute('src');
 /* ---------- test battery (FootballFit Results tab) ---------- */
 const M=[
@@ -913,7 +972,7 @@ const TESTS=[
 (()=>{const pos={};TESTS.forEach(([n,ks],i)=>ks.forEach((k,j)=>pos[k]={n,i,j}));
  M.sort((a,b)=>(pos[a.k].i-pos[b.k].i)||(pos[a.k].j-pos[b.k].j));M.forEach(m=>m.t=pos[m.k].n)})();
 const MK={}; M.forEach(m=>MK[m.k]=m);
-const ATH_COLS=['id','name','position','birthdate','age','height_cm','leg_length_cm','weight_kg','injury_hx'];
+const ATH_COLS=['id','name','position','birthdate','age','height_cm','leg_length_cm','weight_kg','injury_hx','next_test_date'];
 // Results tab, sectioned: row 1 = section labels, row 2 = column headings. The VALD blocks use the export headings in export order,
 // so a row of VALD values can be pasted (or typed) straight across.
 const RES_SECTIONS=[
@@ -958,7 +1017,7 @@ const REF_SRC={
  calf_reps:'General active-adult range.',sts_reps:'General active-adult range.',ktw:'General range (about 10 cm or more is typical for unrestricted ankle dorsiflexion).',
  sprint10:'Haugen et al. 2019.',sprint20:'Haugen et al. 2019.',max_vel:'LaLiga match-speed data; EPL fastest about 10.4 m/s.',
 };
-const NORM_SETS={pro:{label:'professional football reference range',short:'Pro'}};
+const NORM_SETS={pro:{label:'reference range',short:'Pro'}};
 
 /* ---------- storage ---------- */
 const KEY='ff-dash-v2';
@@ -1046,6 +1105,7 @@ function rowToTest(r,a){
  v.cmj_ftct=gv('cmj_ftct')??((v.cmj_ft&&v.cmj_ct)?v.cmj_ft/v.cmj_ct:null);
  {const dh=v.dj_edh||v.dj_height;v.dri=(dh&&v.dj&&v.dj_ct)?((dh+v.dj)/100)/(9.81*Math.pow(v.dj_ct/1000,2)):null}
  ['cmj_ei','cmj_ci','cmj_li','slcmj','hop_rsi','iso_ke','iso_calf','iso_ankle_run','nordic','hip_add','hip_abd','calf_reps','sts_reps','ktw'].forEach(k=>{v[k+'_L']=gv(k+'_l');v[k+'_R']=gv(k+'_r')});
+ protoPass(t,a,g,gv);
  return t;
 }
 
@@ -1075,13 +1135,509 @@ function mapExport(r){
  if(r.dj_ct_s!=null&&r.dj_ct_s!==''&&(r.dj_ct==null||r.dj_ct==='')){const s=num(r.dj_ct_s);if(s!=null)r.dj_ct=String(s<5?s*1000:s)}
  if(!r.test_date&&r.date)r.test_date=r.date;return r}
 
+/* ======================================================================
+   BRIEF LAYER 1: protocols, data quality, reference metadata, change
+   ====================================================================== */
+// Where each reference range comes from. type: normative | descriptive | target band | general population
+const RM=(pop,level,device,ver,type,age)=>({pop,level,pos:'All positions',age:age||'Senior (adult)',device,ver,type});
+const REF_META={
+ cmj:RM('Senior professional male soccer, ranges across published studies','Professional','Mixed: force plate and jump mat','Badby et al. 2025; systematic review','descriptive'),
+ cmj_flight:RM('Senior professional male soccer, flight-time method','Professional','Jump mat / flight time','Systematic review','descriptive'),
+ cmj_mrsi:RM('Professional male soccer','Professional','Force plate','McMahon et al. 2022; Badby et al. 2025','descriptive'),
+ cmj_ppbm:RM('Premier League senior male players','Elite','VALD ForceDecks','VALD normative data 2025/26','normative (25th–75th percentile)'),
+ cmj_con_force:RM('English Football League male players','Professional','Force plate','EFL benchmarks 2025','descriptive'),
+ cmj_fzv:RM('Premier League senior male players','Elite','VALD ForceDecks','VALD normative data 2025/26','normative (25th–75th percentile)'),
+ sj:RM('Professional male soccer, published ranges','Professional','Mixed: force plate and jump mat','Literature range','descriptive'),
+ sj_flight:RM('Professional male soccer, flight-time method','Professional','Jump mat / flight time','Literature range','descriptive'),
+ eur:RM('Training band, not a population range','—','CMJ ÷ squat jump on the same device','McGuigan et al. 2006','target band'),
+ dj:RM('Professional male soccer, published ranges','Professional','Force plate / jump mat','Literature range','descriptive'),
+ dj_rsi:RM('Professional male soccer','Professional','Force plate','McMahon et al. 2021','descriptive'),
+ slcmj:RM('Premier League senior male players','Elite','VALD ForceDecks single-leg jump','VALD normative data 2025/26','normative (25th–75th percentile)'),
+ hop_rsi:RM('Premier League senior male players (single-leg drop jump, used as a proxy for the 10/5 hop)','Elite','VALD ForceDecks','VALD normative data 2025/26','normative (proxy test)'),
+ broad_jump:RM('Professional male soccer','Professional','Tape','Loturco et al.','descriptive'),
+ triple_hop:RM('Collegiate soccer and basketball players (not professional)','Collegiate','Tape','Myers et al. 2014','descriptive'),
+ triple_hop_norm:RM('First-league soccer players','Professional','Tape, normalised to height','Compound Hop Index, J Clin Med 2022','descriptive'),
+ imtp:RM('Professional male soccer','Professional','Force plate IMTP','Badby et al. 2025','descriptive'),
+ dsi:RM('Training band, not a population range','—','CMJ peak force ÷ IMTP peak force','Sheppard et al. 2011; Thomas et al. 2017','target band'),
+ sq_1rm_bw:RM('Professional male football','Professional','Estimated 1RM (Epley) ÷ body mass','Comfort et al. 2019','descriptive'),
+ tb_1rm_bw:RM('Professional male football, published ranges','Professional','Estimated 1RM (Epley) ÷ body mass','Literature range','descriptive'),
+ bp_1rm_bw:RM('Professional male football, published ranges','Professional','Estimated 1RM (Epley) ÷ body mass','Literature range','descriptive'),
+ nordic:RM('Premier League senior male players, in season','Elite','VALD NordBord','VALD normative data 2025/26','normative (25th–75th percentile)'),
+ hip_add:RM('Premier League senior male players','Elite','VALD ForceFrame, supine, ankle placement','VALD normative data 2025/26','normative (25th–75th percentile)'),
+ hip_abd:RM('Premier League senior male players','Elite','VALD ForceFrame, supine, ankle placement','VALD normative data 2025/26','normative (25th–75th percentile)'),
+ calf_reps:RM('General active adults','General population','Field test','General range','general population','Adult'),
+ sts_reps:RM('General active adults','General population','Field test','General range','general population','Adult'),
+ ktw:RM('General population','General population','Field test','General range','general population','Adult'),
+ sprint10:RM('Elite and professional male soccer','Professional','Timing gates','Haugen et al. 2019','descriptive'),
+ sprint20:RM('Elite and professional male soccer','Professional','Timing gates','Haugen et al. 2019','descriptive'),
+ max_vel:RM('LaLiga players, match tracking data (not a sprint test)','Elite','Match tracking, a different protocol','LaLiga match-speed data','descriptive (different protocol)'),
+ mas:RM('Professional male soccer','Professional','Continuous time-trial MAS','Buchheit & Laursen','descriptive'),
+ vo2max:RM('Serie A players, laboratory-measured VO₂max','Elite','Laboratory gas analysis (dashboard values are usually estimated)','Cardamone et al. 2025','descriptive'),
+ yoyo_ir2:RM('Professional male soccer','Professional','Yo-Yo IR2','Castagna et al. 2006','descriptive'),
+ beep_level:RM('Male football, published ranges','Mixed','20 m multistage shuttle','Ramsbottom et al. 1988','descriptive'),
+ bronco:RM('Rugby league players (limited football data)','Professional rugby league','Bronco','Rugby league reference','descriptive (other sport)'),
+};
+const refMetaLine=k=>{const r=REF_META[k];return r?`${r.pop} · ${r.device} · ${r.ver} · ${r.type}`:''};
+const refShort=k=>{const r=REF_META[k];return r?`${r.pop.split(',')[0]} (${r.type})`:'reference range'};
+
+// Working meaningful-change thresholds (% of the previous value), from typical test–retest variation. Refine with squad data.
+const MC={cmj:5,cmj_flight:5,sj:5,sj_flight:5,cmj_mrsi:8,cmj_ct:6,cmj_ppbm:5,cmj_con_force:5,cmj_fzv:6,cmj_ecc_dur:8,cmj_con_dur:7,cmj_depth:8,cmj_ecc_rfd:12,cmj_ci100:10,cmj_epf:7,cmj_ftct:8,eur:5,
+ dj:7,dj_ct:6,dj_rsi:8,dri:10,broad_jump:3,slbj:4,triple_hop:4,triple_hop_norm:4,slcmj:7,hop_rsi:10,
+ imtp:6,imtp_N:6,dsi:8,iso_ke:8,iso_calf:8,iso_ankle_run:8,nordic:8,hip_add:8,hip_abd:8,sq_1rm_bw:5,tb_1rm_bw:5,bp_1rm_bw:5,
+ calf_reps:15,sts_reps:15,ktw:10,sprint10:2,sprint20:1.5,max_vel:2,mas:3,vo2max:4,tt5min:3,yoyo_ir2:8,beep_level:5,bronco:3,asr:5,
+ acc_sl:4,acc_sf:4,acc_gct:5,acc_ft:8,acc_max_speed:3,fly_sl:4,fly_sf:4,fly_gct:5,fly_ft:8,fly_max_speed:3,cmj_ei:12,cmj_ci:10,cmj_li:12};
+// Typical side-to-side difference before it is worth monitoring (working thresholds, %)
+const SYM_THR={slbj:10,triple_hop:10,slcmj:12,hop_rsi:15,iso_ke:15,iso_calf:15,iso_ankle_run:15,nordic:15,hip_add:15,hip_abd:15,calf_reps:20,sts_reps:20,ktw:20,cmj_ei:15,cmj_ci:10,cmj_li:15};
+
+// Device / protocol group a metric belongs to (values are only compared within the same group)
+function protoOf(t,k){
+ if(/^cmj/.test(k)||k==='eur'||k==='dsi')return k==='eur'?(t.proto.cmj||'')+'|'+(t.proto.sj||''):t.proto.cmj||null;
+ if(/^sj/.test(k))return t.proto.sj||null;
+ if(/^dj|^dri/.test(k))return t.proto.dj||null;
+ if(k==='mas'||k==='asr')return t.proto.mas||null;
+ if(k==='vo2max')return t.proto.vo2||null;
+ return null;
+}
+// Plausibility ranges: values outside are not used and are listed for review
+const PLAUS={cmj:[10,85],sj:[8,80],dj:[5,80],cmj_ct:[400,1600],dj_ct:[100,600],imtp_N:[700,7000],sprint10:[1.35,2.7],sprint20:[2.5,4.3],max_vel:[5,11.5],
+ broad_jump:[100,360],mas:[2.5,6.8],acc_gct:[60,350],acc_ft:[10,250],fly_gct:[60,300],fly_ft:[30,250],acc_sl:[0.6,2.6],fly_sl:[1,3],acc_sf:[2.5,6.5],fly_sf:[2.5,6.5]};
+function qualityPass(t,c,g){
+ t.q=t.q||[];
+ const out=(k,val,why)=>{t.q.push({k,state:'review',val,why});};
+ Object.entries(PLAUS).forEach(([k,[lo,hi]])=>{
+  const m=MK[k];if(!m)return;
+  const chk=(key,lab)=>{const v=t.v[key];if(v!=null&&(v<lo||v>hi)){out(k,v,`${lab||m.l} ${fmt(v,m.d)} ${m.u} is outside the plausible range (${lo}–${hi} ${m.u}).${k==='cmj_ct'&&v<lo?' It may be the push phase only rather than the full contraction time.':''} Not used until reviewed.`);t.v[key]=null}};
+  if(m.p){chk(k+'_L',m.l+' (left)');chk(k+'_R',m.l+' (right)')}else chk(k);
+ });
+ // derived values that depended on an excluded input
+ if(t.v.cmj_ct==null&&!t.exp.mrsi)t.v.cmj_mrsi=null;
+ if(t.v.cmj_ct==null&&!t.exp.ftct)t.v.cmj_ftct=null;
+ if(t.v.dj_ct==null&&!t.exp.djrsi){t.v.dj_rsi=null;t.v.dri=null}
+ if(t.v.cmj==null||t.v.sj==null)t.v.eur=null;
+ // drop jump: stepped down rather than dropped
+ const box=t.v.dj_height,edh=t.v.dj_edh;
+ if(box&&edh&&edh<box*0.85)t.q.push({k:'dj_rsi',state:'caution',why:`Effective drop height (${fmt(edh,1)} cm) was well below the box height (${fmt(box,0)} cm): the athlete lowered or stepped down rather than dropping cleanly. Interpret the drop jump cautiously.`});
+ // EUR only valid on the same device
+ if(t.v.eur!=null&&t.proto.cmj&&t.proto.sj&&t.proto.cmj!==t.proto.sj){t.q.push({k:'eur',state:'review',why:`CMJ (${t.proto.cmj}) and squat jump (${t.proto.sj}) were measured on different devices, so the eccentric utilisation ratio is not calculated.`});t.v.eur=null}
+}
+// called at the end of rowToTest
+function protoPass(t,c,g,gv){
+ t.proto={};t.exp={mrsi:gv('cmj_rsimod')!=null,ftct:gv('cmj_ftct')!=null,djrsi:gv('dj_rsi')!=null};t.q=[];
+ const fdKeys=['cmj_jh','cmj_rsimod','cmj_ppbm','cmj_ecc_dur','cmj_con_dur','cmj_depth','cmj_fzv','cmj_cpf','cmj_epf'];
+ const fd=fdKeys.some(k=>gv(k)!=null);
+ const fdJh=gv('cmj_jh'),mat=g('cmj_cm');
+ if(fdJh!=null){t.v.cmj=fdJh;t.proto.cmj='VALD ForceDecks';if(mat!=null&&Math.abs(mat-fdJh)>0.05)t.q.push({k:'cmj',state:'note',why:`A jump-mat CMJ (${fmt(mat,1)} cm) was also recorded on this date. The ForceDecks value is used; the two devices are not interchangeable.`})}
+ else if(t.v.cmj!=null)t.proto.cmj=fd?'VALD ForceDecks':'Jump mat / other device';
+ else if(fd)t.proto.cmj='VALD ForceDecks';
+ if(gv('cmj_rsimod')!=null)t.v.cmj_mrsi=gv('cmj_rsimod');else if(t.v.cmj&&t.v.cmj_ct)t.v.cmj_mrsi=(t.v.cmj/100)/(t.v.cmj_ct/1000);
+ const sjFd=gv('sj_jh');if(sjFd!=null){t.v.sj=sjFd;t.proto.sj='VALD ForceDecks'}else if(t.v.sj!=null)t.proto.sj='Jump mat / other device';
+ const djFd=gv('dj_jh')!=null||gv('dj_height')!=null||gv('dj_edh')!=null||g('contact time [s]')!=null;
+ if(gv('dj_jh')!=null){t.v.dj=gv('dj_jh');if(gv('dj_ct')!=null)t.v.dj_ct=gv('dj_ct')}
+ if(t.v.dj!=null||t.v.dj_rsi!=null)t.proto.dj=djFd?'VALD ForceDecks':'Jump mat / other device';
+ if(t.v.dj_rsi==null&&t.v.dj&&t.v.dj_ct)t.v.dj_rsi=(t.v.dj/100)/(t.v.dj_ct/1000);
+ t.v.eur=(t.v.cmj&&t.v.sj)?t.v.cmj/t.v.sj:null;
+ // aerobic protocol and how VO2max was obtained
+ const src=t.masSrc||'';
+ t.proto.mas=!src?null:(src.startsWith('5-min')||/\(5:00\)/.test(src))?'5-min time trial':/m time trial/.test(src)?src.split(' (')[0]:src.startsWith('Bronco')?'Bronco':src.includes('Yo-Yo')?'Yo-Yo IR2 (estimated)':src.includes('beep')?'Beep test (estimated)':src;
+ const vEntered=g('vo2max');
+ t.proto.vo2=t.v.vo2max==null?null:(vEntered!=null&&Math.abs(vEntered-t.v.vo2max)<0.01&&!t.v.tt5min&&!g('tt_dist_m')&&!t.v.yoyo_ir2&&!t.v.beep_level)?'entered value':'estimated from '+(t.proto.mas||'the aerobic test');
+ qualityPass(t,c,g);
+}
+
+// Neutral status against the reference range
+const ST={above:'Above reference range',upper:'Upper part of reference range',within:'Within reference range',lower:'Lower part of reference range',below:'Below reference range',none:'No suitable reference available',first:'First result; personal baseline',insuff:'Insufficient data to interpret'};
+function refStatus(c,k,v){
+ const rf=refFor(c,k),m=MK[k];if(!rf||v==null)return {s:'none',t:ST.none};
+ const lo=Math.min(...rf.r),hi=Math.max(...rf.r),meta=REF_META[k]||{};
+ if(meta.type==='target band'){return v<lo?{s:'below',t:'Below the target band'}:v>hi?{s:'above',t:'Above the target band'}:{s:'within',t:'Within the target band'}}
+ const better=x=>m.lb?-x:x,b=better(v),bl=better(m.lb?hi:lo),bh=better(m.lb?lo:hi),mid=(bl+bh)/2;
+ if(b<bl)return {s:'below',t:ST.below};if(b>bh)return {s:'above',t:ST.above};return b>=mid?{s:'upper',t:ST.upper}:{s:'lower',t:ST.lower};
+}
+const bandTxt=(c,k)=>{const rf=refFor(c,k),m=MK[k];if(!rf)return '—';const lo=Math.min(...rf.r),hi=Math.max(...rf.r);return `${fmt(lo,m.d)}–${fmt(hi,m.d)} ${m.u}`.trim()};
+
+// Change against the previous comparable result
+function changeInfo(c,k){
+ const m=MK[k];const s=series(c,m);if(!s.length)return {state:'none'};
+ const b=s[s.length-1],vb=rep(b,m);if(s.length<2)return {state:'first',b,vb};
+ const pb=protoOf(b,k),a=[...s].slice(0,-1).reverse().find(t=>protoOf(t,k)===pb);
+ if(!a)return {state:'notcomparable',b,vb,prevAny:s[s.length-2]};
+ const va=rep(a,m);if(va==null||!va)return {state:'insuff',b,vb};
+ const d=(vb-va)/Math.abs(va)*100,thr=MC[k]||5,real=Math.abs(d)>=thr,good=m.lb?d<0:d>0;
+ return {state:real?(good?'better':'worse'):'similar',d,thr,a,b,va,vb,up:d>0};
+}
+function changeAth(c,k){
+ const x=changeInfo(c,k),m=MK[k];
+ if(x.state==='first')return 'First result; this is your starting point.';
+ if(x.state==='notcomparable')return 'Measured with a different device or protocol from your previous result, so it is not compared.';
+ if(x.state==='insuff'||x.state==='none')return 'Insufficient data to assess change.';
+ if(x.state==='similar')return 'Similar to your previous result; no meaningful change yet.';
+ const word=m.lb?(x.up?'Slower than':'Faster than'):(x.up?'Higher than':'Lower than');
+ return `${word} your previous result (${fdate(x.a.date)}), by more than normal test-to-test variation.`;
+}
+function changeCoach(c,k){
+ const x=changeInfo(c,k);
+ if(x.state==='first')return 'First result; monitor future change.';
+ if(x.state==='notcomparable')return 'Previous result on a different device/protocol; not compared.';
+ if(x.state==='insuff'||x.state==='none')return 'Insufficient data.';
+ return `${x.d>=0?'+':''}${fmt(x.d,1)}% vs ${fdate(x.a.date)} (threshold ±${x.thr}%): ${x.state==='similar'?'within typical variation':'meaningful'}`;
+}
+const qOf=(c,t,k)=>(t&&t.q||[]).filter(q=>q.k===k);
+function nextTest(c){
+ if(c.next)return {d:c.next,planned:false};
+ const lt=c.tests[c.tests.length-1];if(!lt)return null;
+ const nd=new Date(new Date(lt.date+'T00:00:00').getTime()+42*86400000);if(nd<new Date())return null;
+ return {d:new Date(new Date(lt.date+'T00:00:00').getTime()+42*86400000).toISOString().slice(0,10),planned:true};
+}
+const fdLong=d=>new Date(d+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'});
+// position group, for football relevance
+function posGroup(p){p=String(p||'').toUpperCase();
+ if(/GK|KEEP/.test(p))return 'gk';if(/CB|CENTRE.?BACK|CENTER.?BACK/.test(p))return 'cb';if(/FB|WB|LB|RB|BACK/.test(p))return 'fb';
+ if(/CDM|DM|CM|CAM|MID|AM/.test(p))return 'cm';if(/W|WING|LM|RM/.test(p))return 'w';if(/ST|CF|FW|STRIKER|FORWARD/.test(p))return 'st';return null}
+const POS_NAME={gk:'goalkeeper',cb:'centre-back',fb:'full-back',cm:'central midfielder',w:'winger',st:'striker'};
+
+/* ======================================================================
+   BRIEF LAYER 2: athlete testing report (Output A) and coach brief (Output B)
+   ====================================================================== */
+const POSWHY={
+ power:{cm:'For a central midfielder, this supports duels, second balls and quick changes of direction in congested areas.',cb:'For a centre-back, this supports aerial duels, blocks and quick reactions to runners.',fb:'For a full-back, this supports explosive actions in and out of possession along the flank.',w:'For a winger, this supports explosive first steps and duels with full-backs.',st:'For a striker, this supports aerial duels and explosive movements in the box.',gk:'For a goalkeeper, this supports diving, jumping to claim crosses and quick set positions.'},
+ speed:{cm:'For a central midfielder, short accelerations to press, cover and arrive in the box happen many times a match.',cb:'For a centre-back, early acceleration supports recovery runs and covering space behind the line.',fb:'For a full-back, acceleration and top speed support overlaps and recovery runs over longer distances.',w:'For a winger, acceleration and top speed are central to beating defenders and running in behind.',st:'For a striker, short accelerations and top speed support runs in behind and getting to the ball first.',gk:'For a goalkeeper, the first few steps matter most, for example when coming off the line.'},
+ aer:{cm:'For a central midfielder, repeated running supports pressing, covering runs and keeping quality across a match.',cb:'For a centre-back, it supports recovery between high-intensity actions and holding the line across a match.',fb:'For a full-back, it supports repeated overlaps, recovery runs and keeping output across a match.',w:'For a winger, it supports repeating high-speed runs and recovering between them.',st:'For a striker, it supports repeated pressing and runs in behind across a match.',gk:'For a goalkeeper, aerobic running is less central, but supports training quality and recovery.'},
+};
+const pw=(c,k,base)=>{const g=posGroup(c.position);return base+(g&&POSWHY[k][g]?' '+POSWHY[k][g]:'')};
+// test content: athlete (what, why, infl) and coach (emph, ev, mon)
+const TC={
+ cmj:{name:'Countermovement jump (CMJ)',dom:'power',
+  what:'How high you jump from standing, using a quick dip before you jump.',
+  why:'Jumping uses the same lower-body power that goes into sprinting, changing direction and challenging for the ball.',
+  infl:'This result may influence how much emphasis your coach places on lower-body power and on producing force quickly.',
+  emph:'Develop lower-body force and how quickly it is expressed. The specific method, dose and integration are coach decisions.',
+  ev:{cite:'Markovic G. Does plyometric training improve vertical jump height? A meta-analytical review. Br J Sports Med. 2007;41:349–355.',pop:'Mixed athletic and recreational populations',int:'Plyometric training',out:'Vertical jump height',lim:'Not football-specific; effects vary with training status and programme design.',dir:'Indirect'},
+  mon:'CMJ height on the same device; contraction time, RSI-modified and countermovement depth as strategy context.'},
+ dj_rsi:{name:'Drop jump',dom:'react',
+  what:'You dropped from a box and jumped again as quickly and as high as you could. The reactive strength index (RSI) compares jump height with the time spent on the ground.',
+  why:'Quick, stiff ground contacts are part of sprinting, bounding and fast changes of direction.',
+  infl:'This result may influence how much emphasis your coach places on reactive, quick-contact jumping and landing.',
+  emph:'Develop reactive strength (quick ground contacts) once landing technique and drop height are consistent. Method and dose are coach decisions.',
+  ev:{cite:'Flanagan EP, Comyns TM. The use of contact time and the reactive strength index to optimize fast stretch-shortening cycle training. Strength Cond J. 2008;30:32–38.',pop:'Practitioner guidance (athletes in general)',int:'Drop-jump based reactive training',out:'RSI and contact time',lim:'Practitioner review, not a trial; RSI is a composite and depends on drop height, technique and familiarisation.',dir:'Theoretical / practitioner guidance'},
+  mon:'RSI, jump height and contact time from the same box height, with effective drop height checked.'},
+ imtp:{name:'Isometric mid-thigh pull (IMTP)',dom:'str',
+  what:'How hard you pulled against a fixed bar, measured on force plates. Shown relative to your body mass.',
+  why:'Maximal strength is the base that power, sprinting and changes of direction draw on.',
+  infl:'This result may influence the balance your coach chooses between building strength and expressing it quickly.',
+  emph:'Maintain or develop maximal strength in proportion to other priorities. Method and dose are coach decisions.',
+  ev:{cite:'Suchomel TJ, Nimphius S, Stone MH. The importance of muscular strength in athletic performance. Sports Med. 2016;46:1419–1449.',pop:'Review across athletic populations',int:'Strength training',out:'Associations with jumping, sprinting and change of direction',lim:'Narrative review; associations rather than proof that more strength improves football performance.',dir:'Indirect'},
+  mon:'IMTP peak force (absolute and relative), CMJ output and sprint times.'},
+ dsi:{name:'Dynamic strength index (DSI)',dom:'str',
+  what:'A ratio comparing the force you produce in a jump with the force you produce in the isometric strength test.',
+  why:'It helps describe how your maximal strength and your jumping force relate to each other.',
+  infl:'This result may be considered alongside your other results when your coach weighs strength work against faster force application.',
+  emph:'Supporting metric only. A relatively low DSI may suggest an opportunity to develop faster force expression; confirm with repeated jump testing, sprint performance and training response.',
+  ev:{cite:'Comfort P, Thomas C, Dos’Santos T, et al. Comparison of methods of calculating dynamic strength index. Int J Sports Physiol Perform. 2018;13:320–325.',pop:'Trained athletes',int:'None (measurement study)',out:'DSI calculation methods',lim:'DSI values differ by calculation method; there is no validated universal threshold.',dir:'Measurement evidence; theoretical for training decisions'},
+  mon:'DSI from the same method (CMJ peak force ÷ IMTP peak force), alongside CMJ height and IMTP.'},
+ sprint10:{name:'10 m sprint',dom:'speed',
+  what:'How long it took you to cover the first 10 m from a standing start, timed with gates.',why:'',
+  infl:'This result may influence how much emphasis your coach places on early acceleration.',
+  emph:'Develop early acceleration if it is consistent across sessions. Method and dose are coach decisions.',
+  ev:{cite:'Petrakos G, Morin JB, Egan B. Resisted sled sprint training to improve sprint performance: a systematic review. Sports Med. 2016;46:381–400.',pop:'Mixed trained and team-sport populations',int:'Resisted sled sprinting',out:'Sprint times',lim:'Effects depend on training status, load and sprint distance; one acceleration result does not by itself justify resisted sprinting.',dir:'Indirect'},
+  mon:'10 m time with the same start, timing system and surface.'},
+ sprint20:{name:'20 m sprint',dom:'speed',what:'How long it took you to cover 20 m from a standing start, timed with gates.',why:'',
+  infl:'This result may influence the emphasis your coach places on acceleration and speed.',emph:'Develop acceleration in proportion to the rest of the profile. Method and dose are coach decisions.',ev:'sprint10',mon:'20 m time with the same start, timing system and surface.'},
+ max_vel:{name:'Top speed (flying 20 m)',dom:'speed',what:'Your fastest running speed, measured over a flying 20 m with a run-up.',why:'',
+  infl:'This result may influence how much emphasis your coach places on top-speed running.',
+  emph:'Maintain or develop exposure to top-speed running in proportion to other priorities.',ev:null,mon:'Flying 20 m speed with the same run-up, timing and surface.'},
+ mas:{name:'Aerobic running test',dom:'aer',what:'',why:'Aerobic running capacity supports repeated accelerations, recovery between high-intensity actions, pressing, covering runs and maintaining quality across a match.',
+  infl:'This result may lead your coach to place greater or lesser emphasis on developing repeated running capacity. The exact approach will depend on your football training, match schedule, injury history and broader testing profile.',
+  emph:'Develop the athlete’s capacity to sustain and repeat high-intensity running. The specific method, dose and integration should be determined by the coach.',
+  ev:{cite:'Buchheit M. The 30–15 Intermittent Fitness Test: 10 year review. Myorobie J. 2010;1. Buchheit M, Laursen PB. High-intensity interval training, solutions to the programming puzzle. Sports Med. 2013;43:313–338.',pop:'Team-sport and endurance athletes',int:'High-intensity interval training individualised to running speed',out:'Aerobic fitness and intermittent running capacity',lim:'The 30–15 IFT reflects intermittent running demands and is not interchangeable with a continuous time-trial MAS. No fixed session should be prescribed from a single MAS value.',dir:'Indirect'},
+  mon:'Repeat the same protocol under standardised conditions; monitor estimated aerobic speed, training tolerance and football-specific running outcomes where available.'},
+ broad_jump:{name:'Standing broad jump',dom:'power',what:'How far you jumped forward from standing, measured with a tape.',why:'Horizontal jumping uses the same pushing actions as the first steps of a sprint.',
+  infl:'This result may influence how much emphasis your coach places on horizontal power.',emph:'Develop horizontal power in proportion to other priorities.',ev:null,mon:'Broad jump distance with the same take-off and landing rules.'},
+ nordic:{name:'Nordic hamstring test',dom:'str',what:'The force your hamstrings produced while lowering your body forward, measured on a NordBord.',why:'Hamstring strength contributes to high-speed running and braking.',
+  infl:'This result may influence the emphasis your coach places on hamstring strength.',emph:'Maintain or develop eccentric hamstring strength.',
+  ev:{cite:'van Dyk N, Behan FP, Whiteley R. Including the Nordic hamstring exercise in injury prevention programmes halves the rate of hamstring injuries. Br J Sports Med. 2019;53:1362–1370.',pop:'Mixed sporting populations, mostly football',int:'Nordic hamstring exercise programmes',out:'Hamstring injury rate',lim:'Evidence is for including the exercise, not for using a NordBord score as an individual injury predictor.',dir:'Indirect'},
+  mon:'NordBord peak force, both legs, same protocol.'},
+};
+const ATH_ORDER=['cmj','broad_jump','dj_rsi','imtp','dsi','nordic','sprint10','sprint20','max_vel','mas'];
+const DOMS=[{k:'power',n:'Lower-body power',keys:['cmj','sj','broad_jump','cmj_ppbm','slcmj','triple_hop']},
+ {k:'react',n:'Reactive strength (jump rebound)',keys:['dj_rsi','cmj_mrsi','hop_rsi']},
+ {k:'str',n:'Maximal strength',keys:['imtp','sq_1rm_bw','tb_1rm_bw','nordic','hip_add','hip_abd']},
+ {k:'speed',n:'Linear speed',keys:['sprint10','sprint20','max_vel']},
+ {k:'aer',n:'Aerobic / intermittent running',keys:['mas','yoyo_ir2','bronco','beep_level']}];
+const NICE={cmj:'jump height',sj:'squat jump',broad_jump:'broad jump',cmj_ppbm:'jump power',slcmj:'single-leg jump',triple_hop:'triple hop',dj_rsi:'drop-jump RSI',cmj_mrsi:'RSI-modified',hop_rsi:'single-leg hop RSI',
+ imtp:'relative IMTP force',sq_1rm_bw:'back squat',tb_1rm_bw:'trap bar deadlift',nordic:'Nordic hamstring force',hip_add:'hip adduction force',hip_abd:'hip abduction force',sprint10:'10 m sprint',sprint20:'20 m sprint',max_vel:'top speed',mas:'aerobic speed',yoyo_ir2:'Yo-Yo IR2',bronco:'Bronco',beep_level:'beep test',dsi:'DSI'};
+const valTxt=(k,v)=>{const m=MK[k];return `${fmt(v,m.d)}${m.u?' '+m.u:''}`};
+// latest usable value for a key (skips tests where it was excluded)
+function cur(c,k){const m=MK[k];if(!m)return null;const t=last(c,m);if(!t)return null;const v=rep(t,m);return v==null?null:{t,v,st:refStatus(c,k,v),q:qOf(c,t,k)}}
+const STW={above:4,upper:3,within:2,lower:1,below:0};
+function rankFindings(c){
+ const rows=[];DOMS.forEach(d=>d.keys.forEach(k=>{const x=cur(c,k);if(x&&x.st.s!=='none'&&!x.q.some(q=>q.state==='review'))rows.push({k,d,...x,caution:x.q.some(q=>q.state==='caution')})}));
+ const str=rows.filter(r=>r.st.s==='above'||r.st.s==='upper').sort((a,b)=>STW[b.st.s]-STW[a.st.s]);
+ const dev=rows.filter(r=>r.st.s==='below').sort((a,b)=>margin(c,b)-margin(c,a));
+ return {rows,str,dev};
+}
+function margin(c,r){const rf=refFor(c,r.k);if(!rf)return 0;const lo=Math.min(...rf.r),hi=Math.max(...rf.r),w=hi-lo||1,m=MK[r.k];return m.lb?(r.v-hi)/w:(lo-r.v)/w}
+// result bar with the reference band (neutral colours)
+function refBar(c,k,v){
+ const rf=refFor(c,k),m=MK[k];if(!rf)return '';const lo=Math.min(...rf.r),hi=Math.max(...rf.r),w=hi-lo,a=Math.min(lo-w*.8,v-w*.15),b=Math.max(hi+w*.8,v+w*.15);
+ return gauge(v,{lo:m.lb?b:a,hi:m.lb?a:b,band:[m.lb?hi:lo,m.lb?lo:hi],ends:[m.lb?'Slower':'Lower',m.lb?'Faster':'Higher'],bandL:'Reference '+bandTxt(c,k)});
+}
+function miniTrend(c,k){
+ const m=MK[k],s=series(c,m).map(t=>({d:t.date,v:rep(t,m),p:protoOf(t,k)})).filter(x=>x.v!=null);if(s.length<2)return '';
+ const W=260,H=64,vs=s.map(x=>x.v),mn=Math.min(...vs),mx=Math.max(...vs),r=mx-mn||1,X=i=>10+i*(W-20)/(s.length-1),Y=v=>H-14-(m.lb?(mx-v):(v-mn))/r*(H-26);
+ return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${s.map((x,i)=>X(i).toFixed(1)+','+Y(x.v).toFixed(1)).join('L')}" fill="none" stroke="#161616" stroke-width="1.6"/>${s.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="3.2" fill="${i===s.length-1?'#161616':'#FFFFFF'}" stroke="#161616"/><text x="${X(i).toFixed(1)}" y="${H-1}" font-size="9" text-anchor="middle" fill="#5C5B57">${fdate(x.d).replace(/ \d{4}$/,'')}</text>`).join('')}</svg>`;
+}
+// ---------- athlete-facing interpretation per test ----------
+const stPhrase=st=>({above:'above the reference range',upper:'in the upper part of the reference range',within:'within the reference range',lower:'in the lower part of the reference range',below:'below the reference range'}[st.s]||st.t.toLowerCase().replace('the target band','the target band'));
+function tellsUs(c,k,x){
+ const st=x.st,m=MK[k],ch=changeInfo(c,k),nice=NICE[k]||m.l.toLowerCase();
+ let s='';
+ if(st.s==='none')s=`There is no suitable reference range for this test in this report, so it is read against your own results over time.`;
+ else s=`Your result is ${stPhrase(st)} used in this report (${refShort(k)}, ${bandTxt(c,k)}).`;
+ if(st.s==='above'||st.s==='upper')s+=` This is a relative strength in your current profile.`;
+ if(st.s==='below')s+=k==='mas'?' This suggests that your capacity to sustain and repeat higher-intensity running may currently be an important area to develop.':` This suggests that ${DOMS.find(d=>d.k===TC[k]?.dom)?.n.toLowerCase()||nice} may be a useful area to develop.`;
+ if(k==='cmj'){const t=x.t,dp=t.v.cmj_depth,ecc=t.v.cmj_ecc_dur,ct=t.v.cmj_ct;
+  if(dp!=null&&(ecc!=null||ct!=null)){const long=(dp>38)||(ct!=null&&ct>=900)||(ecc!=null&&ecc>=550);
+   s+=` You produced this jump with a ${fmt(dp,0)} cm dip${ecc!=null?` and ${fmt(ecc)} ms of downward loading`:ct!=null?` and ${fmt(ct)} ms from start to take-off`:''}.`+(long?' This suggests that you currently create jump height through a longer, deeper dip. This may indicate an opportunity to develop faster force application, but it is one interpretation from several jump measures.':' This describes your current jump strategy; it is one of several jump measures.')}}
+ if(k==='dj_rsi'&&x.q.some(q=>q.state==='caution'))s+=' The effective drop height was lower than the box height, so this result should be interpreted cautiously. We will use consistent testing technique before drawing firm conclusions about your reactive strength.';
+ if(k==='dsi')s=`Your dynamic strength index is ${fmt(x.v,2)} (CMJ peak force ÷ IMTP peak force). `+(x.v<0.6?'Your result suggests that your strength is relatively high compared with the force you express during a jump. This may indicate an opportunity to develop faster force application, but it is one interpretation and should be considered alongside your other results.':x.v>0.8?'Your result suggests that the force you express in a jump is high relative to your maximal strength. This may indicate that maximal strength is a useful area to keep building, but it is one interpretation and should be considered alongside your other results.':'Your jump force and your maximal strength are in proportion with each other. This should be considered alongside your other results.');
+ return s;
+}
+function athCard(c,k){
+ const x=cur(c,k);if(!x)return '';const T=TC[k],m=MK[k],nt=nextTest(c),t=x.t;
+ let name=T.name,what=T.what,res=`<b>${valTxt(k,x.v)}</b>`,why=T.why;
+ if(k==='mas'){const p=t.proto.mas||'aerobic test',vo2=t.v.vo2max;
+  name=/time trial/.test(p)?p:p.replace(' (estimated)','');
+  what=/time trial/.test(p)?`How quickly you covered ${p.startsWith('5-min')?'as much distance as possible in 5 minutes':p.replace(' time trial','')}. This was used to estimate your aerobic running speed.`:`Your result on the ${p.replace(' (estimated)','')}. This was used to estimate your aerobic running speed.`;
+  res=`Estimated aerobic speed: <b>${fmt(x.v,2)} m/s</b>${vo2!=null?`<br>Estimated VO₂max: ${fmt(vo2,1)} mL/kg/min`:''}`;
+ }
+ if(k==='imtp'&&t.v.imtp_N)res+=` <span class="mut">(${fmt(t.v.imtp_N)} N peak force)</span>`;
+ if(k==='dj_rsi'){const dj=t.v.dj,ct=t.v.dj_ct,bx=t.v.dj_height;res+=` <span class="mut">${[dj!=null?fmt(dj,1)+' cm jump':'',ct!=null?fmt(ct)+' ms contact':'',bx!=null?'from '+fmt(bx,0)+' cm':''].filter(Boolean).join(' · ')}</span>`}
+ const dom=T.dom;why=why?pw(c,dom==='react'?'power':dom==='str'?'power':dom,why):pw(c,'speed','Acceleration and speed decide many contested moments in a match.');
+ let tells=tellsUs(c,k,x);
+ if(k==='mas')tells+=` This is one way to assess your aerobic running capacity. It is not a direct measure of your maximum oxygen uptake, and it should be interpreted using the same protocol over time.`;
+ const prog=`${nt?`Your next test is ${nt.planned?'planned for around':'scheduled for'} ${fdLong(nt.d)}. `:''}Progress will be assessed using the same ${k==='mas'?'protocol':'test and device'} and compared with your own previous result${k==='cmj'?' (jump height first, with the dip and timing as context)':''}.`;
+ let vis=refBar(c,k,x.v);
+ if(k==='cmj'){const T2=[...c.tests].reverse().find(tt=>tt.v.cmj_ecc_dur!=null&&tt.v.cmj_con_dur!=null&&(tt.bw||c.bw));if(T2)vis+=ftGraph(c,T2,null,false)}
+ if(k==='max_vel'||k==='mas'){}
+ return `<article class="tcard"><div class="tchd"><div class="eb">Test</div><h3>${esc(name)}</h3><span class="tst">${esc(x.st.s==='none'?ST.none:x.st.t)}</span></div>
+  <dl class="tpl">
+   <dt>What we measured</dt><dd>${esc(what)}</dd>
+   <dt>Your result</dt><dd>${res}<br><span class="mut">Completed on ${fdLong(t.date)}${protoOf(t,k)&&k!=='mas'?' · '+esc(protoOf(t,k)):''}</span>${vis?`<div class="tvis">${vis}</div>`:''}</dd>
+   <dt>What this tells us</dt><dd>${esc(tells)} <span class="mut">${esc(changeAth(c,k))}</span></dd>
+   <dt>Why it matters in football</dt><dd>${esc(why)}</dd>
+   <dt>How it may influence training</dt><dd>${esc(T.infl)}</dd>
+   <dt>How progress will be assessed</dt><dd>${esc(prog)}</dd>
+  </dl></article>`;
+}
+// development wording (brief section 7, page 5)
+function devLines(c,F){
+ const L=[],has=k=>F.dev.some(r=>r.k===k),sv=k=>cur(c,k);
+ const s10=sv('sprint10'),mv=sv('max_vel');
+ if(s10&&s10.st.s==='below'&&mv&&(mv.st.s==='within'||mv.st.s==='upper'||mv.st.s==='above'))L.push('Your data suggest that early acceleration may be a useful area to develop.');
+ const ms=sv('mas'),im=sv('imtp');
+ if(ms&&ms.st.s==='below'){if(im&&(im.st.s==='upper'||im.st.s==='above'))L.push('Your profile suggests that aerobic / intermittent running capacity may be a higher-value focus than additional maximal strength.');else L.push('Your data suggest that repeated high-intensity running capacity may be an important area to develop.')}
+ const cm=sv('cmj');if(cm){const t=cm.t,dp=t.v.cmj_depth,ct=t.v.cmj_ct,ecc=t.v.cmj_ecc_dur;if((dp!=null&&dp>38)||(ct!=null&&ct>=900)||(ecc!=null&&ecc>=550))L.push('Your jump data suggest that faster force application may be an area to develop.')}
+ const ds=sv('dsi');if(ds&&ds.v<0.6&&im&&(im.st.s==='upper'||im.st.s==='above'))L.push('Your strength and jump results suggest that expressing force quickly may be an area to develop.');
+ const dj=sv('dj_rsi');if(dj&&dj.st.s==='below')L.push('Your rebound data suggest that reactive strength may be an area to develop.');
+ if(symRows(c).some(r=>r.watch))L.push('Your data show a side-to-side difference that may be worth monitoring and developing.');
+ return [...new Set(L)].slice(0,4);
+}
+function symRows(c){
+ return M.filter(m=>m.p&&m.g!=='Running'&&lastLsi(c,m)).map(m=>{const l=lastLsi(c,m),t=l.t,L=t.v[m.k+'_L'],R=t.v[m.k+'_R'];if(L==null||R==null)return null;
+  const hi=m.lb?Math.min(L,R):Math.max(L,R),diff=Math.abs(L-R)/Math.max(L,R)*100,thr=SYM_THR[m.k]||15;return {m,t,L,R,diff,thr,watch:diff>=thr,side:(m.lb?L<R:L>R)?'left':'right'}}).filter(Boolean);
+}
+function symBlock(c,coach){
+ let rows=symRows(c);if(!coach)rows=rows.sort((a,b)=>b.diff-a.diff).slice(0,6);if(!rows.length)return '';
+ return `<div class="tw"><table class="at"><thead><tr><th>Test</th><th class="r">Left</th><th class="r">Right</th><th class="r">Side-to-side difference</th>${coach?'<th>Working threshold</th>':''}<th>Note</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td>${esc(r.m.l)} <small class="mut">${esc(r.m.u)} · ${fdate(r.t.date)}</small></td><td class="r">${fmt(r.L,r.m.d)}</td><td class="r">${fmt(r.R,r.m.d)}</td><td class="r">${r.diff<1?'Even':fmt(r.diff,0)+'% higher on the '+r.side}</td>${coach?`<td>${r.thr}% (test-specific, working)</td>`:''}<td>${r.watch?'Worth monitoring':'Within typical variation'}</td></tr>`).join('')}</tbody></table></div>
+  <p class="cap">${coach?'Side-to-side differences are shown against test-specific working thresholds, not a universal 90% rule. They are not an injury-risk estimate; interpret with injury history, symptoms, repeated testing and test reliability.':'A side-to-side difference is common and is not a diagnosis. It is something we may keep an eye on over repeated tests.'}</p>`;
+}
+function runPattern(c,coach){
+ const out=[];['acc','fly'].forEach(p=>{const t=runTest(c,p);if(!t)return;const N=MP_NORMS[p];
+  const sl=runAvg(t,p,'sl'),sf=runAvg(t,p,'sf'),gct=runAvg(t,p,'gct'),ft=runAvg(t,p,'ft');
+  const lenPct=((sl/sf)/(N.sl/N.sf)-1)*100,airPct=((gct/ft)/(N.gct/N.ft)-1)*100;
+  const a=Math.abs(lenPct)<5?'a balanced mix of step length and step rate':lenPct>0?'relatively long steps':'relatively quick steps',b=Math.abs(airPct)<5?'a balanced split between ground and air time':airPct>0?'more time on the ground':'more time in the air';
+  out.push({p,t,sl,sf,gct,ft,lenPct,airPct,txt:`In this ${p==='acc'?'acceleration':'top-speed'} test, ${coach?firstName(c):'you'} used ${a} and ${b}.`})});
+ if(!out.length)return '';
+ const tbl=`<div class="tw"><table class="at"><thead><tr><th>Run</th><th class="r">Step length</th><th class="r">Step rate</th><th class="r">Ground contact</th><th class="r">Flight time</th></tr></thead><tbody>${out.map(o=>`<tr><td>${o.p==='acc'?'Acceleration':'Top speed'} · ${fdate(o.t.date)}</td><td class="r">${fmt(o.sl,2)} m</td><td class="r">${fmt(o.sf,2)} steps/s</td><td class="r">${fmt(o.gct)} ms</td><td class="r">${fmt(o.ft)} ms</td></tr>`).join('')}</tbody></table></div>`;
+ return `<p>${esc(out.map(o=>o.txt).join(' '))} These are descriptions of ${coach?'the athlete’s':'your'} current running pattern, not fixed labels or limitations. Running pattern is influenced by fatigue, speed, surface, footwear, instructions and testing conditions.</p>${tbl}
+  ${coach?`<p class="cap">Positions relative to the VueMotion population ratios: ${out.map(o=>`${o.p==='acc'?'acceleration':'top speed'} length:rate ${o.lenPct>=0?'+':''}${fmt(o.lenPct,0)}%, contact:flight ${o.airPct>=0?'+':''}${fmt(o.airPct,0)}%`).join('; ')}. No injury risk or training need is inferred from running mechanics.</p>`:''}`;
+}
+function notesList(c,coach){
+ const lt=c.tests[c.tests.length-1],N=[];
+ // quality issues on the latest value of each metric
+ const seen=new Set();[...c.tests].reverse().forEach(t=>(t.q||[]).forEach(q=>{const id=q.k+q.state;if(seen.has(id))return;seen.add(id);
+  if(q.state==='review')N.push(coach?`${MK[q.k]?MK[q.k].l:q.k} (${fdate(t.date)}): excluded or flagged due to a test-quality/protocol issue. ${q.why}`:`${TC[q.k]?TC[q.k].name:MK[q.k]?MK[q.k].l:q.k}: not used in this report because the test needs to be repeated or reviewed.`);
+  else if(q.state==='caution')N.push(coach?`${MK[q.k].l} (${fdate(t.date)}): ${q.why}`:`Drop jump: ${q.why.replace('the athlete lowered or stepped down','you lowered or stepped down')}`);
+  else if(q.state==='note'&&coach)N.push(`${fdate(t.date)}: ${q.why}`)}));
+ // not tested (key tests)
+ const nt=ATH_ORDER.filter(k=>k!=='dsi'&&!series(c,MK[k]).length).map(k=>TC[k].name);
+ if(nt.length)N.push(coach?`Not tested; no interpretation available: ${nt.join(', ')}.`:`Not included in this testing block: ${nt.join(', ')}.`);
+ const first=ATH_ORDER.filter(k=>changeInfo(c,k).state==='first').map(k=>TC[k].name);
+ if(first.length)N.push(coach?`First result; monitor future change rather than interpreting a trend: ${first.join(', ')}.`:`This is your first result and your personal starting point for: ${first.join(', ')}.`);
+ const ncmp=ATH_ORDER.filter(k=>changeInfo(c,k).state==='notcomparable').map(k=>TC[k].name);
+ if(ncmp.length)N.push(`${ncmp.join(', ')}: the previous result was measured with a different device or protocol. This result should be interpreted within the same testing protocol. Differences in device, surface, footwear, instructions, or fatigue may affect comparability.`);
+ const vo=cur(c,'vo2max');if(vo&&vo.t.proto.vo2&&vo.t.proto.vo2.startsWith('estimated'))N.push(`VO₂max is ${vo.t.proto.vo2}; it is not a directly measured value.`);
+ const mv=cur(c,'max_vel');if(mv&&coach)N.push('Top speed is compared with LaLiga match-tracking data, a different protocol from a flying 20 m sprint; treat that comparison as broad context only.');
+ return N;
+}
+function snapshotTxt(c,F){
+ const who=firstName(c),n=F.rows.length;if(!n)return `${who} has results on file, but none of them have a suitable reference range yet. The results below are read against ${who}'s own history.`;
+ const nd=new Set(F.rows.map(r=>r.d.k)).size,list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
+ const hi=F.str.slice(0,3).map(r=>NICE[r.k]),lo=F.dev.slice(0,3).map(r=>NICE[r.k]);
+ let s=`This report covers ${n} result${n>1?'s':''} across ${nd} physical qualit${nd>1?'ies':'y'}.`;
+ if(hi.length)s+=` Your ${list(hi)} ${hi.length>1?'sit':'sits'} in the upper part of, or above, the reference ranges used.`;
+ if(lo.length)s+=` Your ${list(lo)} currently ${lo.length>1?'sit':'sits'} below the reference ranges, which may make ${lo.length>1?'them useful areas':'it a useful area'} to develop.`;
+ if(!hi.length&&!lo.length)s+=' Your results sit within the reference ranges used.';
+ return s+' These are descriptions of results under specific testing conditions, not judgements of you as a footballer.';
+}
+function athleteReport(c){
+ const F=rankFindings(c),lt=c.tests[c.tests.length-1],nt=nextTest(c),who=firstName(c);
+ const sec=(eb,h2,body,cls)=>`<!--@${eb}--><section class="sec${cls?' '+cls:''}"><div class="eb">${eb}</div><h2 class="h2">${h2}</h2>${body}</section>`;
+ let h='';
+ // snapshot + strengths + areas
+ const strengths=F.str.slice(0,4).map(r=>`<li><b>${esc((NICE[r.k]||MK[r.k].l).replace(/^./,x=>x.toUpperCase()))}</b>: ${valTxt(r.k,r.v)}, ${esc(r.st.t.toLowerCase())} (${fdate(r.t.date)}).</li>`);
+ const areas=F.dev.slice(0,3).map(r=>`<li><b>${esc((NICE[r.k]||MK[r.k].l).replace(/^./,x=>x.toUpperCase()))}</b>: ${valTxt(r.k,r.v)}, ${esc(r.st.t.toLowerCase())}. This may be an area to develop${r.caution?'; interpret cautiously (see testing notes)':''}.</li>`);
+ const sy=symRows(c).filter(r=>r.watch);if(areas.length<3&&sy.length)areas.push(`<li><b>Side-to-side difference</b>: ${esc(sy[0].m.l)}, ${fmt(sy[0].diff,0)}% higher on the ${sy[0].side}. Worth monitoring.</li>`);
+ h+=sec('Your snapshot','Your testing snapshot',`<p class="lead">${esc(snapshotTxt(c,F))}</p>
+  <div class="two"><div><h3>Your strengths</h3>${strengths.length?`<ul class="bl">${strengths.join('')}</ul>`:'<p class="mut">No results currently sit in the upper part of the reference ranges used. Your coach can talk you through the qualities that support your game.</p>'}</div>
+  <div><h3>Areas to develop or monitor</h3>${areas.length?`<ul class="bl">${areas.join('')}</ul>`:'<p class="mut">No results currently stand out as areas to develop.</p>'}</div></div>`,'first');
+ // physical qualities
+ const dcards=DOMS.map(d=>{const rs=d.keys.map(k=>({k,x:cur(c,k),any:series(c,MK[k]).length})).filter(r=>r.any);
+  if(!rs.length)return `<div class="dom nt"><h4>${esc(d.n)}</h4><p class="mut">Not included in this testing block.</p></div>`;
+  return `<div class="dom"><h4>${esc(d.n)}</h4><ul>${rs.map(r=>r.x?`<li><span>${esc((NICE[r.k]||MK[r.k].l).replace(/^./,x=>x.toUpperCase()))}</span><b>${valTxt(r.k,r.x.v)}</b><em>${esc(r.x.st.t)}</em></li>`:`<li><span>${esc(NICE[r.k]||MK[r.k].l)}</span><em>Not used in this report because the test needs to be repeated or reviewed.</em></li>`).join('')}</ul></div>`}).join('');
+ h+=sec('Your physical qualities','Your physical qualities',`<p class="lead">Each result is shown against a stated reference range. These are summaries, not diagnoses, and a result below a range says nothing about your quality as a footballer.</p><div class="doms">${dcards}</div>
+  ${symRows(c).length?`<div class="keep"><h3 style="margin-top:20px">Left–right balance</h3>${symBlock(c,false)}${symRows(c).length>6?'<p class="cap">Showing the six largest differences.</p>':''}</div>`:''}`);
+ // results explained
+ const cards=ATH_ORDER.map(k=>athCard(c,k)).filter(Boolean);
+ if(cards.length)h+=sec('Your results explained','What each result means',`<div class="tcards">${cards.join('')}</div>`);
+ // running pattern + aerobic/speed visual
+ const ms=cur(c,'mas'),mv=cur(c,'max_vel');
+ const rp=runPattern(c,false);
+ if(rp||(ms&&mv))h+=sec('Speed and running','How you run, and your speed range',`${ms&&mv?`<p>Your estimated aerobic speed and your top speed, with the gap between them (your speed reserve).</p><div class="ftg">${asrCurve(ms.v,mv.v,false)}</div>`:''}${rp?`<h3 style="margin-top:18px">Your current running pattern</h3>${rp}`:''}`);
+ // training influence
+ const dl=devLines(c,F);
+ h+=sec('How this may influence training','How this may influence training',`${dl.length?`<ul class="bl">${dl.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'<p>Your results do not point to one stand-out area; they will be read alongside your football training and goals.</p>'}
+  <p class="read"><b>Your coach will decide how this fits into your training</b> based on your full profile, football training, match schedule, injury history, and goals.</p>
+  ${S.summary[c.id]?`<p class="read"><b>From your coach.</b> ${esc(S.summary[c.id])}</p>`:''}`,'nb keepsec');
+ // personal trend
+ const tr=ATH_ORDER.concat(['sj','cmj_mrsi']).filter(k=>cur(c,k)).map(k=>{const x=cur(c,k),ci=changeInfo(c,k),m=MK[k];
+  return `<tr><td>${esc(k==='mas'?'Aerobic speed ('+(x.t.proto.mas||'aerobic test')+')':TC[k]?TC[k].name:m.l)}</td><td class="r">${valTxt(k,x.v)}<small class="mut" style="display:block">${fdate(x.t.date)}</small></td><td class="r">${ci.a?valTxt(k,ci.va)+`<small class="mut" style="display:block">${fdate(ci.a.date)}</small>`:'—'}</td><td>${esc(changeAth(c,k))}</td><td class="r">${esc(bandTxt(c,k))}</td></tr>`});
+ const sparks=ATH_ORDER.filter(k=>series(c,MK[k]).length>1).map(k=>`<div class="tsp"><div class="eb">${esc(TC[k].name)}</div>${miniTrend(c,k)}</div>`).join('');
+ h+=sec('Your personal trend','Your personal trend',`<div class="tw"><table class="at"><thead><tr><th>Test</th><th class="r">Current</th><th class="r">Previous</th><th>Change</th><th class="r">Reference band</th></tr></thead><tbody>${tr.join('')}</tbody></table></div>${sparks?`<div class="trs">${sparks}</div>`:''}
+  <p class="cap">A change only counts as meaningful when it is larger than the normal test-to-test variation for that test.</p>`,'nb');
+ // optional motor preference (athlete-safe version) is added by the caller
+ // notes + next testing + important note
+ const N=notesList(c,false);
+ h+=sec('Testing notes','Testing notes',`${N.length?`<ul class="bl">${N.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'<p>No testing notes.</p>'}`,'nb');
+ const re=ATH_ORDER.filter(k=>cur(c,k)).map(k=>TC[k].name);
+ h+=sec('Next testing','Next testing',`<p class="lead">${nt?`${nt.planned?'Planned for around':'Scheduled for'} <b>${fdLong(nt.d)}</b>.`:'To be confirmed with your coach.'} ${re.length?`We will reassess: ${esc(re.join(', '))}, using the same protocols so the results can be compared with this report.`:''}</p>
+  <div class="read imp"><b>Important note.</b> These results describe physical qualities measured under specific testing conditions. They guide training conversations and are not a diagnosis. Your coach will decide how to use this information within your training.</div>`,'nb keepsec');
+ return h;
+}
+// athlete-safe motor-preference print (no quadrant names, no risks)
+function motorAthlete(c){
+ if(!S.printMP)return '';const rp=runPattern(c,false);if(!rp)return '';
+ const runs=['acc','fly'].map(p=>({p,pt:(()=>{try{return mpPoint(c,p,null,S.mpRef)}catch(e){return null}})()})).filter(r=>r.pt);
+ return `<section class="sec mp-sec"><div class="eb">Running strategy (optional)</div><h2 class="h2">Your running strategy map</h2>
+  <p class="lead">This map places your step length and step rate, and your ground and air time, relative to a reference group of runners. It is a description of how you ran in this test, not a fixed label, and it is not used to judge you or to predict injury.</p>
+  <div class="qgrid">${runs.map(r=>{const m=mpSvg(c,r.p,true);return m?`<div class="qcard"><div class="eb">${r.p==='acc'?'Acceleration run':'Top-speed run'} · ${fdate(m.me.date)}</div>${m.svg}<p class="cap">Right: more time on the ground. Up: longer steps relative to step rate. The centre is the reference group average.</p></div>`:''}).join('')}</div></section>`;
+}
+// ---------- coach brief (Output B) ----------
+const weakRef=k=>{const r=REF_META[k];return !r||/proxy|other sport|different protocol|general population/.test(r.type)||/Collegiate|General/.test(r.level)};
+function focusCandidates(c,F){
+ const g=posGroup(c.position),byDom={};
+ F.dev.forEach(r=>{const k=r.k,T=TC[k];const dom=r.d;
+  const others=F.rows.filter(o=>o.d===dom&&o.k!==k),cons=others.length?others.filter(o=>o.st.s==='below'||o.st.s==='lower').length/others.length:null;
+  const first=changeInfo(c,k).state==='first',caut=r.caution,rel=(MC[k]||5)<=6,wr=weakRef(k);
+  const score=(T?2:0)+Math.min(2,margin(c,r)*2)+(cons==null?0:cons>=0.5?1:-0.5)+(rel?0.5:-0.5)-(caut?1.5:0)-(first?0.5:0)-(wr?1.5:0)+((dom.k==='aer'||dom.k==='speed')&&g&&g!=='gk'?0.5:0);
+  const f={k,r,T,score,cons,first,caut,dom,wr,sup:[]};
+  (byDom[dom.k]=byDom[dom.k]||[]).push(f)});
+ const out=[];Object.values(byDom).forEach(arr=>{arr.sort((a,b)=>b.score-a.score);const top=arr.find(f=>f.T)||arr[0];top.sup=arr.filter(f=>f!==top);out.push(top);arr.filter(f=>f!==top).forEach(f=>{f.under=top;out.push(f)})});
+ return out.sort((a,b)=>b.score-a.score);
+}
+function coachEvidence(T){const e=typeof T.ev==='string'?TC[T.ev].ev:T.ev;if(!e)return '<p class="mut">No direct training study is cited for this metric; rationale is mechanistic (theoretical).</p>';
+ return `<p>${esc(e.cite)}</p><ul class="evl"><li><b>Population:</b> ${esc(e.pop)}</li><li><b>Intervention:</b> ${esc(e.int)}</li><li><b>Outcome:</b> ${esc(e.out)}</li><li><b>Limitation:</b> ${esc(e.lim)}</li><li><b>Evidence type:</b> ${esc(e.dir)}</li></ul>`}
+function focusCard(c,f,i,nt,pl){
+ const k=f.k,x=f.r,m=MK[k],ci=changeInfo(c,k),T=f.T,t=x.t;
+ const nm={cmj:'Develop lower-body power and force expression',dj_rsi:'Develop reactive strength',imtp:'Develop maximal strength',sprint10:'Develop early acceleration',sprint20:'Develop acceleration',max_vel:'Develop top-speed running',mas:'Develop intermittent running capacity',broad_jump:'Develop horizontal power',nordic:'Develop eccentric hamstring strength'}[k]||('Develop '+(NICE[k]||m.l));
+ const proto=k==='mas'?`MAS estimated from ${t.proto.mas||'the aerobic test'}`:`${m.l}${protoOf(t,k)?' ('+protoOf(t,k)+')':''}`;
+ const why=`${proto} was ${valTxt(k,x.v)} on ${fdate(t.date)}, below the displayed reference band of ${bandTxt(c,k)} (${refShort(k)}). ${ci.state==='first'?'This is the athlete’s first recorded result, so there is no personal trend yet.':ci.state==='notcomparable'?'The previous result used a different protocol and is not compared.':changeCoach(c,k)+'.'}${f.sup.length?` Supporting results in the same domain: ${f.sup.map(y=>`${MK[y.k].l} ${valTxt(y.k,y.r.v)} (${fdate(y.r.t.date)}, below ${bandTxt(c,y.k)})`).join('; ')}.`:''}${f.cons!=null?` Related tests in this domain: ${f.cons>=0.5?'mostly consistent with this finding':'not consistent, which lowers confidence'}.`:''}`;
+ const rel=pw(c,T.dom==='react'||T.dom==='str'?'power':T.dom,T.why||'Acceleration and speed decide many contested moments in a match.')+(posGroup(c.position)?'':' Add the athlete’s position on the Athletes tab for position-specific relevance.');
+ const interp=k==='mas'?'The result suggests that aerobic / intermittent running capacity is a meaningful area for development. It is not a diagnosis of fitness and does not predict match performance on its own.':`The result may indicate that ${(NICE[k]||m.l)} is an area to develop. It does not by itself establish a training need; consider it alongside the rest of the profile.`;
+ const lim=[ci.state==='first'?'This is a first result.':'',k==='mas'?'MAS is protocol-dependent, and estimated VO₂max should not be treated as a directly measured value.':'',f.caut?'A test-quality flag applies (see data limitations).':'',`Reference: ${refMetaLine(k)}.`,'Interpret alongside match demands, training load, injury history and subsequent testing.'].filter(Boolean).join(' ');
+ return `<article class="fcard"><div class="eb">Training focus ${i+1} · ${pl}</div><h3>${esc(nm)}</h3>
+  <dl class="tpl">
+   <dt>Why this is a focus</dt><dd>${esc(why)}</dd>
+   <dt>Football relevance</dt><dd>${esc(rel)}</dd>
+   <dt>Interpretation</dt><dd>${esc(interp)}</dd>
+   <dt>Potential training emphasis</dt><dd>${esc(T.emph)}</dd>
+   <dt>Evidence / rationale</dt><dd>${coachEvidence(T)}</dd>
+   <dt>Limitations</dt><dd>${esc(lim)}</dd>
+   <dt>What to monitor</dt><dd>${esc(T.mon)}</dd>
+   <dt>Reassessment</dt><dd>${nt?fdLong(nt.d)+(nt.planned?' (planned: six weeks after the last test)':''):'To be scheduled.'}</dd>
+  </dl></article>`;
+}
+function coachBriefB(c){
+ const F=rankFindings(c),lt=c.tests[c.tests.length-1],nt=nextTest(c),who=c.name.replace(/^Example · /,'');
+ const qN=c.tests.reduce((a,t)=>a+(t.q||[]).filter(q=>q.state!=='note').length,0);
+ const fc=focusCandidates(c,F),focus=fc.filter(f=>f.T&&!f.under&&f.score>=2.5&&!f.caut&&!f.wr).slice(0,3),mon=fc.filter(f=>!focus.includes(f)&&!(f.under&&focus.includes(f.under)));
+ const lab=f=>f.score>=4?'Primary focus':'Secondary focus';
+ const pr=[];
+ F.rows.forEach(r=>{const fo=focus.find(x=>x.k===r.k||x.sup.some(y=>y.k===r.k));const p=fo?lab(fo):mon.some(x=>x.k===r.k)?'Monitor':(r.st.s==='above'||r.st.s==='upper'||r.st.s==='within')?'Maintain':'Monitor';pr.push({r,p})});
+ symRows(c).filter(s=>s.watch).forEach(s=>pr.push({sym:s,p:'Monitor'}));
+ ATH_ORDER.filter(k=>k!=='dsi'&&!series(c,MK[k]).length).forEach(k=>pr.push({nt:k,p:'Insufficient data'}));
+ {const sk=new Set();[...c.tests].reverse().forEach(t=>(t.q||[]).filter(q=>q.state==='review'&&!sk.has(q.k)).forEach(q=>{sk.add(q.k);pr.push({qq:q,t,p:'Insufficient data'})}))}
+ const sum=`${who}${c.position?' ('+c.position+')':''}: ${F.rows.length} referenced results across ${new Set(F.rows.map(r=>r.d.k)).size} domains. ${F.str.length?`Strengths: ${F.str.slice(0,3).map(r=>NICE[r.k]).join(', ')}. `:''}${focus.length?`Primary opportunities: ${focus.map(f=>NICE[f.k]).join(', ')}.`:'No finding currently meets the criteria for a primary training focus.'}`;
+ const strengths=F.str.slice(0,4).map(r=>`<li><b>${esc(MK[r.k].l)}</b> ${valTxt(r.k,r.v)} (${fdate(r.t.date)}): ${esc(r.st.t.toLowerCase())}; ${esc(refShort(r.k))}. ${esc(changeCoach(c,r.k))}</li>`);
+ const opps=F.dev.slice(0,4).map(r=>{const conf=r.caution?'low (quality flag)':changeInfo(c,r.k).state==='first'?'moderate (first result)':(MC[r.k]||5)>8?'moderate (noisier metric)':'moderate–high';return `<li><b>${esc(MK[r.k].l)}</b> ${valTxt(r.k,r.v)} (${fdate(r.t.date)}): below ${bandTxt(c,r.k)}; ${esc(refShort(r.k))}. Confidence: ${conf}.</li>`});
+ const lim=notesList(c,true);
+ const prRow=x=>x.r?`<tr><td>${esc(MK[x.r.k].l)}</td><td class="r">${valTxt(x.r.k,x.r.v)}</td><td>${esc(x.r.st.t)}</td><td><span class="pri p-${x.p.split(' ')[0].toLowerCase()}">${x.p}</span></td></tr>`
+  :x.sym?`<tr><td>${esc(x.sym.m.l)} (L–R)</td><td class="r">${fmt(x.sym.diff,0)}%</td><td>Side-to-side difference above the ${x.sym.thr}% working threshold</td><td><span class="pri p-monitor">Monitor</span></td></tr>`
+  :x.nt?`<tr><td>${esc(TC[x.nt].name)}</td><td class="r">—</td><td>Not tested; no interpretation available.</td><td><span class="pri p-insufficient">Insufficient data</span></td></tr>`
+  :`<tr><td>${esc(MK[x.qq.k]?MK[x.qq.k].l:x.qq.k)}</td><td class="r">—</td><td>Excluded or flagged due to test-quality/protocol issue (${fdate(x.t.date)}).</td><td><span class="pri p-insufficient">Insufficient data</span></td></tr>`;
+ const re=[...new Set(focus.map(f=>MK[f.k].l).concat(mon.map(f=>MK[f.k].l)))];
+ return `<section class="sec brief b2 first"><div class="eb">Coach performance brief · coach only</div><h2 class="h2">${esc(who)}</h2>
+  <div class="cv-meta bm">${[[c.position,'Position'],[c.ageY!=null?c.ageY+' yrs':null,'Age'],[lt?fdate(lt.date):null,'Testing date'],[`${c.tests.length} session${c.tests.length>1?'s':''}${c.tests.length?', since '+fdate(c.tests[0].date):''}`,'Testing history'],[qN?qN+' flag'+(qN>1?'s':''):'No flags','Data quality']].filter(x=>x[0]).map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
+  <h3>Performance summary</h3><p>${esc(sum)}</p>
+  <div class="two"><div><h3>Key strengths</h3>${strengths.length?`<ul class="bl">${strengths.join('')}</ul>`:'<p class="mut">None above or in the upper part of the stated references.</p>'}</div><div><h3>Key opportunities</h3>${opps.length?`<ul class="bl">${opps.join('')}</ul>`:'<p class="mut">No results below the stated references.</p>'}</div></div>
+</section><section class="sec brief b2"><div class="eb">Prioritised findings</div><h2 class="h2">Prioritised findings</h2><div class="tw"><table class="at"><thead><tr><th>Finding</th><th class="r">Result</th><th>Status</th><th>Priority</th></tr></thead><tbody>${pr.map(prRow).join('')}</tbody></table></div>
+  <p class="cap">Primary focus requires a result outside the reference, consistency with related tests, a reliable metric, football relevance and no quality flag. A value below a reference range does not automatically become a focus. Maximum three focuses.</p>
+ </section>
+ ${focus.length?`<section class="sec brief b2"><div class="eb">Training-focus cards</div><h2 class="h2">Suggested training focuses</h2><p class="lead">These interpret test results; they are not a programme and do not replace coaching judgement.</p><div class="fcards">${focus.map((f,i)=>focusCard(c,f,i,nt,lab(f))).join('')}</div></section>`:''}
+ <section class="sec brief b2"><div class="eb">Monitor and limitations</div><h2 class="h2">Monitor, data limitations and next testing</h2>
+  <h3>Monitor</h3>${mon.length||symRows(c).some(s=>s.watch)?`<ul class="bl">${mon.map(f=>`<li><b>${esc(MK[f.k].l)}</b> ${valTxt(f.k,f.r.v)}: ${f.wr?'below a reference that is not a close match for this athlete (see reference sources)':f.caut?'quality flag, retest with consistent technique before interpreting':f.first?'first result, below the reference; confirm on retest':'below the reference but not consistent across related tests'}.</li>`).join('')}${symRows(c).filter(s=>s.watch).map(s=>`<li><b>${esc(s.m.l)}</b>: ${fmt(s.diff,0)}% side-to-side difference (higher on the ${s.side}). Interpret with injury history and repeated testing; not an injury-risk estimate.</li>`).join('')}</ul>`:'<p class="mut">Nothing additional to monitor.</p>'}
+  <h3>Data limitations</h3>${lim.length?`<ul class="bl">${lim.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'<p class="mut">None recorded.</p>'}
+  <h3>Next testing</h3><p>${nt?`${fdLong(nt.d)}${nt.planned?' (planned: six weeks after the last test; set next_test_date on the Athletes tab to fix a date)':''}.`:'To be scheduled.'} ${re.length?`Decision-relevant metrics: ${esc(re.join(', '))}.`:''} Repeat on the same devices and protocols.</p>
+  <h3>Evidence notes</h3><p class="cap">Citations, populations, interventions, outcomes and limitations are listed on each focus card. Reference ranges: see the reference sources table in Data &amp; settings; each range states its population, device and type.</p>
+ </section>`;
+}
+// coach test history (brief section 9, page 5)
+function testHistory(c){
+ const rows=[];M.filter(m=>!m.param&&m.g!=='Running'&&series(c,m).length).forEach(m=>{const s=series(c,m).filter(t=>rep(t,m)!=null);if(!s.length)return;
+  const t=s[s.length-1],v=rep(t,m),prev=[...s.slice(0,-1)].reverse().find(p=>protoOf(p,m.k)===protoOf(t,m.k)),pv=prev?rep(prev,m):null,d=pv?(v-pv)/Math.abs(pv)*100:null,thr=MC[m.k]||5;
+  const q=[];c.tests.forEach(tt=>(tt.q||[]).filter(x=>x.k===m.k).forEach(x=>q.push(`${x.state==='caution'?'Interpret cautiously':x.state==='review'?'Excluded':'Note'} (${fdate(tt.date).replace(/ \d{4}$/,'')})`)));
+  const earlier=s.slice(0,-1).filter(p=>p!==prev).map(p=>`${fdate(p.date).replace(/ \d{4}$/,'')}: ${fmt(rep(p,m),m.d)}`).join(' · ');
+  rows.push(`<tr><td>${esc(m.l)}${protoOf(t,m.k)?`<small class="mut" style="display:block">${esc(protoOf(t,m.k))}</small>`:''}</td><td class="r">${fmt(v,m.d)} ${esc(m.u)}<small class="mut" style="display:block">${fdate(t.date)}</small></td><td class="r">${pv!=null?fmt(pv,m.d)+`<small class="mut" style="display:block">${fdate(prev.date)}</small>`:'—'}</td><td class="r">${d!=null?(d>=0?'+':'')+fmt(d,1)+'%':'—'}</td><td>${d==null?(s.length===1?'First result':'Not comparable'):Math.abs(d)>=thr?`Yes (±${thr}%)`:`No (±${thr}%)`}</td><td class="r">${esc(bandTxt(c,m.k))}</td><td>${q.length?esc(q.join(', ')):'OK'}</td><td class="mut ec">${esc(earlier)}</td></tr>`)});
+ return `<div class="tw"><table class="at th"><thead><tr><th>Test</th><th class="r">Latest</th><th class="r">Previous</th><th class="r">Change</th><th>Meaningful?</th><th class="r">Reference</th><th>Quality</th><th class="ec">Earlier results</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+  <p class="cap">Meaningful-change thresholds are metric-specific working values based on typical test–retest variation; refine them with your own squad's reliability data. Previous = the most recent earlier result from the same device or protocol. Earlier results are listed on screen.</p>`;
+}
+function refSourcesTable(c){
+ const ks=Object.keys(REF_META).filter(k=>series(c,MK[k]||{k}).length);if(!ks.length)return '';
+ return `<div class="tw"><table class="at"><thead><tr><th>Metric</th><th class="r">Range</th><th>Population · level</th><th>Device / protocol</th><th>Source</th><th>Type</th></tr></thead><tbody>${ks.map(k=>{const r=REF_META[k];return `<tr><td>${esc(MK[k].l)}</td><td class="r">${esc(bandTxt(c,k))}</td><td>${esc(r.pop)} · ${esc(r.level)} · ${esc(r.pos)} · ${esc(r.age)}</td><td>${esc(r.device)}</td><td>${esc(r.ver)}</td><td>${esc(r.type)}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+
+// pick named sections out of the athlete report
+function athPart(c,names){const h=athleteReport(c);return names.map(n=>{const i=h.indexOf('<!--@'+n+'-->');if(i<0)return '';const j=h.indexOf('<!--@',i+5);return h.slice(i,j<0?h.length:j)}).join('')}
+
+
 /* ---------- model ---------- */
 let CLIENTS=[],RAW={a:'',r:''};
 function build(){
  const aRows=parseCSV(RAW.a),rRows=parseCSV(RAW.r),by={};
  CLIENTS=aRows.filter(r=>r.name).map((r,i)=>{
   const bd=isoDate(r.birthdate),c={id:String(r.id||('a'+i)).trim(),name:r.name,position:r.position||'',dob:bd,ageY:bd?age(bd):num(r.age),
-   sex:/^f/i.test(r.sex||'')?'F':/^m/i.test(r.sex||'')?'M':null,height:num(r.height_cm),leg:num(r.leg_length_cm),bw:num(r.weight_kg),injury:r.injury_hx||'',
+   sex:/^f/i.test(r.sex||'')?'F':/^m/i.test(r.sex||'')?'M':null,height:num(r.height_cm),leg:num(r.leg_length_cm),bw:num(r.weight_kg),injury:r.injury_hx||'',next:isoDate(r.next_test_date)||null,
    category:'Athlete',sport:'Football',tendon:false,norm:'pro',side:null,tests:[]};
   by[c.id]=c;by['n:'+norm(c.name)]=c;return c});
  rRows.forEach(r=>{mapExport(r);const c=by[String(r.athlete_id||'').trim()]||by['n:'+norm(r.name||r.player)];if(!c)return;const t=rowToTest(r,c);if(t.date)c.tests.push(t)});
@@ -1142,15 +1698,15 @@ function trendSvg(c,m){
 
 /* ---------- quadrants + density heat map ---------- */
 const QUADS=[
- {id:'strpow',t:'Strength and power',s:'Maximal strength against jump height',x:{k:'imtp'},y:{k:'cmj'},lab:{tl:'Explosive, strength lagging',tr:'Strong and explosive',bl:'Build both',br:'Strong, not yet explosive'}},
- {id:'strspd',t:'Strength and speed',s:'Lower-body strength against top speed',x:{k:'tb_1rm_bw'},y:{k:'max_vel'},lab:{tl:'Fast, strength lagging',tr:'Strong and fast',bl:'Build both',br:'Strong, build speed'}},
- {id:'acc',t:'Force and acceleration',s:'Maximal force against the first 10 m',x:{k:'imtp'},y:{k:'sprint10'},lab:{tl:'Quick, force lagging',tr:'Strong and quick',bl:'Build both',br:'Strong, build acceleration'}},
- {id:'ssc',t:'Elastic vs concentric',s:'How much the countermovement adds',x:{k:'sj'},y:{k:'cmj'},lab:{tl:'Elastic, build base power',tr:'Powerful and elastic',bl:'Build both',br:'Powerful, poor elastic use'}},
- {id:'asr',t:'Speed reserve',s:'Aerobic speed against top speed',x:{k:'mas'},y:{k:'max_vel'},lab:{tl:'Speed-led, build the engine',tr:'Fast with a big engine',bl:'Build both',br:'Engine-led, build speed'}},
- {id:'ham',t:'Hamstring strength and speed',s:'Top speed against eccentric hamstring strength',x:{k:'nordic'},y:{k:'max_vel'},lab:{tl:'Fast, hamstrings lagging',tr:'Fast and strong',bl:'Build both',br:'Strong, build speed'}},
- {id:'groin',t:'Adductor and hamstring strength',s:'Adductor strength against hamstring strength',x:{k:'nordic'},y:{k:'hip_add'},lab:{tl:'Adductor-dominant',tr:'Strong in both',bl:'Build both',br:'Adductors lagging'}},
- {id:'strat',t:'Jump strategy',s:'How quickly they jump against how high',x:{k:'cmj_ct'},y:{k:'cmj'},lab:{tl:'Quick and high',tr:'High, but slow to get there',bl:'Quick, but low',br:'Slow and low'}},
- {id:'react',t:'Reactive strength',s:'Bounce off a drop against jump explosiveness',x:{k:'cmj_mrsi'},y:{k:'dj_rsi'},lab:{tl:'Fast spring, slower jump',tr:'Reactive and explosive',bl:'Build both',br:'Explosive jump, slower spring'}},
+ {id:'strpow',t:'Strength and power',s:'Maximal strength against jump height',x:{k:'imtp'},y:{k:'cmj'},lab:{tl:'Higher jump, lower strength',tr:'Higher on both',bl:'Lower on both',br:'Higher strength, lower jump'}},
+ {id:'strspd',t:'Strength and speed',s:'Lower-body strength against top speed',x:{k:'tb_1rm_bw'},y:{k:'max_vel'},lab:{tl:'Faster, lower strength',tr:'Higher on both',bl:'Lower on both',br:'Higher strength, lower top speed'}},
+ {id:'acc',t:'Force and acceleration',s:'Maximal force against the first 10 m',x:{k:'imtp'},y:{k:'sprint10'},lab:{tl:'Quicker 10 m, lower force',tr:'Higher force, quicker 10 m',bl:'Lower on both',br:'Higher force, slower 10 m'}},
+ {id:'ssc',t:'CMJ and squat jump',s:'Jump height with and without a countermovement',x:{k:'sj'},y:{k:'cmj'},lab:{tl:'Higher CMJ relative to SJ',tr:'Higher on both',bl:'Lower on both',br:'Higher SJ relative to CMJ'}},
+ {id:'asr',t:'Speed reserve',s:'Aerobic speed against top speed',x:{k:'mas'},y:{k:'max_vel'},lab:{tl:'Higher top speed, lower MAS',tr:'Higher on both',bl:'Lower on both',br:'Higher MAS, lower top speed'}},
+ {id:'ham',t:'Hamstring strength and speed',s:'Top speed against eccentric hamstring strength',x:{k:'nordic'},y:{k:'max_vel'},lab:{tl:'Faster, lower Nordic force',tr:'Higher on both',bl:'Lower on both',br:'Higher Nordic force, lower top speed'}},
+ {id:'groin',t:'Adductor and hamstring strength',s:'Adductor strength against hamstring strength',x:{k:'nordic'},y:{k:'hip_add'},lab:{tl:'Higher adductor, lower Nordic',tr:'Higher on both',bl:'Lower on both',br:'Higher Nordic, lower adductor'}},
+ {id:'strat',t:'Jump strategy',s:'How quickly they jump against how high',x:{k:'cmj_ct'},y:{k:'cmj'},lab:{tl:'Quick and high',tr:'High with a longer contraction',bl:'Quick, lower height',br:'Longer contraction, lower height'}},
+ {id:'react',t:'Reactive strength',s:'Bounce off a drop against jump explosiveness',x:{k:'cmj_mrsi'},y:{k:'dj_rsi'},lab:{tl:'Higher RSI, lower RSI-mod',tr:'Higher on both',bl:'Lower on both',br:'Higher RSI-mod, lower RSI'}},
 ];
 const MS_TABLE={1:['left','bottom'],2:['bottom','right'],3:['left','right'],4:['right','top'],5:[['right','top'],['bottom','left']],6:['bottom','top'],7:['left','top'],8:['top','left'],9:['top','bottom'],10:[['top','left'],['right','bottom']],11:['top','right'],12:['right','left'],13:['right','bottom'],14:['bottom','left']};
 function msSegs(vals,gw,gh,th){
@@ -1422,7 +1978,7 @@ function scScore(c,k,kind,t){
  const f=(v-a)/(b-a);return {v,txt,s:f<0?0:f<0.5?1:f<=1?2:3};
 }
 function hbars(rows){
- const mx=Math.max(...rows.map(r=>r[1]))*1.06;
+ const mx=Math.max(...rows.map(r=>r[1]));
  return `<div class="hbs">${rows.map(([l,v,u,cls,d])=>`<div class="hb"><div class="hbl"><span>${esc(l)}</span><b>${fmt(v,d||0)} <small>${esc(u)}</small></b></div><div class="hbt"><span class="hbf ${cls}" style="width:${v/mx*100}%"></span></div></div>`).join('')}</div>`;
 }
 function ppanel(o){
@@ -1442,22 +1998,22 @@ function powerSection(c){
   P.push(ppanel({eb:'Force',title:'Maximum force vs force in the jump',
    def:clin?'IMTP peak force against CMJ concentric peak force; DSI = CMJ ÷ IMTP. Band 0.6–0.8 (Sheppard 2011; method matters, Comfort 2018).':'How much force you can produce at your strongest, pulling on a fixed bar, and how much of it you actually use when you jump.',
    vis:hbars([['Maximum force (IMTP)',imtpN,'N','f-dark'],['Force in the jump (CMJ)',dyn,'N','f-amber']]),
-   rname:'Dynamic strength index',rv:fmt(dsi,2),chip:T.st,rvis:gauge(dsi,{lo:0.3,hi:1.1,band:[0.6,0.8],ends:['Speed limit','Strength limit'],bandL:'0.6–0.8'}),
+   rname:'Dynamic strength index',rv:fmt(dsi,2),chip:T.st,rvis:gauge(dsi,{lo:0.3,hi:1.1,band:[0.6,0.8],ends:['Lower','Higher'],bandL:'0.6–0.8'}),
    read:clin?T.clin:T.plain}))} else missing.push(imtpN==null?'IMTP (maximum force)':'CMJ concentric peak force (for DSI)');
  if(sj!=null&&cmj!=null&&eur!=null){const T=hlTile(c,'eur'),add=cmj-sj;
-  P.push(ppanel({eb:'Muscle vs elastic',title:'Jump from still vs jump with a dip',
-   def:clin?'Squat jump (concentric only) against CMJ (slow SSC). EUR = CMJ ÷ SJ, band 0.9–1.15 (McGuigan 2006).':'A jump from a still squat is your muscles on their own. Adding a quick dip lets muscles and tendons store and give back energy, like a spring.',
-   vis:hbars([['Squat jump: muscle only',sj,'cm','f-soft',1],['With a dip: muscle + spring',cmj,'cm','f-dark',1]]),
-   rname:'Eccentric utilisation ratio',rv:fmt(eur,2),chip:T.st,rvis:gauge(eur,{lo:0.7,hi:1.35,band:[0.9,1.15],ends:['Muscle-driven','Spring-driven'],bandL:'0.9–1.15'}),
+  P.push(ppanel({eb:'Jump with and without a dip',title:'Squat jump vs countermovement jump',
+   def:clin?'Squat jump (concentric only) against CMJ (slow SSC). EUR = CMJ ÷ SJ, band 0.9–1.15 (McGuigan 2006).':'A squat jump starts from a still position. A countermovement jump (CMJ) adds a quick dip first. Comparing the two is a supporting measure, read alongside your other jump results.',
+   vis:hbars([['Squat jump (no dip)',sj,'cm','f-soft',1],['CMJ (with a dip)',cmj,'cm','f-dark',1]]),
+   rname:'Eccentric utilisation ratio',rv:fmt(eur,2),chip:T.st,rvis:gauge(eur,{lo:0.7,hi:1.35,band:[0.9,1.15],ends:['Lower','Higher'],bandL:'0.9–1.15'}),
    rsub:`The dip adds ${add>=0?'':'−'}${fmt(Math.abs(add),1)} cm`,read:clin?T.clin:T.plain}))} else missing.push('squat jump (for EUR)');
- if(ct!=null&&rsi!=null){const rf=refFor(c,'dj_rsi'),st=ct>=250?['Absorb, then push','c-amber']:['Fast bounce','c-sage'];
+ if(ct!=null&&rsi!=null){const rf=refFor(c,'dj_rsi'),rs=refStatus(c,'dj_rsi',rsi),st=[rs.t,rs.s==='below'?'c-amber':rs.s==='none'?'c-stone':'c-sage'];
   P.push(ppanel({eb:'Reactive',title:'Bounce off a drop',
-   def:clin?'Drop jump: fast SSC under 250 ms contact (Flanagan & Comyns 2008). RSI = jump height (m) ÷ contact time (s).':'Dropping off a box and bouncing straight back up tests the fast spring you use when sprinting and changing direction.',
+   def:clin?'Drop jump: fast SSC under 250 ms contact (Flanagan & Comyns 2008). RSI = jump height (m) ÷ contact time (s).':'You dropped from a box and jumped again as quickly and as high as you could. RSI compares jump height with time on the ground.',
    vis:(djh!=null?hbars([['Height back up',djh,'cm','f-dark',1]]):'')+`<div class="hbl" style="margin-top:12px"><span>Time on the ground</span><b>${fmt(ct)} <small>ms</small></b></div>`+gauge(ct,{lo:400,hi:120,band:[250,120],ends:['Long contact','Short contact'],bandL:'Fast: < 250 ms'}),
    rname:'Drop jump RSI',rv:fmt(rsi,2),chip:st,rvis:rf?gauge(rsi,{lo:Math.min(rf.r[0]*.6,rsi*.9),hi:Math.max(rf.r[1]*1.3,rsi*1.1),band:rf.r,ends:['Lower','Higher'],bandL:`${fmt(rf.r[0],1)}–${fmt(rf.r[1],1)}`}):'',
-   read:(clin?`Contact ${fmt(ct)} ms: ${ct<250?'fast':'slow'} SSC. RSI ${fmt(rsi,2)}${rf?`, reference ${fmt(rf.r[0],1)}–${fmt(rf.r[1],1)} (McMahon 2021)`:''}.${lt('dri')!=null?` DRI ${fmt(lt('dri'),2)} (${DRI_TIERS[driTier(lt('dri'))].n}).`:''}`:(ct>=250?'You land, absorb, then push. That is a slower spring: sprinting and changing direction need quicker contacts.':'You bounce straight back off the ground in under a quarter of a second, the way sprinting and changing direction need.'))+dropRead(c,clin)}))} else missing.push('drop jump with contact time');
+   read:(clin?`Contact ${fmt(ct)} ms: ${ct<250?'fast':'slow'} SSC. RSI ${fmt(rsi,2)}${rf?`, reference ${fmt(rf.r[0],1)}–${fmt(rf.r[1],1)} (McMahon 2021)`:''}.${lt('dri')!=null?` DRI ${fmt(lt('dri'),2)} (${DRI_TIERS[driTier(lt('dri'))].n}).`:''}`:`A good RSI comes from jumping high while spending little time on the ground: ${rf?`in professional football, drop-jump RSI usually sits around ${fmt(rf.r[0],1)}–${fmt(rf.r[1],1)}. Yours is ${fmt(rsi,2)}, ${stPhrase(rs)}.`:`yours is ${fmt(rsi,2)}.`} ${ct<250?`Your contact time (${fmt(ct)} ms) is already short, so jump height off the box is where your RSI can grow.`:`Your contact time (${fmt(ct)} ms) is on the longer side, so both a quicker contact and more height off the box would lift your RSI.`} We read it over repeated tests, as technique and drop height affect it.`)+dropRead(c,clin)}))} else missing.push('drop jump with contact time');
  if(!P.length)return `<section class="sec"><div class="eb">Power profile</div><h2 class="h2">How ${esc(who)} produces power</h2><p class="lead">Test IMTP, squat jump, CMJ (with force) and a drop jump to build the power profile.</p></section>`;
- const ew=eur==null?null:eur<0.9?'Muscle-driven':eur>1.15?'Spring-driven':'Muscle and spring balanced',fw=dsi==null?null:dsi<0.6?'Strength in reserve':dsi<=0.8?'Uses strength well':'Strength is the ceiling',rw=ct==null?null:ct<250?'Fast bounce':'Slow bounce';
+ const ew=null,fw=dsi==null?null:'DSI '+fmt(dsi,2),rw=rsi==null?null:'RSI '+fmt(rsi,2)+' · '+refStatus(c,'dj_rsi',rsi).t.replace(' reference range',' range');
  return `<section class="sec"><div class="eb">Power profile</div><h2 class="h2">How ${esc(who)} produces power</h2>
   <div class="ptags">${[ew,fw,rw].filter(Boolean).map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
   <div class="pps">${P.join('')}</div>
@@ -1485,13 +2041,13 @@ const PLAIN_REF={cmj_jh:['Jump height','How high you jump'],cmj_rsimod:['Jump ex
 function hlTile(c,key){
  const clin=S.mode==='clin',lt=k=>{const t=last(c,MK[k]);return t?rep(t,MK[k]):null};
  const G='c-sage',A='c-amber',R='c-flag',N='c-stone';
- const since=m=>series(c,m).length>1?chg(c,m)+' since first test':'First test';
+ const since=m=>series(c,m).length>1?chg(c,m)+'':'First result';
  if(key.startsWith('lsi:')){
   const k=key.slice(4),m=MK[k],l=lastLsi(c,m);if(!l)return null;const v=l.v,d=l.n>1?v-l.first:null;
   return {title:clin?`${m.l} symmetry`:`${PLAIN_LSI[k]||m.l}: ${c.side?'sore vs good leg':'left vs right'}`,v,dp:0,unit:'%',
    vis:gauge(v,{lo:50,hi:100,band:[90,100],ends:['Gap','Even'],bandL:'90%+'}),
-   st:v>=90?['Even',G]:v>=80?['Close',A]:['Gap',R],
-   plain:v>=90?'Both legs are within 10% of each other.':`${c.side?'The sore leg':'The weaker leg'} is at ${fmt(v,0)}% of the other. We want 90% or more before ${c.tendon?'moving up a phase':'full training load'}.`,
+   st:v>=90?['Similar',G]:v>=80?['Some difference',A]:['Worth monitoring',A],
+   plain:v>=90?'Both legs are within 10% of each other.':`One leg is at ${fmt(v,0)}% of the other. A side-to-side difference is common and is not a diagnosis; we may monitor it over repeated tests.`,
    clin:`${m.l} LSI ${fmt(v,0)}% (${c.side?'affected ÷ unaffected':'weaker ÷ stronger'}). 90% threshold.`,
    sub:d!=null?`<span class="${d>=0?'up':'down'}">${d>=0?'+':''}${fmt(d,0)} pts</span> since first test`:'First test'};
  }
@@ -1513,18 +2069,18 @@ function hlTile(c,key){
  }
  if(key==='dsi'){
   const t=last(c,m),how=t&&t.dsiFrom==='calc'?'CMJ concentric peak force ÷ IMTP peak force':'the force-plate DSI export';
-  return {title:clin?'Dynamic strength index (DSI)':'Strength used in the jump (DSI)',v,dp:2,unit:'',
-   vis:gauge(v,{lo:0.3,hi:1.1,band:[0.6,0.8],ends:['Speed limit','Strength limit'],bandL:'0.6–0.8'}),
-   st:v<0.6?['Strength not used fast',A]:v<=0.8?['Balanced',G]:['Needs more strength',A],
-   plain:v<0.6?'You are stronger than your jump shows. The next step is learning to use that strength quickly: explosive, faster work.':v<=0.8?'Strength and speed are in balance. Keep building both.':'You already use most of your strength when you jump. Getting stronger is what will lift the jump.',
-   clin:`DSI ${fmt(v,2)} = ${how}. Band 0.6–0.8 (Sheppard 2011): under 0.6 bias ballistic work, over 0.8 bias maximal strength. The value depends on the method (Comfort 2018).`,sub:since(m)};
+  return {title:clin?'Dynamic strength index (DSI)':'Jump force vs maximal strength (DSI)',v,dp:2,unit:'',
+   vis:gauge(v,{lo:0.3,hi:1.1,band:[0.6,0.8],ends:['Lower','Higher'],bandL:'0.6–0.8'}),
+   st:v<0.6?['Below the target band',A]:v<=0.8?['Within the target band',G]:['Above the target band',A],
+   plain:v<0.6?'Your strength is relatively high compared with the force you express in a jump. This may indicate an opportunity to develop faster force application; it is one interpretation alongside your other results.':v<=0.8?'Your jump force and your maximal strength are in proportion with each other.':'The force you express in a jump is high relative to your maximal strength. This may make maximal strength a useful area to keep building; it is one interpretation alongside your other results.',
+   clin:`DSI ${fmt(v,2)} = ${how}. Band 0.6–0.8 (Sheppard 2011): a supporting metric, not a standalone prescription tool; confirm with repeated jump testing, sprint performance and training response. The value depends on the method (Comfort 2018).`,sub:since(m)};
  }
  if(key==='eur'){
-  return {title:clin?'Eccentric utilisation ratio (EUR)':'Spring from the dip (EUR)',v,dp:2,unit:'',
-   vis:gauge(v,{lo:0.7,hi:1.35,band:[0.9,1.15],ends:['Dip unused','Relies on dip'],bandL:'0.9–1.15'}),
-   st:v<0.9?['Not using the dip',A]:v<=1.15?['Using the dip well',G]:['Push power lagging',A],
-   plain:v<0.9?'You jump about as high from a still squat as with a dip first, so the dip is not storing and returning energy yet.':v<=1.15?'The quick dip adds height, like loading a spring. That is what we want.':'You rely heavily on the bounce from the dip. Pushing from a still position is the part to build.',
-   clin:`EUR ${fmt(v,2)} = CMJ height ÷ squat jump height (McGuigan 2006). Band 0.9–1.15: low = poor slow-SSC use, high = concentric-only power lags.`,sub:since(m)};
+  return {title:clin?'Eccentric utilisation ratio (EUR)':'CMJ vs squat jump (EUR)',v,dp:2,unit:'',
+   vis:gauge(v,{lo:0.7,hi:1.35,band:[0.9,1.15],ends:['Lower','Higher'],bandL:'0.9–1.15'}),
+   st:v<0.9?['Below the target band',A]:v<=1.15?['Within the target band',G]:['Above the target band',A],
+   plain:'Compares your jump with a quick dip (CMJ) and from a still squat. It can change because either jump changes, so it is read alongside your other jump results.',
+   clin:`EUR ${fmt(v,2)} = CMJ height ÷ squat jump height (McGuigan 2006). Band 0.9–1.15: a supporting ratio: it can change because either jump changes and does not directly measure tendon stiffness or SSC function.`,sub:since(m)};
  }
  if(key==='dri'){
   const s=series(c,m),d=s.length>1?pc(rep(s[0],m),v):null,ct=lt('dj_ct'),dh=lt('dj_edh')!=null?lt('dj_edh'):lt('dj_height'),dhL=lt('dj_edh')!=null?'Effective drop':'Box (no EDH entered)';
@@ -1541,7 +2097,7 @@ function hlTile(c,key){
    vis=gauge(v,{lo,hi,band:[a,b],ends:m.lb?['Slower','Faster']:['Lower','Higher'],bandL:`${fmt(a,m.d)}–${fmt(b,m.d)}`});
    const below=m.lb?v>b:v<a,above=m.lb?v<a:v>b;st=below?['Below range',A]:above?['Above range',G]:['In range',G];}
   else{vis=spark(c,m);st=['Own baseline',N]}
-  const grp=rf?'the professional football reference range':'';
+  const grp=rf?'the reference range used in this report':'';
   return {title:clin?m.l:P[0],v,dp:m.d,unit:m.u,vis,st,
    plain:`${P[1]}${rf?`, compared with ${grp}.`:', compared with your own earlier tests.'}`,
    clin:`${m.l} ${fmt(v,m.d)} ${m.u}${rf?`. ${NORM_SETS[rf.set].short} band ${fmt(Math.min(...rf.r),m.d)}–${fmt(Math.max(...rf.r),m.d)}${REF_SRC[key]?` (${REF_SRC[key]})`:''}`:'. No reference set'}.`,sub:since(m)};
@@ -1661,6 +2217,14 @@ function ftGraph(c,t,t0,clin){
  return `<div class="ftg"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Countermovement jump force–time curve">${g}</svg>${leg}
   <p class="cap" style="margin-top:8px">${clin?'Drawn from exported ForceDecks values. The blue dots and the phase durations are measured; the line between them is a typical CMJ shape, not the raw force trace. Flight is not to scale.':'The blue dots and the timings are your measured numbers. The line joining them shows the typical shape of a jump.'}</p></div>`;
 }
+function jumpCoachTxt(c){
+ const g=k=>{const t=last(c,MK[k]);return t?rep(t,MK[k]):null},jh=g('cmj'),dp=g('cmj_depth'),ct=g('cmj_ct'),ecc=g('cmj_ecc_dur'),con=g('cmj_con_dur'),r=g('cmj_mrsi');
+ const p=[];if(jh!=null)p.push(`CMJ height ${fmt(jh,1)} cm (${refStatus(c,'cmj',jh).t.toLowerCase()})`);
+ if(r!=null)p.push(`RSI-mod ${fmt(r,2)} (${refStatus(c,'cmj_mrsi',r).t.toLowerCase()})`);
+ const s=[];if(dp!=null)s.push(`${fmt(dp,0)} cm countermovement depth`);if(ecc!=null&&con!=null)s.push(`${fmt(ecc)} ms eccentric and ${fmt(con)} ms concentric duration`);else if(ct!=null)s.push(`${fmt(ct)} ms contraction time`);
+ const long=(dp!=null&&dp>38)||(ct!=null&&ct>=900)||(ecc!=null&&ecc>=550);
+ return `${p.join('; ')}${p.length?'. ':''}${s.length?'Strategy: '+s.join(', ')+'. ':''}${long?'A longer, deeper countermovement may reflect a force-dominant strategy; it is not automatically a limitation. ':''}CMJ height is the primary outcome; force–time variables describe strategy and are read together, not in isolation.`;
+}
 function jumpSection(c){
  const has_=['cmj','cmj_mrsi','cmj_ct','cmj_ppbm','cmj_ecc_dur','cmj_fzv'].some(k=>series(c,MK[k]).length);if(!has_)return '';
  const clin=S.mode==='clin',who=firstName(c),lt=k=>{const t=last(c,MK[k]);return t?rep(t,MK[k]):null},lastT=last(c,MK.cmj)||last(c,MK.cmj_ct);
@@ -1670,11 +2234,11 @@ function jumpSection(c){
  const rd=['cmj','cmj_mrsi','cmj_ct'].map(k=>[k,cmjChange(c,k)]).filter(x=>x[1]);
  const tired=rd.some(([k,x])=>k==='cmj_mrsi'&&x.real&&!x.good)&&rd.some(([k,x])=>k==='cmj_ct'&&x.real&&!x.good);
  const real=rd.filter(([,x])=>x.real),nm={cmj:clin?'Jump height':'jump height',cmj_mrsi:'RSI-modified',cmj_ct:clin?'Contraction time':'time to take off'};
- const ready=!rd.length?null:tired?['watch',clin?'RSI-mod down and contraction time up beyond normal variation: a typical neuromuscular fatigue signature. Check recent load.':'You took longer to jump and got less out of it than last time. That usually means tiredness, not lost fitness.']
-  :real.length?['info',real.map(([k,x])=>`${nm[k]} ${x.d>=0?'+':''}${fmt(x.d,1)}%`).join(', ').replace(/^./,s=>s.toUpperCase())+(clin?' vs the previous test, beyond normal variation.':' since last time, a real change. Everything else is within normal day-to-day ups and downs.')]
+ const ready=!rd.length?null:tired?['watch',clin?'RSI-mod down and contraction time up beyond normal variation. This may be consistent with fatigue; check recent load before interpreting it as a change in capacity.':'You took longer to jump and got less height than last time. This can happen with tiredness, so we will look at it again at the next test.']
+  :real.length?['info',real.map(([k,x])=>`${nm[k]} ${x.d>=0?'+':''}${fmt(x.d,1)}%`).join(', ').replace(/^./,s=>s.toUpperCase())+(clin?' vs the previous test, beyond normal variation.':' since last time, more than normal test-to-test variation. Everything else is within normal variation.')]
   :['good',clin?'Jump height, RSI-mod and contraction time all within normal variation of the previous test.':'Nothing has changed beyond normal day-to-day ups and downs since your last test.'];
- return `<section class="sec"><div class="eb">How ${esc(who)} jumps</div><h2 class="h2">${esc(D[1])}</h2>
-  <p class="lead">${esc(clin?D[3]:D[2])}</p>
+ return `<section class="sec"><div class="eb">Jump strategy</div><h2 class="h2">CMJ force–time profile</h2>
+  <p class="lead">${esc(clin?jumpCoachTxt(c):(cur(c,'cmj')?tellsUs(c,'cmj',cur(c,'cmj'))+' '+changeAth(c,'cmj'):''))}</p>
   ${T?ftGraph(c,T,T0,clin):`<p class="cap">Add the VALD CMJ export (eccentric and concentric duration, eccentric and concentric peak force, force at zero velocity and body weight) to draw ${esc(who)}'s force–time curve.</p>`}
   ${ready?`<div class="read r-${ready[0]}" style="margin-top:14px"><b>${clin?'Since the last test.':'Compared with last time.'}</b> ${esc(ready[1])}</div>`:''}
  </section>`;
@@ -1683,13 +2247,13 @@ function symmetrySection(c){
  const pm=M.filter(m=>m.p&&m.g!=='Running'&&lastLsi(c,m)&&(S.mode==='clin'||!['cmj_ei','cmj_ci','cmj_li'].includes(m.k)));
  if(!pm.length)return '';
  let h=`<section class="sec"><div class="eb">Left vs right</div><h2 class="h2">Symmetry across single-leg tests</h2>
-  <p class="lead">${c.side?`Amber is the affected ${c.side==='L'?'left':'right'} leg.`:'Both legs, latest test.'} Under 90% is flagged.</p>
+  <p class="lead">Both legs, latest test. A side-to-side difference is common and is not a diagnosis; differences above each test's working threshold are marked as worth monitoring.</p>
   <div class="sym"><div class="symH"><span>Test</span><span>Left</span><span>Right</span><span>Symmetry</span></div>`;
  pm.forEach(m=>{const l=lastLsi(c,m),t=l.t,L=t.v[m.k+'_L'],R=t.v[m.k+'_R'],mx=Math.max(L,R),cls=s=>c.side?(c.side===s?'inv':'uninv'):'neu';
   h+=`<div class="symR"><span>${esc(S.mode==='clin'?m.l:(PLAIN_LSI[m.k]||m.l))}<small style="display:block;font-size:12px;color:var(--muted)">${esc(m.u)} · ${fdate(t.date)}</small></span>
    <div class="half l"><span class="f ${cls('L')}" style="width:${L/mx*100}%"></span><span class="t" style="${L/mx>.55?'color:var(--paper);left:auto;right:6px':''}">${fmt(L,m.d)}</span></div>
    <div class="half r"><span class="f ${cls('R')}" style="width:${R/mx*100}%"></span><span class="t" style="${R/mx>.55?'color:var(--paper);right:auto;left:6px':''}">${fmt(R,m.d)}</span></div>
-   <span class="lsi" style="color:${l.v<90?'var(--flag)':'var(--green)'}">${fmt(l.v,0)}%</span></div>`});
+   <span class="lsi" style="color:${(100-l.v)>=(SYM_THR[m.k]||15)?'#1E44B0':'var(--ink,#161616)'}">${fmt(l.v,0)}%${(100-l.v)>=(SYM_THR[m.k]||15)?'<small style="display:block;font-size:10px">Worth monitoring</small>':''}</span></div>`});
  return h+`</div></section>`;
 }
 
@@ -1763,30 +2327,22 @@ function aerobicSection(c){
  const asr=mss-mas,srr=mss/mas,P=srrClass(srr),diff=tm.date!==tv.date,pm=profileMap(c,mas,mss);
  const curve=ppanel({eb:'Speed reserve',title:'Maximal aerobic speed vs maximal sprint speed',
   def:'',
-  vis:asrCurve(mas,mss,clin),rname:'MSS ÷ MAS',rv:fmt(srr,2),chip:[P.name+' profile','c-stone'],
-  rvis:gauge(srr,{lo:1.4,hi:2.3,band:[1.8,1.9],ends:['Endurance','Speed'],bandL:'Hybrid 1.8–1.9'}),
+  vis:asrCurve(mas,mss,clin),rname:'MSS ÷ MAS',rv:fmt(srr,2),chip:clin?[P.name+' range','c-stone']:null,
+  rvis:clin?gauge(srr,{lo:1.4,hi:2.3,band:[1.8,1.9],ends:['Endurance','Speed'],bandL:'Hybrid 1.8–1.9'}):'',
   rsub:`Speed reserve ${fmt(asr,2)} m/s${diff?` · MAS ${fdate(tm.date)}, MSS ${fdate(tv.date)}`:''}`,read:''});
  const cols=[['speed','Speed'],['hybrid','Hybrid'],['endurance','Endurance']],on=k=>P.k===k&&!P.between?' class="on"':'';
  const t1=`<div class="tw"><table class="at"><thead><tr><th></th>${cols.map(([k,n])=>`<th${on(k)}>${n}</th>`).join('')}</tr></thead><tbody>
   <tr><td>MSS ÷ MAS</td><td${on('speed')}>≥ 1.9</td><td${on('hybrid')}>1.8–1.9</td><td${on('endurance')}>≤ 1.7</td></tr>
   <tr><td>Profile</td><td${on('speed')}>Low MAS, high MSS</td><td${on('hybrid')}>High MAS, high MSS</td><td${on('endurance')}>High MAS, low MSS</td></tr>
   <tr><td>Speed reserve</td><td${on('speed')}>Large</td><td${on('hybrid')}>Intermediate</td><td${on('endurance')}>Small</td></tr>
-  ${clin?`<tr><td>Assumed fibre type</td><td${on('speed')}>Type IIx</td><td${on('hybrid')}>Type IIa</td><td${on('endurance')}>Type I</td></tr>`:''}</tbody></table></div>`;
- const capLow=rf&&mas<Math.min(...rf.r),pct=p=>fmt(mas+p*asr,2);
- const act=P.k==='speed'?`Speed profile${capLow?' with a low MAS: large reserve, low load tolerance. Build MAS first; keep high-intensity sessions short with full rest.':': prioritise quality, with full rest within and between high-intensity sessions.'}`
-  :P.k==='endurance'?`Endurance profile${capLow?' with a low MAS: build MAS and top speed.':': tolerates load well; top speed is the lever (max-velocity exposure, acceleration).'}`
-  :`${P.name} profile${capLow?': MAS below range, build load tolerance first.':': keep both aerobic and speed work moving.'}`;
- const athTxt=P.k==='speed'?`Your top speed is far above your aerobic speed. ${capLow?'Building your aerobic speed will help you repeat sprints and handle more training.':'You have plenty in the sprint tank; quality and rest matter most for you.'}`
-  :P.k==='endurance'?`You hold a high pace well, but there isn't a big gap up to your top speed. ${capLow?'Building both your aerobic speed and your top speed will help.':'Getting faster at the top end is your biggest gain.'}`
-  :`Your aerobic speed and top speed are in balance.${capLow?' Raising your aerobic speed is the first step.':' Keep working on both.'}`;
+</tbody></table></div>`;
+ const athAer=`Your ${tm.proto&&tm.proto.mas?tm.proto.mas+' result':'aerobic test'} estimates an aerobic speed of ${fmt(mas,2)} m/s. This is one way to assess your aerobic running capacity. It is not a direct measure of your maximum oxygen uptake, and it should be interpreted using the same protocol over time. Your speed reserve is the gap between this and your top speed (${fmt(asr,2)} m/s).`;
+ const act=`MSS ÷ MAS ${fmt(srr,2)} (speed reserve ${fmt(asr,2)} m/s). This describes the current balance between aerobic speed and sprint speed; it is not a fixed type, and MAS here is ${tm.proto&&tm.proto.mas?'from the '+tm.proto.mas:'protocol-dependent'}${diff?'. MAS and MSS were tested on different dates':''}. No interval prescription is made from a single MAS value.`;
  return head+`<div class="pps">${curve}</div>
-  <p class="read" style="margin-top:16px"><b>${clin?'Action.':'What it means.'}</b> ${esc(clin?act:athTxt)}</p>
-  <div class="qcard pmap"><div class="eb">MAS against MSS · roster</div><h3>${esc(who)}: ${P.name.toLowerCase()} profile</h3>${pm.svg}
+  <p class="read" style="margin-top:16px"><b>${clin?'Interpretation.':'What this tells us.'}</b> ${esc(clin?act:athAer)}</p>
+  ${clin?`<div class="qcard pmap"><div class="eb">MAS against MSS · roster</div><h3>${esc(who)}: MSS ÷ MAS ${fmt(srr,2)}</h3>${pm.svg}
    <p class="cap">Grey dots: the rest of the roster. Dashed lines: MSS ÷ MAS of 1.7, 1.8 and 1.9.</p></div>
-  ${t1}
-  ${clin?`<div class="tw"><table class="at"><thead><tr><th>Interval speeds for ${esc(who)}</th><th class="r">MAS</th><th class="r">30% ASR</th><th class="r">40% ASR</th><th class="r">50% ASR</th><th class="r">MSS</th></tr></thead><tbody>
-   <tr class="me"><td>m/s</td><td class="r">${fmt(mas,2)}</td><td class="r">${pct(.3)}</td><td class="r">${pct(.4)}</td><td class="r">${pct(.5)}</td><td class="r">${fmt(mss,2)}</td></tr>
-   <tr><td>m per 15 s</td><td class="r">${fmt(mas*15)}</td><td class="r">${fmt((mas+.3*asr)*15)}</td><td class="r">${fmt((mas+.4*asr)*15)}</td><td class="r">${fmt((mas+.5*asr)*15)}</td><td class="r">${fmt(mss*15)}</td></tr></tbody></table></div>`:''}
+  ${t1}`:''}
  </section>`;
 }
 
@@ -1818,16 +2374,16 @@ function mpPoint(c,p,side,ref){
  const R=rosterRunStats(p);if(!R.ok)return null;const z=(v,k)=>(v-R[k].m)/R[k].sd;
  return {x:z(gct,'gct')-z(ft,'ft'),y:z(sl,'sl')-z(sf,'sf'),date:t.date,src:`your roster (${R.n} runs)`};
 }
-function mpSvg(c,p){
+function mpSvg(c,p,plain){
  const me=mpPoint(c,p);if(!me)return null;const coach=S.mode==='clin'&&!document.body.classList.contains('printing');
  const W=440,H=400,L=40,T=16,CW=W-L-16,CH=H-T-40,lim=3,X=v=>L+(clamp(v,-lim,lim)+lim)/(2*lim)*CW,Y=v=>T+CH-(clamp(v,-lim,lim)+lim)/(2*lim)*CH;
  let g=`<rect x="${L}" y="${T}" width="${CW}" height="${CH}" fill="#FFFFFF" stroke="#E8E6E0"/>`;
- [[-lim,0,'bouncers'],[0,0,'spinners'],[-lim,lim,'bounders'],[0,lim,'striders']].forEach(([x,y,k])=>{if(qk(me)===k)g+=`<rect x="${X(x)}" y="${Y(y)}" width="${CW/2}" height="${CH/2}" fill="#4E6FDB" fill-opacity=".07"/>`});
+ [[-lim,0,'bouncers'],[0,0,'spinners'],[-lim,lim,'bounders'],[0,lim,'striders']].forEach(([x,y,k])=>{if(!plain&&qk(me)===k)g+=`<rect x="${X(x)}" y="${Y(y)}" width="${CW/2}" height="${CH/2}" fill="#4E6FDB" fill-opacity=".07"/>`});
  for(let i=-lim;i<=lim;i++){g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${T+CH}" stroke="#EEEAE3"/><line x1="${L}" x2="${L+CW}" y1="${Y(i)}" y2="${Y(i)}" stroke="#EEEAE3"/><text x="${X(i)}" y="${T+CH+14}" font-size="10" text-anchor="middle" fill="#9E9C97">${i}</text><text x="${L-6}" y="${Y(i)+3}" font-size="10" text-anchor="end" fill="#9E9C97">${i}</text>`}
  g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${T+CH}" stroke="#161616" stroke-width="1.3"/><line x1="${L}" x2="${L+CW}" y1="${Y(0)}" y2="${Y(0)}" stroke="#161616" stroke-width="1.3"/>`;
  const showRR=coach&&me.src.startsWith('Wild')&&p==='acc';
  const lab=(x,y,a,k)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="10.5" font-weight="600" letter-spacing=".08em" fill="#5C5B57">${MP_Q[k].name.toUpperCase()}</text><text x="${x}" y="${y+13}" text-anchor="${a}" font-size="9.5" fill="#9E9C97">${MP_Q[k].sub}</text>`+(showRR?`<text x="${x}" y="${y+26}" text-anchor="${a}" font-size="9.5" font-weight="600" fill="#C2563B">${Object.entries(MP_Q[k].rr).filter(([,v])=>v>=1.85).map(([s,v])=>s+' '+fmt(v,2)+'×').join(' · ')}</text>`:'');
- g+=lab(L+8,T+16,'start','bounders')+lab(L+CW-8,T+16,'end','striders')+lab(L+8,T+CH-20,'start','bouncers')+lab(L+CW-8,T+CH-20,'end','spinners');
+ if(!plain)g+=lab(L+8,T+16,'start','bounders')+lab(L+CW-8,T+16,'end','striders')+lab(L+8,T+CH-20,'start','bouncers')+lab(L+CW-8,T+CH-20,'end','spinners');
  if(me.src.startsWith('Wild'))Object.values(MP_STUDY.groups).forEach(gr=>{const x=(gr.ctft-MP_STUDY.ctft.mean)/MP_STUDY.ctft.sd,y=(gr.slsr-MP_STUDY.slsr.mean)/MP_STUDY.slsr.sd;g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="16" fill="none" stroke="#A9B9F0" stroke-dasharray="3 3"/>`});
  CLIENTS.filter(o=>o!==c).forEach(o=>{const q=mpPoint(o,p);if(q)g+=`<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="5" fill="#B3B2B2" stroke="#FFFFFF" stroke-width="1.5"><title>${coach?esc(o.name.replace(/^Example · /,''))+': ':''}${fmt(q.x,1)} / ${fmt(q.y,1)}</title></circle>`});
  ['L','R'].forEach(sd=>{const q=mpPoint(c,p,sd);if(q)g+=`<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="4" fill="#8FA4EC"/><text x="${X(q.x)+7}" y="${Y(q.y)+3.5}" font-size="9.5" font-weight="600" fill="#4E6FDB">${sd}</text>`});
@@ -1837,20 +2393,22 @@ function mpSvg(c,p){
 }
 const qk=p=>mpQuadrantKey(p.x,p.y);
 function motorSection(c){
- const clin=S.mode==='clin';if(!clin&&!S.printMP)return '';
- const runs=['acc','fly'].map(p=>({p,r:mpSvg(c,p)})).filter(x=>x.r);
+ const clin=S.mode==='clin';
+ let runs=['acc','fly'].map(p=>({p,r:mpSvg(c,p)})).filter(x=>x.r),fellBack=false;
+ if(!runs.length&&S.mpRef==='study'&&!legLen(c)){S.mpRef='roster';runs=['acc','fly'].map(p=>({p,r:mpSvg(c,p)})).filter(x=>x.r);S.mpRef='study';fellBack=runs.length>0}
  if(!runs.length)return clin?`<section class="sec mp-sec"><div class="eb">Motor preference</div><h2 class="h2">Running strategy map</h2><p class="lead">Needs a VueMotion run with step length, step rate, contact and flight time for both legs${S.mpRef==='study'?', plus leg length or height on the Athletes tab':''}.</p></section>`:'';
  const card=({p,r})=>{const k=qk(r.me),Q=MP_Q[k],rr=Object.entries(Q.rr);
   return `<div class="qcard"><div class="eb">${p==='acc'?'Acceleration run':'Top-speed run'} · ${fdate(r.me.date)}</div><h3>${Q.name}: ${Q.sub.toLowerCase()}</h3>${r.svg}
    <p class="cap">x ${fmt(r.me.x,2)} SD · y ${fmt(r.me.y,2)} SD, against ${esc(r.me.src)}${r.me.legEst?' (leg length estimated from height: add leg_length_cm for an exact position)':''}. Blue dots are each leg; grey dots are other athletes${S.mpRef==='study'?'; dashed circles are the four study group centres':''}.</p>
    </div>`};
  return `<section class="sec mp-sec"><div class="eb">Motor preference</div><h2 class="h2">Running strategy map</h2>
-  <p class="lead">${clin?'Each run placed on two axes: contact vs flight time, and step length vs step rate (Wild & Bezodis framework). Coach view; it prints only when ticked.':'Where your running style sits on two axes: time on the ground against time in the air, and step length against step rate.'}</p>
+  <p class="lead">${clin?'Each run placed on two axes: contact vs flight time, and step length vs step rate (Wild & Bezodis framework). Coach view; it prints only when ticked.':'Where your running sits on two axes: time on the ground against time in the air, and step length against step rate. Each quadrant is a different way of running, not a better or worse one.'}</p>
   <div class="btns screen"><div class="seg2" role="group" aria-label="Reference"><button type="button" data-mpref="study" aria-pressed="${S.mpRef!=='roster'}">Study (n=85)</button><button type="button" data-mpref="roster" aria-pressed="${S.mpRef==='roster'}">My roster</button></div>
-   <label class="msg" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="printMP" ${S.printMP?'checked':''}> Include in printout</label></div>
-  <div class="qgrid">${runs.map(card).join('')}</div>
+   <label class="msg" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="printMP" ${S.printMP?'checked':''}> Include in the PDF</label></div>
+  ${fellBack?`<p class="cap">${clin?'No leg length or height on the Athletes tab, so these runs are placed against your roster instead of the study group. Add height_cm or leg_length_cm for the study placement.':'Placed against the other players tested.'}</p>`:''}
+  <div class="qgrid">${runs.map(card).join('').replace(fellBack?/; dashed circles are the four study group centres/g:/$^/,'')}</div>
   ${clin&&S.mpRef!=='roster'?(()=>{const acc=runs.find(x=>x.p==='acc'),mine=acc?qk(acc.r.me):null,sites=['Hip/groin','Hamstring','Calf'];
-   return `<div class="riskonly"><h3 class="h3">Relative injury risk by quadrant · coach only, never printed</h3>
+   return `<div class="riskonly"><h3 class="h3">Injury rates by quadrant in the study group · coach only, never printed · a study association, not an individual risk estimate</h3>
    <p class="cap">Acceleration strategy against injury rate in the study group (85 professional rugby union players, seven seasons; Wild, Bezodis et al.). Values are relative risk against the rest of the study group: above 1 means a higher injury rate. One factor in a multifactorial picture, not a cause; may not transfer to football.</p>
    <div class="tw"><table class="at rr"><thead><tr><th>Quadrant</th>${sites.map(x=>`<th class="r">${x}</th>`).join('')}</tr></thead><tbody>
    ${Object.entries(MP_Q).map(([k,Q])=>`<tr${k===mine?' class="me"':''}><td><b>${Q.name}</b>${k===mine?` · ${esc(firstName(c))}`:''}<div class="cap">${Q.sub}</div></td>${sites.map(x=>{const v=Q.rr[x];return `<td class="r"><span class="rrv ${v>=1.85?'hi':v>=1?'mid':'lo'}">${fmt(v,2)}×</span></td>`}).join('')}</tr>`).join('')}
@@ -1881,18 +2439,19 @@ function runsSection(c){
    <div class="ptags">${[lenW,airW].map(w=>`<span class="ptag">${w}</span>`).join('')}</div>
    ${spec(lenPct,'Quicker steps','Longer steps',lenW)}${spec(airPct,'More time in the air','More time on the ground',airW)}
    <div class="phcs">${cards}</div>
-   ${lr?`<div class="tw"><table class="lrt"><thead><tr><th>Left vs right</th><th class="r">Left</th><th class="r">Right</th><th class="r">Difference</th></tr></thead><tbody>${lr}</tbody></table></div>`:''}
-   <p class="read" style="margin-top:14px"><b>Working with this style.</b> ${sup.join(' ')}</p></div>`}).filter(Boolean);
+   ${lr&&clin?`<div class="tw"><table class="lrt"><thead><tr><th>Left vs right</th><th class="r">Left</th><th class="r">Right</th><th class="r">Difference</th></tr></thead><tbody>${lr}</tbody></table></div>`:''}
+</div>`}).filter(Boolean);
  if(!blocks.length)return '';
- return `<section class="sec"><div class="eb">How ${esc(who)} runs</div><h2 class="h2">${esc(who)}'s natural running style</h2>
-  <p class="lead">There is no right or wrong way to run. Every player settles on their own mix of step length, step rate and time on the ground. This describes ${esc(who)}'s style so training can work with it, not against it.${clin?' Positions compare the length:rate and contact:flight ratios with the VueMotion population.':''}</p>
-  <div class="pps">${blocks.join('')}</div></section>`;
+ return `<section class="sec"><div class="eb">How ${esc(who)} runs</div><h2 class="h2">${esc(who)}'s current running pattern</h2>
+  <p class="lead">There is no right or wrong way to run. This describes the mix of step length, step rate and ground time ${clin?esc(who)+' used':'you used'} in these tests. It is a description, not a fixed label, and it is influenced by fatigue, speed, surface, footwear, instructions and testing conditions.${clin?' Positions compare the length:rate and contact:flight ratios with the VueMotion population.':''}</p>
+  <div class="pps">${blocks.join('')}</div>${clin?'':mpInline(c)}</section>`;
 }
+function mpInline(c){const m=motorSection(c);if(!m)return '';return m.replace(/^<section class="sec mp-sec">/,'<div class="mp-sec mpin">').replace(/<\/section>$/,'</div>').replace('<h2 class="h2">Running strategy map</h2>','<h3 class="h3" style="margin-top:28px">Running strategy map</h3>')}
 
 const OPEN={};
 function more(eb,title,body,open){const o=OPEN[eb]!=null?OPEN[eb]:open;return `<details class="more" data-k="${eb}"${o?' open':''}><summary><span><span class="eb">${eb}</span><span class="h2">${title}</span></span><span class="tog" aria-hidden="true"></span></summary>${body}</details>`}
 /* ================= FootballFit presentation layer ================= */
-const STATUS=[{n:'Building',c:'#8C8A86'},{n:'Approaching',c:'#A9B9F0'},{n:'At standard',c:'#4E6FDB'},{n:'Above standard',c:'#2441B5'}];
+const STATUS=[{n:'Below range',c:'#8C8A86'},{n:'Lower part',c:'#A9B9F0'},{n:'Upper part',c:'#4E6FDB'},{n:'Above range',c:'#2441B5'}];
 const statusOfMean=m=>m>=2.5?3:m>=2?2:m>=1.25?1:0;
 const ICONS={
  bolt:'<path d="M9 1 3 9h4l-1 6 6-8H8l1-6z"/>',
@@ -1941,13 +2500,11 @@ function coverSentence(c){
  return `In the ${when} block ${clin?esc(firstName(c))+' recorded':'you recorded'} ${list}.${good.length?` ${good.length===1?'Strongest result':'Strongest results'}: <span class="hi">${esc(good.join(', '))}</span>.`:''}`;
 }
 function renderHeroClient(c){
- const st=coverStats(c),lt=c.tests[c.tests.length-1],clin=S.mode==='clin';
+ const lt=c.tests[c.tests.length-1],clin=S.mode==='clin',nt=nextTest(c);
  hero.innerHTML=`<div class="cover min"><div class="cvl">
-  <div class="cv-eb">Performance report${lt?' · '+fdate(lt.date):''}</div>
+  <div class="cv-eb">${clin?'Coach performance dashboard':'Athlete testing report'}${lt?' · '+fdate(lt.date):''}</div>
   <h1>${esc(c.name.replace(/^Example · /,''))}</h1>
-  <div class="cv-meta">${[[c.position,'Position'],[c.ageY!=null?c.ageY+' yrs':null,'Age'],[c.height?fmt(c.height)+' cm':null,'Height'],[(lt&&lt.bw)||c.bw?fmt((lt&&lt.bw)||c.bw,1)+' kg':null,'Weight'],[String(c.tests.length),'Sessions']].filter(x=>x[0]).map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
-  <p class="cv-sum">${coverSentence(c)}</p>
-  ${st.rows.length?`<div class="cv-kpi"><div><b>${fmt(st.mean,1)} / 3</b><span>Readiness</span></div><div><b>${st.met} / ${st.rows.length}</b><span>Standards met</span></div>${st.gain?`<div><b>+${fmt(st.gain.d,1)}%</b><span>Biggest gain · ${esc(st.gain.m.l)}</span></div>`:''}${st.focus?`<div><b>${esc(st.focus.label)}</b><span>Primary focus</span></div>`:''}</div>`:''}
+  <div class="cv-meta">${[[c.position,'Position'],[c.ageY!=null?c.ageY+' yrs':null,'Age'],[(lt&&lt.bw)||c.bw?fmt((lt&&lt.bw)||c.bw,1)+' kg':null,'Body mass'],[lt?fdate(lt.date):null,'Testing date'],[String(c.tests.length),'Testing sessions'],[nt?fdate(nt.d)+(nt.planned?' (planned)':''):null,'Next testing']].filter(x=>x[0]).map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
   ${clin&&c.injury?`<p class="cv-goal noprint"><span>Injury history · coach only</span>${esc(c.injury)}</p>`:''}
   <p class="cv-by"><b>${esc(coachName())}</b><span>FootballFit</span></p>
  </div></div>`;
@@ -1958,7 +2515,7 @@ function highlightSection(c){
  if(!T.length)return `<section class="sec first"><div class="eb">Highlights</div><h2 class="h2">${head}</h2><p class="empty">No results yet. Add a row for this athlete on the Results tab.</p></section>`;
  const good=T.filter(t=>t.st[1]==='c-sage'),gap=T.filter(t=>t.st[1]==='c-amber'||t.st[1]==='c-flag');
  const nm=t=>`<b>${esc(t.title.replace(/ \((.*)\)$/,''))}</b>`;
- const ins=[good.length?`${good.map(nm).join(', ')} ${good.length===1?'is':'are'} on target.`:'',gap.length?`${nm(gap[0])} is the clearest gap to close.`:''].filter(Boolean).join(' ');
+ const ins=[good.length?`${good.map(nm).join(', ')} ${good.length===1?'sits':'sit'} within or above the reference range.`:'',gap.length?`${nm(gap[0])} is below the reference range and may be an area to develop.`:''].filter(Boolean).join(' ');
  return `<section class="sec first"><div class="eb">Highlights</div><h2 class="h2">${head}</h2>
   <p class="lead">${clin?'Latest value against the reference band; marker shows position.':'Each bar runs across the reference range for that test. The marker is where you sit.'}</p>
   <div class="hlgrid">${T.map(t=>`<article class="hl bk"><div class="hlh"><span class="eb">${esc(t.title)}</span></div>
@@ -1970,14 +2527,14 @@ function highlightSection(c){
 /* ---------- athletic profile: radar + scorecard ---------- */
 const SC=[
  {n:'Power',rows:[['cmj','ref','Jump height'],['cmj_ppbm','ref','Jump power'],['slcmj','ref','Single-leg jump'],['sj','ref','Squat jump'],['broad_jump','ref','Broad jump'],['triple_hop','ref','Single-leg triple hop'],['cmj_con_force','ref','Push-off force']]},
- {n:'Elastic',rows:[['eur','band','Spring from the dip'],['cmj_mrsi','ref','Jump explosiveness'],['dj_rsi','ref','Bounce off a drop (RSI)'],['hop_rsi','ref','Single-leg hop RSI']]},
- {n:'Strength',rows:[['imtp','ref','Maximal strength (IMTP)'],['sq_1rm_bw','ref','Back squat'],['tb_1rm_bw','ref','Trap bar deadlift'],['bp_1rm_bw','ref','Bench press'],['dsi','band','Strength used in the jump'],['cmj_fzv','ref','Force at the bottom of the jump'],['nordic','ref','Hamstrings (Nordic)'],['hip_add','ref','Adductors'],['hip_abd','ref','Abductors']]},
+ {n:'Reactive',rows:[['eur','band','CMJ vs squat jump (EUR)'],['cmj_mrsi','ref','Jump explosiveness'],['dj_rsi','ref','Bounce off a drop (RSI)'],['hop_rsi','ref','Single-leg hop RSI']]},
+ {n:'Strength',rows:[['imtp','ref','Maximal strength (IMTP)'],['sq_1rm_bw','ref','Back squat'],['tb_1rm_bw','ref','Trap bar deadlift'],['bp_1rm_bw','ref','Bench press'],['dsi','band','Jump force vs strength (DSI)'],['cmj_fzv','ref','Force at the bottom of the jump'],['nordic','ref','Hamstrings (Nordic)'],['hip_add','ref','Adductors'],['hip_abd','ref','Abductors']]},
  {n:'Speed',rows:[['sprint10','ref','Acceleration (10 m)'],['sprint20','ref','20 m sprint'],['max_vel','ref','Top speed']]},
  {n:'Aerobic',rows:[['mas','ref','Aerobic speed (MAS)'],['yoyo_ir2','ref','Yo-Yo IR2'],['beep_level','ref','Beep test'],['bronco','ref','Bronco']]},
  {n:'Capacity',rows:[['calf_reps','ref','Single-leg calf raise'],['sts_reps','ref','Single-leg sit-to-stand'],['ktw','ref','Ankle mobility (knee-to-wall)']]},
  {n:'Balance',rows:['slbj','triple_hop','slcmj','hop_rsi','iso_ke','iso_calf','nordic','hip_add'].map(k=>[k,'lsi',null])},
 ];
-const SC_WORDS=['Building','Approaching','At standard','Above standard'];
+const SC_WORDS=['Below range','Lower part of range','Upper part of range','Above range'];
 function radar(cats){
  const n=cats.length;if(n<3)return '';
  const cx=170,cy=150,R=100,ang=i=>-Math.PI/2+i*2*Math.PI/n,P=(i,r)=>[cx+r*Math.cos(ang(i)),cy+r*Math.sin(ang(i))];
@@ -1992,18 +2549,18 @@ function radar(cats){
  const mean=cats.reduce((a,d)=>a+d.mean,0)/n;
  g+=`<circle cx="${cx}" cy="${cy}" r="20" fill="#F5F3EF" stroke="#A9B9F0"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-family="NHD,Helvetica Neue,Arial,sans-serif" font-size="14" fill="#A9B9F0">${fmt(mean,1)}</text>`;
  return `<div class="radar"><svg viewBox="-40 0 420 300" role="img" aria-label="Domain scores out of 3">${g}</svg>
-  <div class="tleg"><span><i style="background:#2441B5"></i>This athlete</span><span><i style="background:#7F96E4"></i>Dotted ring: at standard (2 of 3)</span></div></div>`;
+  <div class="tleg"><span><i style="background:#2441B5"></i>This athlete</span><span><i style="background:#7F96E4"></i>Dotted ring: upper part of the reference range (2 of 3)</span></div></div>`;
 }
 function scorecardSection(c){
  const clin=S.mode==='clin';if(!c.tests.length)return '';
  const cats=scCats(c,clin);if(!cats.length)return '';
  const cell=(r,i)=>`<span class="scc${r.now.s===i?' on':''}">${r.now.s===i?`<i class="dn s${i}"></i>`:r.was&&r.was.s===i?'<i class="d0"></i>':''}</span>`;
- return `<section class="sec"><div class="eb">Athletic profile</div><h2 class="h2">Strengths and gaps across domains</h2>
-  <p class="lead">${clin?'Each test scored 0–3 against its reference band or threshold; domains are the mean. Filled dot = latest test, ring = first test.':'One axis per domain, scored out of three. The dotted ring is the standard. Below, every test: the filled dot is where you are now, the ring is where you started.'}</p>
+ return `<section class="sec"><div class="eb">Athletic profile</div><h2 class="h2">Your results by domain</h2>
+  <p class="lead">${clin?'Each test scored 0–3 against its reference band or threshold; domains are the mean. Filled dot = latest test, ring = first test.':'One axis per domain: 0 below the reference range, 1 lower part, 2 upper part, 3 above. These are summaries, not diagnoses. Below, every test: the filled dot is your latest result, the ring is your first.'}</p>
   ${radar(cats)}
   <div class="sc"><div class="schd"><span></span><span></span>${SC_WORDS.map((w,i)=>`<span><b>${i}</b>${w}</span>`).join('')}</div>
   ${cats.map(cat=>`<div class="scg"><div class="sct"><span>${cat.n}</span><b style="color:${['#B9B6B0','#C7D2F6','#A9B9F0','#DCE3FA'][statusOfMean(cat.mean)]}">${fmt(cat.mean,1)}<small>/3</small></b></div><div class="scrs">${cat.rows.map(r=>`<div class="scr"><span class="scl">${esc(r.label)}</span><span class="scv">${r.now.txt}</span>${[0,1,2,3].map(i=>cell(r,i)).join('')}</div>`).join('')}</div></div>`).join('')}</div>
-  <p class="cap" style="margin-top:10px">${clin?'Reference tests: 0 below band · 1 lower half · 2 upper half · 3 above. Target bands (DSI, EUR): 3 in band, 2 or 1 just outside, 0 well outside. Symmetry: 3 ≥ 95% · 2 90–94% · 1 80–89% · 0 < 80%.':'Scored against professional football reference ranges and left–right symmetry targets.'}</p></section>`;
+  <p class="cap" style="margin-top:10px">${clin?'Reference tests: 0 below band · 1 lower half · 2 upper half · 3 above. Target bands (DSI, EUR): 3 in band, 2 or 1 just outside, 0 well outside. Symmetry: 3 ≥ 95% · 2 90–94% · 1 80–89% · 0 < 80%.':'Scored against the stated reference ranges for each test. A domain with no reliable result is not scored.'}</p></section>`;
 }
 function kindOf(m){return m.k==='visa_p'||m.k==='visa_a'?'visa':m.g==='Tendon'?'pain':m.k==='dsi'||m.k==='eur'?'band':m.k==='dri'?'dri':'ref'}
 function bandOf(c,m,kind){
@@ -2049,7 +2606,7 @@ function buildingSection(c,tested){
   <div class="smg">${sm.map(k=>`<div class="smc bk"><div class="eb">${esc(MK[k].l)}${MK[k].p&&lastLsi(c,MK[k])?` · LSI ${fmt(lastLsi(c,MK[k]).v,1)}%`:''}</div>${trendSvg(c,MK[k])}</div>`).join('')}</div>
   <div class="exbar"><label for="metSel">Any other test</label><select id="metSel">${opts}</select></div>
   <div class="trend wide bk"><div class="exhd"><div><div class="eb">${esc(mm.t)} · ${nS} test${nS===1?'':'s'}</div><h3>${esc(mm.l)}</h3><p class="cap">${esc(mm.src)}</p></div>
-   <div class="exv"><b>${fmt(vm,mm.d)}<small>${esc(mm.u)}</small></b><span>${nS>1?chg(c,mm)+' since first test':'First test'}</span></div></div>${trendSvg(c,mm)}
+   <div class="exv"><b>${fmt(vm,mm.d)}<small>${esc(mm.u)}</small></b><span>${nS>1?chg(c,mm)+'':'First result'}</span></div></div>${trendSvg(c,mm)}
    ${refFor(c,mm.k)?`<p class="note">Reference: ${REF_SRC[mm.k]?esc(REF_SRC[mm.k]):'professional football range (edit under Data &amp; settings).'}</p>`:''}</div></section>`;
 }
 function sessionLog(c,tested){
@@ -2082,33 +2639,40 @@ function renderClient(){
  renderHeroClient(c);
  const tested=M.filter(m=>series(c,m).length&&!m.param);
  if(!MET||!tested.find(m=>m.k===MET))MET=(tested.find(m=>m.k==='cmj')||tested[0]||{}).k||null;
- let h='';
- if(clin)h+=clinBrief(c);
- h+=highlightSection(c);
- h+=scorecardSection(c);
- h+=powerSection(c);
- h+=symmetrySection(c);
- h+=jumpSection(c);
- h+=aerobicSection(c);
- h+=runsSection(c);
- h+=motorSection(c);
- if(tested.length){h+=testBattery(c);h+=buildingSection(c,tested)}
- const q=quadSection(c);
- if(q)h+=more('Quadrant charts','Two qualities at once',q.replace('class="sec"','class="sec inmore"'),true);
- if(tested.length)h+=more('Session log','Every test, every date',sessionLog(c,tested)+sessionLogPrint(c,tested),clin);
- if(clin&&c.tests.length)h+=more('Test history','Every session on record',`<div class="tw"><table><thead><tr><th>Date</th><th class="r">Body mass</th><th class="r">Tests run</th><th>Notes</th></tr></thead><tbody>
-   ${[...c.tests].reverse().map(t=>`<tr><td style="white-space:nowrap">${fdate(t.date)}</td><td class="r">${t.bw?fmt(t.bw,1)+' kg':'—'}</td><td class="r">${M.filter(m=>!m.der&&!m.param&&has(t,m)).length}</td><td>${esc(t.notes)}</td></tr>`).join('')}</tbody></table></div>`,true).replace('<details class="more"','<details class="more coachonly"');
- const auto=clinActions(c).slice(0,3).map(a=>a.title);
- const lt=c.tests[c.tests.length-1],next=lt?new Date(new Date(lt.date+'T00:00:00').getTime()+42*86400000):null;
- h+=`<div class="panel"><div><div class="eb">Next block</div><h3>What we are working on</h3>
-   <ul>${auto.map(a=>`<li>${esc(a)}</li>`).join('')||'<li>Keep progressing the current plan.</li>'}</ul>
-   <label class="eb screen" for="sumTxt" style="display:block;margin-top:14px">Message to ${esc(firstName(c))} (saved on this device, prints below)</label>
-   <textarea id="sumTxt" placeholder="e.g. Great block. Keep the trap bar heavy twice a week and add a weekly max-velocity session.">${esc(S.summary[c.id]||'')}</textarea>
-   <p class="printNote">${esc(S.summary[c.id]||'')}</p></div>
-  <div><div class="eb">Next re-test</div><div class="p">${next?next.toLocaleDateString('en-AU',{day:'numeric',month:'short'}):'—'}</div><p class="pn">Six weeks after the last test, at the end of the block.</p></div></div>`;
- h+=legendSection().replace('<section class="sec"','<section class="sec legend"');
+ let h='';const lt=c.tests[c.tests.length-1];
+ if(!clin){
+  h+=athPart(c,['Your snapshot']);
+  h+=highlightSection(c);
+  h+=scorecardSection(c);
+  h+=powerSection(c);
+  h+=symmetrySection(c);
+  if([...c.tests].some(t=>t.v.cmj_ecc_dur!=null&&t.v.cmj_con_dur!=null))h+=jumpSection(c);
+  h+=aerobicSection(c);
+  h+=runsSection(c);
+  if(tested.length){h+=testBattery(c);h+=buildingSection(c,tested)}
+  h+=athPart(c,['How this may influence training','Testing notes','Next testing']);
+  if(!runsSection(c))h+=motorSection(c);
+ }
+ else{
+  h+=coachBriefB(c);
+  h+=highlightSection(c).replace('class="sec first"','class="sec"');
+  h+=scorecardSection(c);
+  h+=powerSection(c);
+  h+=jumpSection(c);
+  h+=aerobicSection(c);
+  const rp=runPattern(c,true);if(rp)h+=`<section class="sec"><div class="eb">Running pattern</div><h2 class="h2">Acceleration and top-speed running pattern</h2>${rp}</section>`;
+  const sb=symBlock(c,true);if(sb)h+=`<section class="sec"><div class="eb">Left vs right</div><h2 class="h2">Side-to-side differences</h2>${sb}</section>`;
+  h+=motorSection(c);
+  const q=quadSection(c);if(q)h+=more('Two-variable profiles','Quadrant charts',q.replace('class="sec"','class="sec inmore"'),true);
+  if(c.tests.length)h+=more('Test history','Every test, every date',testHistory(c),true);
+  const rs=refSourcesTable(c);if(rs)h+=more('Reference sources','Population, device and type for each range',rs,false);
+  if(tested.length){h+=(testBattery(c)+buildingSection(c,tested)).replace(/<section class="/g,'<section class="noprint ')}
+  if(tested.length)h+=more('Session log','Every test, every date (grid)',sessionLog(c,tested),false).replace('<details class="more"','<details class="more noprint"');
+  h+=`<div class="panel noprint"><div><label class="eb" for="sumTxt" style="display:block">Coach line for the athlete report (saved on this device; prints on the athlete report)</label>
+   <textarea id="sumTxt" placeholder="A short, general note for the athlete. No programme details.">${esc(S.summary[c.id]||'')}</textarea></div></div>`;
+ }
  h+=`<div class="ffoot"><img class="flogo" src="${LOGO}" alt="FootballFit"><span>${esc(c.name)}${lt?' · '+fdate(lt.date):''} · ${esc(coachName())}, FootballFit</span></div>`;
- h+=`<footer>${esc(coachName())} · FootballFit<br>Results are compared with professional football reference ranges and with your own earlier tests. They guide training and are not a diagnosis.<br><span style="opacity:.7">Dashboard ${BUILD}</span></footer>`;
+ h+=`<footer>${esc(coachName())} · FootballFit<br>Results are compared with stated reference ranges and with earlier results on the same protocol. They guide training conversations and are not a diagnosis.<br><span style="opacity:.7">Dashboard ${BUILD}</span></footer>`;
  main.innerHTML=h;decorate(main);
  document.getElementById('phdTxt').textContent=[c.name.replace(/^Example · /,''),c.position,lt?fdate(lt.date):'',coachName()].filter(Boolean).join(' · ');
  const keepY=fn=>{const y=window.scrollY;fn();renderClient();window.scrollTo(0,y)};
@@ -2131,11 +2695,11 @@ function renderRoster(){
  hero.innerHTML=`<div class="cover min"><div class="cvl"><div class="cv-eb">FootballFit · Performance dashboard</div><h1>Your athletes at a glance.</h1>
   <p class="cv-sum">Testing, profiling and progress for every player, from your Google Sheet.</p>
   <div class="cv-kpi"><div><b>${n}</b><span>Athletes</span></div><div><b>${tests30}</b><span>Sessions, last 30 days</span></div><div><b>${due}</b><span>Due a re-test</span></div></div></div></div>`;
- let h=`<section class="sec first"><div class="eb">Roster</div><h2 class="h2">Select an athlete to open their report</h2><div class="tw"><table><thead><tr><th>Athlete</th><th>Position</th><th class="r">Readiness</th><th class="r">Last test</th><th>Flags</th></tr></thead><tbody>`;
+ let h=`<section class="sec first"><div class="eb">Roster</div><h2 class="h2">Select an athlete to open their report</h2><div class="tw"><table><thead><tr><th>Athlete</th><th>Position</th><th class="r">Sessions</th><th class="r">Last test</th><th>Flags</th></tr></thead><tbody>`;
  CLIENTS.forEach(c=>{const lt=c.tests[c.tests.length-1],st=coverStats(c),fl=[];
   if(!lt)fl.push(['No tests yet','c-stone']);else if(daysSince(lt.date)>42)fl.push(['Re-test due','c-amber']);
-  let worst=null;['slbj','triple_hop'].forEach(k=>{const l=lastLsi(c,MK[k]);if(l&&(worst==null||l.v<worst))worst=l.v});if(worst!=null&&worst<90)fl.push(['Asymmetry '+fmt(worst,0)+'%','c-amber']);
-  h+=`<tr class="click" tabindex="0" data-c="${esc(c.id)}"><td><b style="font-weight:500">${esc(c.name)}</b></td><td>${esc(c.position)}</td><td class="r">${st.mean!=null?fmt(st.mean,1)+' / 3':'—'}</td><td class="r">${lt?fdate(lt.date)+'<div class="cap">'+daysSince(lt.date)+' days ago</div>':'—'}</td><td><div class="flags">${fl.map(f=>`<span class="chip ${f[1]}">${esc(f[0])}</span>`).join('')||'<span class="cap">None</span>'}</div></td></tr>`});
+  const qf=c.tests.reduce((a,t)=>a+(t.q||[]).filter(q=>q.state!=='note').length,0);if(qf)fl.push([qf+' quality flag'+(qf>1?'s':''),'c-stone']);
+  h+=`<tr class="click" tabindex="0" data-c="${esc(c.id)}"><td><b style="font-weight:500">${esc(c.name)}</b></td><td>${esc(c.position)}</td><td class="r">${c.tests.length}</td><td class="r">${lt?fdate(lt.date)+'<div class="cap">'+daysSince(lt.date)+' days ago</div>':'—'}</td><td><div class="flags">${fl.map(f=>`<span class="chip ${f[1]}">${esc(f[0])}</span>`).join('')||'<span class="cap">None</span>'}</div></td></tr>`});
  h+=`</tbody></table></div></section><footer>${S.examples?'Showing example athletes. Open “Data &amp; settings” to connect your Google Sheet.':'Data from your Google Sheet.'} · ${BUILD}</footer>`;
  main.innerHTML=h;
  main.querySelectorAll('tr.click').forEach(tr=>{const go=()=>{SEL=tr.dataset.c;VIEW='client';render();window.scrollTo(0,0)};tr.addEventListener('click',go);tr.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
@@ -2250,6 +2814,13 @@ document.getElementById('buildTag').textContent=BUILD;
   loadExamples();VIEW='roster';render();drawer.hidden=false;buildSettings();return}
  loadExamples();VIEW='client';build();SEL=CLIENTS[0]?CLIENTS[0].id:null;render();
 })();
+
+chg=function(c,m){const x=changeInfo(c,m.k);
+ if(x.state==='first'||x.state==='none')return '<span class="flat">First result</span>';
+ if(x.state==='notcomparable')return '<span class="flat">Different device</span>';
+ if(x.state==='insuff')return '';
+ if(x.state==='similar')return '<span class="flat">No meaningful change</span>';
+ return `<span class="${x.state==='better'?'up':'down'}">${x.d>0?'+':''}${fmt(x.d,1)}% vs previous</span>`;};
 
 </script>
 </body></html>
