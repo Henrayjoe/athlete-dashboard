@@ -821,6 +821,40 @@ table.at.th td{font-size:12.5px}
 @media print{table.at.th .ec{display:none} table.at.th{table-layout:auto;width:100%} table.at.th th{font-size:8.5px;letter-spacing:.04em}}
 @media print{main>.sec.first + .sec.first{break-before:page;page-break-before:always}}
 @media print{.mpin{break-before:page;page-break-before:always}} .mpin .btns{margin:8px 0}
+/* athletic profile (athlete report) */
+.prof{display:grid;gap:14px;margin-top:10px}
+.prow{border:1px solid var(--line,#E8E6E0);border-radius:16px;padding:14px 18px;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.prow.nt{background:transparent;border-style:dashed;padding:10px 18px}
+.pdh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pdn{font-size:17px;font-weight:500}.plb{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#2441B5;font-weight:600}
+.prow.nt .plb{color:var(--muted)}
+.pbar{position:relative;height:6px;border-radius:99px;background:#EDEAE4;margin:10px 0 4px}
+.pbar.big{height:10px;margin:12px 0 8px}
+.pbar .pz{position:absolute;left:40%;width:20%;top:0;bottom:0;background:#C7D2F6;border-radius:99px}
+.pbar i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%)}
+.pbar.big i{width:16px;height:16px}
+.pbar .pn{background:#2441B5;box-shadow:0 0 0 2px #fff}.pbar .pw{border:2px solid #7F96E4;background:#fff;width:9px;height:9px}
+.pse{margin:6px 0 8px;font-size:14px;line-height:1.45}
+.pts{border-top:1px solid #F1EEE8}
+.pt{display:grid;grid-template-columns:minmax(140px,1.3fr) 90px 1.4fr 140px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid #F5F3EF;font-size:13px}
+.pt:last-child{border-bottom:0}.ptv{text-align:right;font-variant-numeric:tabular-nums}.ptlab{color:var(--muted);font-size:12px}
+.pscale{padding:0 19px;display:grid;grid-template-columns:repeat(5,1fr);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:14px}
+.pscale span:first-child{display:none}
+.pkey{display:flex;gap:18px;font-size:12px;color:var(--muted);margin-top:12px}
+.pkey i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pkey .pn{background:#2441B5}.pkey .pw{border:2px solid #7F96E4;width:7px;height:7px}.pkey .pzk{background:#C7D2F6;border-radius:3px;width:18px}
+@media(max-width:640px){.pt{grid-template-columns:1fr auto}.ptb{grid-column:1/-1}}
+@media print{.prow{padding:9px 14px}.pse{font-size:11.5px;margin:4px 0 5px}.pt{font-size:11px;padding:3px 0;grid-template-columns:150px 80px 1fr 120px}.prof{gap:8px}.pdn{font-size:14px}}
+
+/* profile: black domain boxes as before */
+.sc.prof .scg.pg{grid-template-columns:150px minmax(0,1fr);gap:14px;break-inside:avoid;page-break-inside:avoid;padding-bottom:6px}
+.scg.pg .sct b.plab0{font-size:15px;font-weight:300;letter-spacing:0;text-transform:none;line-height:1.2}
+.scg.pg.nt .sct{background:#8C8A86}
+.pbody{min-width:0}.pbody .pbar.big{margin-top:6px}
+.pbody .pt{border-bottom:1px dashed #CFCAC0}.pbody .pts{border-top:0}
+.pscale{padding:0 0 0 164px!important}
+@media(max-width:640px){.sc.prof .scg.pg{grid-template-columns:1fr}.pscale{padding:0!important}}
+@media print{.sc.prof .scg.pg{grid-template-columns:120px minmax(0,1fr);gap:10px}.pscale{padding-left:130px!important}.scg.pg .sct b.plab0{font-size:13px}}
 
 </style>
 <table class="ptab" role="presentation"><thead><tr><td><div class="prh"><img class="plogo" src="data:image/png;base64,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" alt="FootballFit"><span id="phdTxt"></span></div></td></tr></thead>
@@ -879,7 +913,7 @@ table.at.th td{font-size:12.5px}
 <tfoot><tr><td><div class="pft"></div></td></tr></tfoot></table>
 
 <script>
-const BUILD='Build 82 · 30 Nov 2026';
+const BUILD='Build 84 · 30 Nov 2026';
 const LOGO=document.getElementById('ffLogo').getAttribute('src');
 /* ---------- test battery (FootballFit Results tab) ---------- */
 const M=[
@@ -1629,6 +1663,66 @@ function refSourcesTable(c){
 
 // pick named sections out of the athlete report
 function athPart(c,names){const h=athleteReport(c);return names.map(n=>{const i=h.indexOf('<!--@'+n+'-->');if(i<0)return '';const j=h.indexOf('<!--@',i+5);return h.slice(i,j<0?h.length:j)}).join('')}
+
+/* ---------- athletic profile (athlete report): median-based domain labels, no composite scores ---------- */
+// Section-only typical ranges where a published adult-football range was supplied; all other tests use their existing reference range
+const TYPICAL={sprint10:{r:[1.92,1.74],pop:'Adult male football players, published studies (about 1.74–1.92 s)'}};
+const PL=['Well below typical','Below typical','Typical range','Above typical','Well above typical'];
+const plab=p=>p<=-1?PL[0]:p<-0.5?PL[1]:p<=0.5?PL[2]:p<1?PL[3]:PL[4];
+function testPos(c,k,v){
+ const m=MK[k],ty=TYPICAL[k],rf=ty?{r:ty.r}:refFor(c,k);if(!rf||v==null)return null;
+ const lo=Math.min(...rf.r),hi=Math.max(...rf.r),w=(hi-lo)||Math.abs(hi)*0.1||1,tol=Math.abs(v)*(MC[k]||5)/100;
+ const b=m.lb?-v:v,bl=m.lb?-hi:lo,bh=m.lb?-lo:hi;let p;
+ if(b>=bl-tol&&b<=bh+tol)p=clamp((b-bl)/w-0.5,-0.5,0.5);
+ else if(b>bh+tol)p=Math.min(2,0.5+0.001+(b-bh-tol)/w);
+ else p=Math.max(-2,-0.5-0.001-(bl-tol-b)/w);
+ return p;
+}
+function symPos(r){const d=r.diff,t=r.thr;return d<t?clamp(0.5-d/t,-0.5,0.5):Math.max(-2,-0.5-0.001-(d-t)/t)}
+const PDOMS=[{k:'power',n:'Power',q:'lower-body power',keys:['cmj','sj','broad_jump','cmj_ppbm','slcmj','triple_hop']},
+ {k:'react',n:'Reactive strength',q:'reactive strength',keys:['dj_rsi','cmj_mrsi','hop_rsi']},
+ {k:'str',n:'Strength',q:'maximal strength',keys:['imtp','sq_1rm_bw','tb_1rm_bw','nordic','hip_add','hip_abd']},
+ {k:'speed',n:'Speed',q:'acceleration and speed',keys:['sprint10','sprint20','max_vel']},
+ {k:'aer',n:'Aerobic',q:'aerobic running capacity',keys:['mas','yoyo_ir2','bronco','beep_level']},
+ {k:'bal',n:'Balance',q:'left–right balance',keys:[]}];
+const median=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
+const pX=p=>{p=clamp(p,-2,2);const seg=[[-2,-1,0],[-1,-0.5,20],[-0.5,0.5,40],[0.5,1,60],[1,2,80]].find(([a,b])=>p<=b)||[1,2,80];return (seg[2]+(p-seg[0])/(seg[1]-seg[0])*20).toFixed(1)};
+function pbar(now,was,big){
+ return `<div class="pbar${big?' big':''}"><span class="pz"></span>${was!=null?`<i class="pw" style="left:${pX(was)}%"></i>`:''}${now!=null?`<i class="pn" style="left:${pX(now)}%"></i>`:''}</div>`;
+}
+function domSentence(d,lab){
+ if(d.k==='bal')return lab===PL[2]?'Your left and right sides are within the typical difference for these tests, so balance is unlikely to change your training emphasis.':'One or more tests show a larger side-to-side difference than is typical, which may influence training as something to monitor and develop over repeated tests.';
+ if(lab===PL[2])return `Your ${d.q} results sit within the typical range for this comparison group, which may influence training as a quality to maintain alongside your other priorities.`;
+ if(lab===PL[3]||lab===PL[4])return `Your ${d.q} results sit above the typical range, a relative strength that may influence how training balances it against other qualities.`;
+ return `Your ${d.q} results sit below the typical range, so this may be an area to develop and may influence training emphasis.`;
+}
+function profileSection(c){
+ if(!c.tests.length)return '';const groups=new Set();
+ const rows=PDOMS.map(d=>{
+  let tests=[];
+  if(d.k==='bal'){tests=symRows(c).map(r=>{const s=series(c,r.m).filter(t=>t.v[r.m.k+'_L']!=null&&t.v[r.m.k+'_R']!=null),f=s[0];
+    let was=null;if(f&&f!==r.t){const L=f.v[r.m.k+'_L'],R=f.v[r.m.k+'_R'];was=symPos({diff:Math.abs(L-R)/Math.max(L,R)*100,thr:r.thr})}
+    const p=symPos(r);return {l:r.m.l+' L/R',val:r.diff<1?'Even':fmt(r.diff,0)+'% difference',p,was,lab:p<=-1?PL[0]:p<-0.5?PL[1]:PL[2]}});
+   if(tests.length)groups.add('Side-to-side: test-specific typical differences')}
+  else d.keys.forEach(k=>{const m=MK[k];if(!m)return;const x=cur(c,k);if(!x)return;const p=testPos(c,k,x.v);
+   const f=series(c,m).find(t=>rep(t,m)!=null),was=f&&f!==x.t?testPos(c,k,rep(f,m)):null;
+   if(p!=null)groups.add(TYPICAL[k]?TYPICAL[k].pop:(REF_META[k]?REF_META[k].pop.split(',')[0]+(REF_META[k].type.startsWith('target')?' (target band)':''):'Reference range'));
+   tests.push({l:TC[k]?TC[k].name:m.l,val:valTxt(k,x.v),p,was,lab:p==null?ST.none:plab(p)})});
+  const sc=tests.filter(t=>t.p!=null);
+  if(!sc.length)return `<div class="scg pg nt"><div class="sct"><span>${d.n}</span><b class="plab0">Not tested this block</b></div><div class="pbody"><p class="pse mut">No reliable test in this domain this block, so it is not labelled.</p></div></div>`;
+  const med=median(sc.map(t=>t.p)),lab=plab(med);
+  return `<div class="scg pg"><div class="sct"><span>${d.n}</span><b class="plab0">${lab}</b></div><div class="pbody">${pbar(med,null,true)}
+   <p class="pse">${esc(domSentence(d,lab))}</p>
+   <div class="pts">${tests.map(t=>`<div class="pt"><span class="ptl">${esc(t.l)}</span><span class="ptv">${esc(t.val)}</span><span class="ptb">${t.p!=null?pbar(t.p,t.was,false):''}</span><span class="ptlab">${esc(t.lab)}</span></div>`).join('')}</div></div></div>`;
+ }).join('');
+ return `<section class="sec"><div class="eb">Athletic profile</div><h2 class="h2">Your athletic profile</h2>
+  <p class="lead">Each domain shows where the middle of your test results sits, so one result never sets the whole domain. A result counts as above or below typical only when it sits clearly outside the range, by more than that test's normal variation.</p>
+  <div class="pscale"><span></span><span>Well below typical</span><span>Below typical</span><span>Typical range</span><span>Above typical</span><span>Well above typical</span></div>
+  <div class="sc prof">${rows}</div>
+  <div class="pkey"><span><i class="pn"></i>Latest result</span><span><i class="pw"></i>First result</span><span><i class="pzk"></i>Typical range</span></div>
+  <p class="cap">Compared with: ${esc([...groups].join('; '))}.</p>
+  <p class="cap">These are summaries, not diagnoses.</p></section>`;
+}
 
 
 /* ---------- model ---------- */
@@ -2643,7 +2737,7 @@ function renderClient(){
  if(!clin){
   h+=athPart(c,['Your snapshot']);
   h+=highlightSection(c);
-  h+=scorecardSection(c);
+  h+=profileSection(c);
   h+=powerSection(c);
   h+=symmetrySection(c);
   if([...c.tests].some(t=>t.v.cmj_ecc_dur!=null&&t.v.cmj_con_dur!=null))h+=jumpSection(c);
