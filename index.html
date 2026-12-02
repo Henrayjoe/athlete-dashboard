@@ -913,7 +913,7 @@ table.at.th td{font-size:12.5px}
 <tfoot><tr><td><div class="pft"></div></td></tr></tfoot></table>
 
 <script>
-const BUILD='Build 84 · 30 Nov 2026';
+const BUILD='Build 85 · 3 Dec 2026';
 const LOGO=document.getElementById('ffLogo').getAttribute('src');
 /* ---------- test battery (FootballFit Results tab) ---------- */
 const M=[
@@ -946,6 +946,9 @@ const M=[
  {k:'dri',l:'Dynamic Rebound Index (DRI)',u:'',g:'Jump',d:2,der:1,src:'(drop height + jump height) ÷ (g × contact time²)'},
  {k:'slcmj',l:'Single-leg CMJ height',u:'cm',g:'Jump',d:1,p:1,src:'Force plate'},
  {k:'hop_rsi',l:'Single-leg hop RSI (10/5)',u:'',g:'Jump',d:2,p:1,src:'Force plate'},
+ {k:'hop_mrsi',l:'Hop test mean RSI',u:'m/s',g:'Jump',d:2,src:'VALD ForceDecks hop test'},
+ {k:'hop_jh',l:'Hop test mean jump height',u:'cm',g:'Jump',d:1,src:'VALD ForceDecks hop test'},
+ {k:'hop_ct',l:'Hop test mean contact time',u:'ms',g:'Jump',d:0,neu:1,src:'VALD ForceDecks hop test'},
  {k:'broad_jump',l:'Broad jump',u:'cm',g:'Jump',d:0,src:'Tape'},
  {k:'slbj',l:'Single-leg broad jump',u:'cm',g:'Jump',d:0,p:1,src:'Tape'},
  {k:'triple_hop',l:'Single-leg triple hop',u:'cm',g:'Jump',d:0,p:1,src:'Tape'},
@@ -985,6 +988,7 @@ const TESTS=[
  ['Drop jump',['dj_height','dj_edh','dj','dj_ct','dj_rsi','dri']],
  ['Single-leg CMJ',['slcmj']],
  ['Single-leg hop (10/5)',['hop_rsi']],
+ ['Hop test (repeated hops)',['hop_mrsi','hop_jh','hop_ct']],
  ['Broad jump',['broad_jump']],
  ['Single-leg broad jump',['slbj']],
  ['Single-leg triple hop',['triple_hop','triple_hop_norm']],
@@ -1023,6 +1027,7 @@ const RES_SECTIONS=[
  ['Aerobic',['tt5min_dist_m','tt_dist_m','tt_time_s','bronco_time_s','yoyo_ir2_dist_m','beep_level','beep_shuttle','vo2max']],
  ['Running · VueMotion acceleration',['acc_sl_L','acc_sl_R','acc_sf_L','acc_sf_R','acc_gct_L','acc_gct_R','acc_ft_L','acc_ft_R','acc_max_speed','acc_mp_x','acc_mp_y']],
  ['Running · VueMotion top speed',['fly_sl_L','fly_sl_R','fly_sf_L','fly_sf_R','fly_gct_L','fly_gct_R','fly_ft_L','fly_ft_R','fly_max_speed','fly_mp_x','fly_mp_y']],
+ ['Hop test · VALD ForceDecks',['hop_mean_rsi','hop_mean_jh_cm','hop_mean_ct_ms']],
 ];
 const RES_COLS=RES_SECTIONS.flatMap(s=>s[1]);
 const RES_SECROW=RES_SECTIONS.flatMap(([n,cs])=>cs.map((c,i)=>i?'':n));
@@ -1097,6 +1102,7 @@ function rowToTest(r,a){
  const cf=g('cmj_con_force_n');t.raw.cmjN=cf;v.cmj_con_force=(cf&&bw)?cf/bw:null;
  v.sj=g('sj_cm');v.sj_flight=g('sj_flight_cm');v.eur=(v.cmj&&v.sj)?v.cmj/v.sj:null;
  v.dj=g('dj_cm');v.dj_ct=g('dj_contact_time_ms');v.dj_rsi=(v.dj&&v.dj_ct)?(v.dj/100)/(v.dj_ct/1000):null;
+ v.hop_mrsi=g('hop_mean_rsi');v.hop_jh=g('hop_mean_jh_cm');{const hc=g('hop_mean_ct_ms');v.hop_ct=hc==null?null:hc<2?hc*1000:hc}
  v.broad_jump=g('broad_jump_cm');v.slbj_L=g('slbj_l_cm');v.slbj_R=g('slbj_r_cm');
  v.triple_hop_L=g('triple_hop_l_cm');v.triple_hop_R=g('triple_hop_r_cm');
  if(v.triple_hop_L==null&&v.triple_hop_R==null)v.triple_hop=g('triple_hop_cm');
@@ -1161,6 +1167,10 @@ const SHARED=vkey(VALD_SHARED),NEUTRAL=new Set([vkey('Bodyweight in Kilograms [k
 function mapExport(r){
  const hs=Object.keys(r),set=(k,v)=>{if(k&&(r[k]==null||r[k]==='')&&v!=null&&v!=='')r[k]=v};
  const side=h=>{const k=vkey(h);if(/^(dj|drop jump)\b/.test(k))return 'dj';if(/^cmj\b/.test(k))return 'cmj';if(VALD_DJMAP[k])return 'dj';if(VALD_MAP[k]&&!NEUTRAL.has(k))return 'cmj';return null};
+ hs.forEach(h=>{const k=vkey(h).replace(/^hop( test)?\s*[-:]?\s*/,''),val=r[h];if(val==null||val==='')return;
+  if(/^mean rsi\b/.test(k))set('hop_mean_rsi',val);
+  else if(/^mean jump height\b/.test(k))set('hop_mean_jh_cm',val);
+  else if(/^mean contact time\b/.test(k)){const n=pf(val);set('hop_mean_ct_ms',n==null?null:/\[s\]/.test(k)?String(n*1000):String(n))}});
  hs.forEach((h,i)=>{const k=vkey(h),bare=k.replace(/^(dj|drop jump|cmj)\s*[-:]?\s*/,'');
   if(bare===SHARED){let s=side(h)!==null&&k!==bare?side(h):null;
    for(let d=1;!s&&d<hs.length;d++){const a=hs[i-d],b=hs[i+d];s=(a&&vkey(a)!==SHARED&&side(a))||(b&&vkey(b)!==SHARED&&side(b))||null}
@@ -1219,7 +1229,7 @@ const MC={cmj:5,cmj_flight:5,sj:5,sj_flight:5,cmj_mrsi:8,cmj_ct:6,cmj_ppbm:5,cmj
  dj:7,dj_ct:6,dj_rsi:8,dri:10,broad_jump:3,slbj:4,triple_hop:4,triple_hop_norm:4,slcmj:7,hop_rsi:10,
  imtp:6,imtp_N:6,dsi:8,iso_ke:8,iso_calf:8,iso_ankle_run:8,nordic:8,hip_add:8,hip_abd:8,sq_1rm_bw:5,tb_1rm_bw:5,bp_1rm_bw:5,
  calf_reps:15,sts_reps:15,ktw:10,sprint10:2,sprint20:1.5,max_vel:2,mas:3,vo2max:4,tt5min:3,yoyo_ir2:8,beep_level:5,bronco:3,asr:5,
- acc_sl:4,acc_sf:4,acc_gct:5,acc_ft:8,acc_max_speed:3,fly_sl:4,fly_sf:4,fly_gct:5,fly_ft:8,fly_max_speed:3,cmj_ei:12,cmj_ci:10,cmj_li:12};
+ acc_sl:4,acc_sf:4,acc_gct:5,acc_ft:8,acc_max_speed:3,fly_sl:4,fly_sf:4,fly_gct:5,fly_ft:8,fly_max_speed:3,cmj_ei:12,cmj_ci:10,cmj_li:12,hop_mrsi:10,hop_jh:8,hop_ct:6};
 // Typical side-to-side difference before it is worth monitoring (working thresholds, %)
 const SYM_THR={slbj:10,triple_hop:10,slcmj:12,hop_rsi:15,iso_ke:15,iso_calf:15,iso_ankle_run:15,nordic:15,hip_add:15,hip_abd:15,calf_reps:20,sts_reps:20,ktw:20,cmj_ei:15,cmj_ci:10,cmj_li:15};
 
@@ -1230,10 +1240,11 @@ function protoOf(t,k){
  if(/^dj|^dri/.test(k))return t.proto.dj||null;
  if(k==='mas'||k==='asr')return t.proto.mas||null;
  if(k==='vo2max')return t.proto.vo2||null;
+ if(/^hop_(mrsi|jh|ct)$/.test(k))return 'VALD ForceDecks hop test';
  return null;
 }
 // Plausibility ranges: values outside are not used and are listed for review
-const PLAUS={cmj:[10,85],sj:[8,80],dj:[5,80],cmj_ct:[400,1600],dj_ct:[100,600],imtp_N:[700,7000],sprint10:[1.35,2.7],sprint20:[2.5,4.3],max_vel:[5,11.5],
+const PLAUS={hop_mrsi:[0.3,4.5],hop_jh:[2,45],hop_ct:[80,450],cmj:[10,85],sj:[8,80],dj:[5,80],cmj_ct:[400,1600],dj_ct:[100,600],imtp_N:[700,7000],sprint10:[1.35,2.7],sprint20:[2.5,4.3],max_vel:[5,11.5],
  broad_jump:[100,360],mas:[2.5,6.8],acc_gct:[60,350],acc_ft:[10,250],fly_gct:[60,300],fly_ft:[30,250],acc_sl:[0.6,2.6],fly_sl:[1,3],acc_sf:[2.5,6.5],fly_sf:[2.5,6.5]};
 function qualityPass(t,c,g){
  t.q=t.q||[];
@@ -1393,11 +1404,11 @@ const TC={
 };
 const ATH_ORDER=['cmj','broad_jump','dj_rsi','imtp','dsi','nordic','sprint10','sprint20','max_vel','mas'];
 const DOMS=[{k:'power',n:'Lower-body power',keys:['cmj','sj','broad_jump','cmj_ppbm','slcmj','triple_hop']},
- {k:'react',n:'Reactive strength (jump rebound)',keys:['dj_rsi','cmj_mrsi','hop_rsi']},
+ {k:'react',n:'Reactive strength (jump rebound)',keys:['dj_rsi','cmj_mrsi','hop_rsi','hop_mrsi']},
  {k:'str',n:'Maximal strength',keys:['imtp','sq_1rm_bw','tb_1rm_bw','nordic','hip_add','hip_abd']},
  {k:'speed',n:'Linear speed',keys:['sprint10','sprint20','max_vel']},
  {k:'aer',n:'Aerobic / intermittent running',keys:['mas','yoyo_ir2','bronco','beep_level']}];
-const NICE={cmj:'jump height',sj:'squat jump',broad_jump:'broad jump',cmj_ppbm:'jump power',slcmj:'single-leg jump',triple_hop:'triple hop',dj_rsi:'drop-jump RSI',cmj_mrsi:'RSI-modified',hop_rsi:'single-leg hop RSI',
+const NICE={cmj:'jump height',sj:'squat jump',broad_jump:'broad jump',cmj_ppbm:'jump power',slcmj:'single-leg jump',triple_hop:'triple hop',dj_rsi:'drop-jump RSI',cmj_mrsi:'RSI-modified',hop_rsi:'single-leg hop RSI',hop_mrsi:'hop test RSI',hop_jh:'hop test jump height',hop_ct:'hop test contact time',
  imtp:'relative IMTP force',sq_1rm_bw:'back squat',tb_1rm_bw:'trap bar deadlift',nordic:'Nordic hamstring force',hip_add:'hip adduction force',hip_abd:'hip abduction force',sprint10:'10 m sprint',sprint20:'20 m sprint',max_vel:'top speed',mas:'aerobic speed',yoyo_ir2:'Yo-Yo IR2',bronco:'Bronco',beep_level:'beep test',dsi:'DSI'};
 const valTxt=(k,v)=>{const m=MK[k];return `${fmt(v,m.d)}${m.u?' '+m.u:''}`};
 // latest usable value for a key (skips tests where it was excluded)
@@ -1680,7 +1691,7 @@ function testPos(c,k,v){
 }
 function symPos(r){const d=r.diff,t=r.thr;return d<t?clamp(0.5-d/t,-0.5,0.5):Math.max(-2,-0.5-0.001-(d-t)/t)}
 const PDOMS=[{k:'power',n:'Power',q:'lower-body power',keys:['cmj','sj','broad_jump','cmj_ppbm','slcmj','triple_hop']},
- {k:'react',n:'Reactive strength',q:'reactive strength',keys:['dj_rsi','cmj_mrsi','hop_rsi']},
+ {k:'react',n:'Reactive strength',q:'reactive strength',keys:['dj_rsi','cmj_mrsi','hop_rsi','hop_mrsi','hop_jh','hop_ct']},
  {k:'str',n:'Strength',q:'maximal strength',keys:['imtp','sq_1rm_bw','tb_1rm_bw','nordic','hip_add','hip_abd']},
  {k:'speed',n:'Speed',q:'acceleration and speed',keys:['sprint10','sprint20','max_vel']},
  {k:'aer',n:'Aerobic',q:'aerobic running capacity',keys:['mas','yoyo_ir2','bronco','beep_level']},
@@ -1707,7 +1718,7 @@ function profileSection(c){
   else d.keys.forEach(k=>{const m=MK[k];if(!m)return;const x=cur(c,k);if(!x)return;const p=testPos(c,k,x.v);
    const f=series(c,m).find(t=>rep(t,m)!=null),was=f&&f!==x.t?testPos(c,k,rep(f,m)):null;
    if(p!=null)groups.add(TYPICAL[k]?TYPICAL[k].pop:(REF_META[k]?REF_META[k].pop.split(',')[0]+(REF_META[k].type.startsWith('target')?' (target band)':''):'Reference range'));
-   tests.push({l:TC[k]?TC[k].name:m.l,val:valTxt(k,x.v),p,was,lab:p==null?ST.none:plab(p)})});
+   tests.push({l:TC[k]?TC[k].name:m.l,val:valTxt(k,x.v),p,was,lab:p==null?'Compared with your own results':plab(p)})});
   const sc=tests.filter(t=>t.p!=null);
   if(!sc.length)return `<div class="scg pg nt"><div class="sct"><span>${d.n}</span><b class="plab0">Not tested this block</b></div><div class="pbody"><p class="pse mut">No reliable test in this domain this block, so it is not labelled.</p></div></div>`;
   const med=median(sc.map(t=>t.p)),lab=plab(med);
