@@ -836,7 +836,7 @@ table.at.th td{font-size:12.5px}
 .pbar .pn{background:#2441B5;box-shadow:0 0 0 2px #fff}.pbar .pw{border:2px solid #7F96E4;background:#fff;width:9px;height:9px}
 .pse{margin:6px 0 8px;font-size:14px;line-height:1.45}
 .pts{border-top:1px solid #F1EEE8}
-.pt{display:grid;grid-template-columns:minmax(140px,1.3fr) 90px 1.4fr 140px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid #F5F3EF;font-size:13px}
+.pt{display:grid;grid-template-columns:minmax(140px,1.3fr) 90px 1.2fr 170px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid #F5F3EF;font-size:13px}
 .pt:last-child{border-bottom:0}.ptv{text-align:right;font-variant-numeric:tabular-nums}.ptlab{color:var(--muted);font-size:12px}
 .pscale{padding:0 19px;display:grid;grid-template-columns:repeat(5,1fr);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:14px}
 .pscale span:first-child{display:none}
@@ -844,7 +844,7 @@ table.at.th td{font-size:12.5px}
 .pkey i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .pkey .pn{background:#2441B5}.pkey .pw{border:2px solid #7F96E4;width:7px;height:7px}.pkey .pzk{background:#C7D2F6;border-radius:3px;width:18px}
 @media(max-width:640px){.pt{grid-template-columns:1fr auto}.ptb{grid-column:1/-1}}
-@media print{.prow{padding:9px 14px}.pse{font-size:11.5px;margin:4px 0 5px}.pt{font-size:11px;padding:3px 0;grid-template-columns:150px 80px 1fr 120px}.prof{gap:8px}.pdn{font-size:14px}}
+@media print{.prow{padding:9px 14px}.pse{font-size:11.5px;margin:4px 0 5px}.pt{font-size:11px;padding:3px 0;grid-template-columns:140px 70px 1fr 150px}.prof{gap:8px}.pdn{font-size:14px}}
 
 /* profile: black domain boxes as before */
 .sc.prof .scg.pg{grid-template-columns:150px minmax(0,1fr);gap:14px;break-inside:avoid;page-break-inside:avoid;padding-bottom:6px}
@@ -917,7 +917,7 @@ table.at.th td{font-size:12.5px}
 <tfoot><tr><td><div class="pft"></div></td></tr></tfoot></table>
 
 <script>
-const BUILD='Build 87 · 3 Dec 2026';
+const BUILD='Build 89 · 3 Dec 2026';
 const LOGO=document.getElementById('ffLogo').getAttribute('src');
 /* ---------- test battery (FootballFit Results tab) ---------- */
 const M=[
@@ -1043,7 +1043,7 @@ const REF_DEFAULT={
  dj_rsi:[1.00,1.80],dj:[30,50],dsi:[0.60,0.80],broad_jump:[220,260],triple_hop:[560,704],triple_hop_norm:[3.2,4.0],
  mas:[4.5,5.0],vo2max:[58,68],sq_1rm_bw:[1.5,2.0],tb_1rm_bw:[2.0,2.8],bp_1rm_bw:[0.9,1.3],imtp:[30,45],
  cmj_ppbm:[51.7,60.4],cmj_fzv:[22.5,27.0],slcmj:[18.4,23.2],hop_rsi:[1.41,1.76],nordic:[417,517],hip_add:[176,257],hip_abd:[189,252],calf_reps:[15,30],sts_reps:[8,20],ktw:[6,13],
- beep_level:[13,16],bronco:[280,240],yoyo_ir2:[640,1200],sprint10:[1.80,1.65],sprint20:[3.05,2.85],max_vel:[8.3,9.5],
+ beep_level:[13,16],bronco:[280,240],yoyo_ir2:[640,1200],sprint10:[1.92,1.74],sprint20:[3.05,2.85],max_vel:[8.3,9.5],
 };
 const REF_SRC={
  cmj:'Badby et al. 2025; VALD ForceDecks normative data.',cmj_flight:'Systematic review: 33.6–57.2 cm across 54 studies, senior professional soccer.',
@@ -1059,7 +1059,7 @@ const REF_SRC={
  cmj_ppbm:'VALD Premier League 2025/26, senior 25th–75th.',cmj_fzv:'VALD Premier League 2025/26, senior 25th–75th.',slcmj:'VALD single-leg jump, Premier League senior 25th–75th.',hop_rsi:'VALD single-leg drop jump, Premier League senior 25th–75th (proxy for the 10/5 hop).',
  nordic:'VALD NordBord, Premier League 2025/26, in-season 25th–75th.',hip_add:'VALD ForceFrame supine (ankle), Premier League senior 25th–75th.',hip_abd:'VALD ForceFrame supine (ankle), Premier League senior 25th–75th.',
  calf_reps:'General active-adult range.',sts_reps:'General active-adult range.',ktw:'General range (about 10 cm or more is typical for unrestricted ankle dorsiflexion).',
- sprint10:'Haugen et al. 2019.',sprint20:'Haugen et al. 2019.',max_vel:'LaLiga match-speed data; EPL fastest about 10.4 m/s.',
+ sprint10:'Adult male football players, published studies (range supplied by coach).',sprint20:'Haugen et al. 2019.',max_vel:'LaLiga match-speed data; EPL fastest about 10.4 m/s.',
 };
 const NORM_SETS={pro:{label:'reference range',short:'Pro'}};
 
@@ -1072,7 +1072,7 @@ load();
 const getConfig=()=>{try{return JSON.parse(localStorage.getItem('dashConfig')||'{}')}catch(e){return {}}};
 const saveConfig=c=>{try{localStorage.setItem('dashConfig',JSON.stringify(c))}catch(e){}};
 const coachName=()=>getConfig().coachName||'Henri Joensuu';
-function refFor(c,k){const o=(S.refs&&S.refs[k])||REF_DEFAULT[k];return o?{r:o,set:'pro'}:null}
+function refFor(c,k){if(k==='vo2max'&&c&&c.tests){const t=last(c,MK.vo2max);if(t&&t.proto&&/^estimated/.test(t.proto.vo2||''))return null}const o=(S.refs&&S.refs[k])||REF_DEFAULT[k];return o?{r:o,set:'pro'}:null}
 
 /* ---------- csv ---------- */
 function parseCSV(text){
@@ -1107,7 +1107,7 @@ function rowToTest(r,a){
  const cf=g('cmj_con_force_n');t.raw.cmjN=cf;v.cmj_con_force=(cf&&bw)?cf/bw:null;
  v.sj=g('sj_cm');v.sj_flight=g('sj_flight_cm');v.eur=(v.cmj&&v.sj)?v.cmj/v.sj:null;
  v.dj=g('dj_cm');v.dj_ct=g('dj_contact_time_ms');v.dj_rsi=(v.dj&&v.dj_ct)?(v.dj/100)/(v.dj_ct/1000):null;
- v.hop_mrsi=g('hop_mean_rsi');v.hop_jh=g('hop_mean_jh_cm');{const hc=g('hop_mean_ct_ms');v.hop_ct=hc==null?null:hc<2?hc*1000:hc}
+ v.hop_mrsi=g('hop_mean_rsi');v.hop_jh=g('hop_mean_jh_cm');if(v.hop_jh!=null&&v.hop_jh<1.5)v.hop_jh*=100;{const hc=g('hop_mean_ct_ms');v.hop_ct=hc==null?null:hc<2?hc*1000:hc}
  v.broad_jump=g('broad_jump_cm');v.slbj_L=g('slbj_l_cm');v.slbj_R=g('slbj_r_cm');
  v.triple_hop_L=g('triple_hop_l_cm');v.triple_hop_R=g('triple_hop_r_cm');
  if(v.triple_hop_L==null&&v.triple_hop_R==null)v.triple_hop=g('triple_hop_cm');
@@ -1217,7 +1217,7 @@ const REF_META={
  calf_reps:RM('General active adults','General population','Field test','General range','general population','Adult'),
  sts_reps:RM('General active adults','General population','Field test','General range','general population','Adult'),
  ktw:RM('General population','General population','Field test','General range','general population','Adult'),
- sprint10:RM('Elite and professional male soccer','Professional','Timing gates','Haugen et al. 2019','descriptive'),
+ sprint10:RM('Adult male football players, published studies','Adult football (mixed levels)','Timing gates, standing start','Range supplied by coach (about 1.74–1.92 s)','descriptive'),
  sprint20:RM('Elite and professional male soccer','Professional','Timing gates','Haugen et al. 2019','descriptive'),
  max_vel:RM('LaLiga players, match tracking data (not a sprint test)','Elite','Match tracking, a different protocol','LaLiga match-speed data','descriptive (different protocol)'),
  mas:RM('Professional male soccer','Professional','Continuous time-trial MAS','Buchheit & Laursen','descriptive'),
@@ -1300,8 +1300,13 @@ function refStatus(c,k,v){
  const rf=refFor(c,k),m=MK[k];if(!rf||v==null)return {s:'none',t:ST.none};
  const lo=Math.min(...rf.r),hi=Math.max(...rf.r),meta=REF_META[k]||{};
  if(meta.type==='target band'){return v<lo?{s:'below',t:'Below the target band'}:v>hi?{s:'above',t:'Above the target band'}:{s:'within',t:'Within the target band'}}
- const better=x=>m.lb?-x:x,b=better(v),bl=better(m.lb?hi:lo),bh=better(m.lb?lo:hi),mid=(bl+bh)/2;
- if(b<bl)return {s:'below',t:ST.below};if(b>bh)return {s:'above',t:ST.above};return b>=mid?{s:'upper',t:ST.upper}:{s:'lower',t:ST.lower};
+ // one rule everywhere: typical range = reference range, widened by the test's normal variation
+ const p=testPos(c,k,v),out=m.lb?(v>hi?'low':v<lo?'high':''):(v<lo?'low':v>hi?'high':'');
+ if(p<=-1)return {s:'below',t:'Well below typical range',p};
+ if(p<-0.5)return {s:'below',t:'Below typical range',p};
+ if(p>=1)return {s:'above',t:'Well above typical range',p};
+ if(p>0.5)return {s:'above',t:'Above typical range',p};
+ return {s:p>=0?'upper':'lower',t:out==='low'?'Typical range (lower edge)':out==='high'?'Typical range (upper edge)':'Typical range',p};
 }
 const bandTxt=(c,k)=>{const rf=refFor(c,k),m=MK[k];if(!rf)return '—';const lo=Math.min(...rf.r),hi=Math.max(...rf.r);return `${fmt(lo,m.d)}–${fmt(hi,m.d)} ${m.u}`.trim()};
 
@@ -1421,8 +1426,8 @@ function cur(c,k){const m=MK[k];if(!m)return null;const t=last(c,m);if(!t)return
 const STW={above:4,upper:3,within:2,lower:1,below:0};
 function rankFindings(c){
  const rows=[];DOMS.forEach(d=>d.keys.forEach(k=>{const x=cur(c,k);if(x&&x.st.s!=='none'&&!x.q.some(q=>q.state==='review'))rows.push({k,d,...x,caution:x.q.some(q=>q.state==='caution')})}));
- const str=rows.filter(r=>r.st.s==='above'||r.st.s==='upper').sort((a,b)=>STW[b.st.s]-STW[a.st.s]);
- const dev=rows.filter(r=>r.st.s==='below').sort((a,b)=>margin(c,b)-margin(c,a));
+ const str=rows.filter(r=>r.st.s==='above'&&!r.caution).sort((a,b)=>(b.st.p||0)-(a.st.p||0));
+ const dev=rows.filter(r=>r.st.s==='below'&&!r.caution).sort((a,b)=>margin(c,b)-margin(c,a));
  return {rows,str,dev};
 }
 function margin(c,r){const rf=refFor(c,r.k);if(!rf)return 0;const lo=Math.min(...rf.r),hi=Math.max(...rf.r),w=hi-lo||1,m=MK[r.k];return m.lb?(r.v-hi)/w:(lo-r.v)/w}
@@ -1437,7 +1442,7 @@ function miniTrend(c,k){
  return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${s.map((x,i)=>X(i).toFixed(1)+','+Y(x.v).toFixed(1)).join('L')}" fill="none" stroke="#161616" stroke-width="1.6"/>${s.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="3.2" fill="${i===s.length-1?'#161616':'#FFFFFF'}" stroke="#161616"/><text x="${X(i).toFixed(1)}" y="${H-1}" font-size="9" text-anchor="middle" fill="#5C5B57">${fdate(x.d).replace(/ \d{4}$/,'')}</text>`).join('')}</svg>`;
 }
 // ---------- athlete-facing interpretation per test ----------
-const stPhrase=st=>({above:'above the reference range',upper:'in the upper part of the reference range',within:'within the reference range',lower:'in the lower part of the reference range',below:'below the reference range'}[st.s]||st.t.toLowerCase().replace('the target band','the target band'));
+const stPhrase=st=>st.t.charAt(0).toLowerCase()+st.t.slice(1).replace(/typical range/,'the typical range');
 function tellsUs(c,k,x){
  const st=x.st,m=MK[k],ch=changeInfo(c,k),nice=NICE[k]||m.l.toLowerCase();
  let s='';
@@ -1517,8 +1522,8 @@ function notesList(c,coach){
  const lt=c.tests[c.tests.length-1],N=[];
  // quality issues on the latest value of each metric
  const seen=new Set();[...c.tests].reverse().forEach(t=>(t.q||[]).forEach(q=>{const id=q.k+q.state;if(seen.has(id))return;seen.add(id);
-  if(q.state==='review')N.push(coach?`${MK[q.k]?MK[q.k].l:q.k} (${fdate(t.date)}): excluded or flagged due to a test-quality/protocol issue. ${q.why}`:`${TC[q.k]?TC[q.k].name:MK[q.k]?MK[q.k].l:q.k}: not used in this report because the test needs to be repeated or reviewed.`);
-  else if(q.state==='caution')N.push(coach?`${MK[q.k].l} (${fdate(t.date)}): ${q.why}`:`Drop jump: ${q.why.replace('the athlete lowered or stepped down','you lowered or stepped down')}`);
+  if(q.state==='review')N.push(coach?`${MK[q.k]?MK[q.k].l:q.k} (${fdate(t.date)}): excluded or flagged due to a test-quality/protocol issue. ${q.why}`:q.k==='eur'?'Eccentric utilisation ratio (CMJ ÷ squat jump): not calculated, because your CMJ and squat jump were measured on different devices.':`${TC[q.k]?TC[q.k].name:MK[q.k]?MK[q.k].l:q.k}: not used in this report because the value is outside the expected range for this test and needs to be checked or repeated.`);
+  else if(q.state==='caution')N.push(coach?`${MK[q.k].l} (${fdate(t.date)}): ${q.why} Excluded from strengths, focuses and domain labels.`:`Drop jump: ${q.why.replace('the athlete lowered or stepped down','you lowered or stepped down')} It is not counted in your strengths or your reactive strength label.`);
   else if(q.state==='note'&&coach)N.push(`${fdate(t.date)}: ${q.why}`)}));
  // not tested (key tests)
  const nt=ATH_ORDER.filter(k=>k!=='dsi'&&!series(c,MK[k]).length).map(k=>TC[k].name);
@@ -1536,9 +1541,9 @@ function snapshotTxt(c,F){
  const nd=new Set(F.rows.map(r=>r.d.k)).size,list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
  const hi=F.str.slice(0,3).map(r=>NICE[r.k]),lo=F.dev.slice(0,3).map(r=>NICE[r.k]);
  let s=`This report covers ${n} result${n>1?'s':''} across ${nd} physical qualit${nd>1?'ies':'y'}.`;
- if(hi.length)s+=` Your ${list(hi)} ${hi.length>1?'sit':'sits'} in the upper part of, or above, the reference ranges used.`;
- if(lo.length)s+=` Your ${list(lo)} currently ${lo.length>1?'sit':'sits'} below the reference ranges, which may make ${lo.length>1?'them useful areas':'it a useful area'} to develop.`;
- if(!hi.length&&!lo.length)s+=' Your results sit within the reference ranges used.';
+ if(hi.length)s+=` Your ${list(hi)} ${hi.length>1?'sit':'sits'} above the typical range.`;
+ if(lo.length)s+=` Your ${list(lo)} currently ${lo.length>1?'sit':'sits'} below the typical range, which may make ${lo.length>1?'them useful areas':'it a useful area'} to develop.`;
+ if(!hi.length&&!lo.length)s+=' Your results sit within the typical ranges used.';
  return s+' These are descriptions of results under specific testing conditions, not judgements of you as a footballer.';
 }
 function athleteReport(c){
@@ -1550,7 +1555,7 @@ function athleteReport(c){
  const areas=F.dev.slice(0,3).map(r=>`<li><b>${esc((NICE[r.k]||MK[r.k].l).replace(/^./,x=>x.toUpperCase()))}</b>: ${valTxt(r.k,r.v)}, ${esc(r.st.t.toLowerCase())}. This may be an area to develop${r.caution?'; interpret cautiously (see testing notes)':''}.</li>`);
  const sy=symRows(c).filter(r=>r.watch);if(areas.length<3&&sy.length)areas.push(`<li><b>Side-to-side difference</b>: ${esc(sy[0].m.l)}, ${fmt(sy[0].diff,0)}% higher on the ${sy[0].side}. Worth monitoring.</li>`);
  h+=sec('Your snapshot','Your testing snapshot',`<p class="lead">${esc(snapshotTxt(c,F))}</p>
-  <div class="two"><div><h3>Your strengths</h3>${strengths.length?`<ul class="bl">${strengths.join('')}</ul>`:'<p class="mut">No results currently sit in the upper part of the reference ranges used. Your coach can talk you through the qualities that support your game.</p>'}</div>
+  <div class="two"><div><h3>Your strengths</h3>${strengths.length?`<ul class="bl">${strengths.join('')}</ul>`:'<p class="mut">No results currently sit clearly above the typical range. Your coach can talk you through the qualities that support your game.</p>'}</div>
   <div><h3>Areas to develop or monitor</h3>${areas.length?`<ul class="bl">${areas.join('')}</ul>`:'<p class="mut">No results currently stand out as areas to develop.</p>'}</div></div>`,'first');
  // physical qualities
  const dcards=DOMS.map(d=>{const rs=d.keys.map(k=>({k,x:cur(c,k),any:series(c,MK[k]).length})).filter(r=>r.any);
@@ -1682,7 +1687,7 @@ function athPart(c,names){const h=athleteReport(c);return names.map(n=>{const i=
 
 /* ---------- athletic profile (athlete report): median-based domain labels, no composite scores ---------- */
 // Section-only typical ranges where a published adult-football range was supplied; all other tests use their existing reference range
-const TYPICAL={sprint10:{r:[1.92,1.74],pop:'Adult male football players, published studies (about 1.74–1.92 s)'}};
+const TYPICAL={};
 const PL=['Well below typical','Below typical','Typical range','Above typical','Well above typical'];
 const plab=p=>p<=-1?PL[0]:p<-0.5?PL[1]:p<=0.5?PL[2]:p<1?PL[3]:PL[4];
 function testPos(c,k,v){
@@ -1718,21 +1723,22 @@ function profileSection(c){
   let tests=[];
   if(d.k==='bal'){tests=symRows(c).map(r=>{const s=series(c,r.m).filter(t=>t.v[r.m.k+'_L']!=null&&t.v[r.m.k+'_R']!=null),f=s[0];
     let was=null;if(f&&f!==r.t){const L=f.v[r.m.k+'_L'],R=f.v[r.m.k+'_R'];was=symPos({diff:Math.abs(L-R)/Math.max(L,R)*100,thr:r.thr})}
-    const p=symPos(r);return {l:r.m.l+' L/R',val:r.diff<1?'Even':fmt(r.diff,0)+'% difference',p,was,lab:p<=-1?PL[0]:p<-0.5?PL[1]:PL[2]}});
+    const p=symPos(r);return {l:r.m.l+' L/R',val:r.diff<1?'Even':fmt(r.diff,0)+'% difference',p,was,lab:(p<=-1?PL[0]:p<-0.5?PL[1]:PL[2])+` (under ${r.thr}%)`}});
    if(tests.length)groups.add('Side-to-side: test-specific typical differences')}
   else d.keys.forEach(k=>{const m=MK[k];if(!m)return;const x=cur(c,k);if(!x)return;const p=testPos(c,k,x.v);
    const f=series(c,m).find(t=>rep(t,m)!=null),was=f&&f!==x.t?testPos(c,k,rep(f,m)):null;
    if(p!=null)groups.add(TYPICAL[k]?TYPICAL[k].pop:(REF_META[k]?REF_META[k].pop.split(',')[0]+(REF_META[k].type.startsWith('target')?' (target band)':''):'Reference range'));
-   tests.push({l:TC[k]?TC[k].name:m.l,val:valTxt(k,x.v),p,was,lab:p==null?'Compared with your own results':plab(p)})});
+   const caut=x.q.some(q=>q.state==='caution');
+   tests.push({l:TC[k]?TC[k].name:m.l,val:valTxt(k,x.v),p:caut?null:p,pv:p,was,lab:p==null?'Compared with your own results':(caut?plab(p)+' · interpret cautiously (see testing notes)':plab(p)+(/lower edge/.test(x.st.t)?', lower edge':/upper edge/.test(x.st.t)?', upper edge':''))+` (${bandTxt(c,k)})`})});
   const sc=tests.filter(t=>t.p!=null);
   if(!sc.length)return `<div class="scg pg nt"><div class="sct"><span>${d.n}</span><b class="plab0">Not tested this block</b></div><div class="pbody"><p class="pse mut">No reliable test in this domain this block, so it is not labelled.</p></div></div>`;
-  const med=median(sc.map(t=>t.p)),lab=plab(med);
+  const med=median(sc.map(t=>t.p)),lab=plab(med),lows=sc.filter(t=>t.p<-0.5),highs=sc.filter(t=>t.p>0.5);
   return `<div class="scg pg"><div class="sct"><span>${d.n}</span><b class="plab0">${lab}</b></div><div class="pbody">${pbar(med,null,true)}
-   <p class="pse">${esc(domSentence(d,lab))}</p>
-   <div class="pts">${tests.map(t=>`<div class="pt"><span class="ptl">${esc(t.l)}</span><span class="ptv">${esc(t.val)}</span><span class="ptb">${t.p!=null?pbar(t.p,t.was,false):''}</span><span class="ptlab">${esc(t.lab)}</span></div>`).join('')}</div></div></div>`;
+   <p class="pse">${esc(domSentence(d,lab))}${d.k!=='bal'&&sc.length>1&&lab===PL[2]&&(lows.length||highs.length)?esc(` Within this domain, ${[lows.length?lows.map(t=>t.l).join(' and ')+(lows.length>1?' sit':' sits')+' below typical':'',highs.length?highs.map(t=>t.l).join(' and ')+(highs.length>1?' sit':' sits')+' above typical':''].filter(Boolean).join(', while ')}; the domain label reflects the middle of your results.`):''}</p>
+   <div class="pts">${tests.map(t=>`<div class="pt"><span class="ptl">${esc(t.l)}</span><span class="ptv">${esc(t.val)}</span><span class="ptb">${t.pv!=null||t.p!=null?pbar(t.p!=null?t.p:t.pv,t.was,false):''}</span><span class="ptlab">${esc(t.lab)}</span></div>`).join('')}</div></div></div>`;
  }).join('');
  return `<section class="sec"><div class="eb">Athletic profile</div><h2 class="h2">Your athletic profile</h2>
-  <p class="lead">Each domain shows where the middle of your test results sits, so one result never sets the whole domain. A result counts as above or below typical only when it sits clearly outside the range, by more than that test's normal variation.</p>
+  <p class="lead">Each domain shows where the middle of your test results sits, so one result never sets the whole domain. A result counts as above or below typical only when it sits clearly outside the range in brackets, by more than that test's normal variation; a result just outside it is marked lower or upper edge.</p>
   <div class="pscale"><span></span><span>Well below typical</span><span>Below typical</span><span>Typical range</span><span>Above typical</span><span>Well above typical</span></div>
   <div class="sc prof">${rows}</div>
   <div class="pkey"><span><i class="pn"></i>Latest result</span><span><i class="pw"></i>First result</span><span><i class="pzk"></i>Typical range</span></div>
@@ -1801,7 +1807,7 @@ function trendSvg(c,m){
   g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2.4"/>`;
   s.forEach((t,i)=>{const v=t.v[ln.key];if(v==null)return;const lastPt=i===n-1;g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${lastPt?5.5:3.5}" fill="${lastPt?col:'#FFFFFF'}" stroke="${col}" stroke-width="2"/>`});
  });
- const rf=refFor(c,m.k),src=rf?(m.k==='dsi'||m.k==='eur'?'target band':'professional football reference range'):'';
+ const rf=refFor(c,m.k),src=rf?(m.k==='dsi'||m.k==='eur'?'target band':refShort(m.k)):'';
  const leg=`<div class="tleg">${m.p?`<span><i style="background:#161616"></i>${c.side?(c.side==='L'?'Right (unaffected)':'Left (unaffected)'):'Left'}</span><span><i style="background:#8FA4EC"></i>${c.side?(c.side==='L'?'Left (affected)':'Right (affected)'):'Right'}</span>`:''}${PL.length>1?`<span>Coloured lines: ${src}</span>`:''}</div>`;
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.l)} over time">${g}</svg>${leg}`;
 }
@@ -2087,7 +2093,7 @@ function scScore(c,k,kind,t){
  if(kind==='dri'){const i=driTier(v);return {v,txt,s:Math.min(i,3)}}
  const rf=refFor(c,k);if(!rf)return null;const a=rf.r[0],b=rf.r[1];
  if(kind==='band'){const lo=Math.min(a,b),hi=Math.max(a,b),w=hi-lo,d=v<lo?lo-v:v>hi?v-hi:0;return {v,txt,s:d===0?3:d<=w*.25?2:d<=w*.5?1:0}}
- const f=(v-a)/(b-a);return {v,txt,s:f<0?0:f<0.5?1:f<=1?2:3};
+ const p=testPos(c,k,v);return {v,txt,s:p==null?null:p<-0.5?0:p<0?1:p<=0.5?2:3};
 }
 function hbars(rows){
  const mx=Math.max(...rows.map(r=>r[1]));
@@ -2117,7 +2123,7 @@ function powerSection(c){
    def:clin?'Squat jump (concentric only) against CMJ (slow SSC). EUR = CMJ ÷ SJ, band 0.9–1.15 (McGuigan 2006).':'A squat jump starts from a still position. A countermovement jump (CMJ) adds a quick dip first. Comparing the two is a supporting measure, read alongside your other jump results.',
    vis:hbars([['Squat jump (no dip)',sj,'cm','f-soft',1],['CMJ (with a dip)',cmj,'cm','f-dark',1]]),
    rname:'Eccentric utilisation ratio',rv:fmt(eur,2),chip:T.st,rvis:gauge(eur,{lo:0.7,hi:1.35,band:[0.9,1.15],ends:['Lower','Higher'],bandL:'0.9–1.15'}),
-   rsub:`The dip adds ${add>=0?'':'−'}${fmt(Math.abs(add),1)} cm`,read:clin?T.clin:T.plain}))} else missing.push('squat jump (for EUR)');
+   rsub:`The dip adds ${add>=0?'':'−'}${fmt(Math.abs(add),1)} cm`,read:clin?T.clin:T.plain}))} else missing.push(sj!=null&&cmj!=null?'EUR: CMJ and squat jump were on different devices, so they are not compared':'squat jump (for EUR)');
  if(ct!=null&&rsi!=null){const rf=refFor(c,'dj_rsi'),rs=refStatus(c,'dj_rsi',rsi),st=[rs.t,rs.s==='below'?'c-amber':rs.s==='none'?'c-stone':'c-sage'];
   P.push(ppanel({eb:'Reactive',title:'Bounce off a drop',
    def:clin?'Drop jump: fast SSC under 250 ms contact (Flanagan & Comyns 2008). RSI = jump height (m) ÷ contact time (s).':'You dropped from a box and jumped again as quickly and as high as you could. RSI compares jump height with time on the ground.',
@@ -2207,7 +2213,7 @@ function hlTile(c,key){
   const rf=refFor(c,key),P=PLAIN_REF[key]||[m.l,m.l];let vis,st;
   if(rf){const a=Math.min(...rf.r),b=Math.max(...rf.r),sp=b-a||Math.abs(a)*.2;let lo=Math.min(a-sp,v-sp*.2),hi=Math.max(b+sp,v+sp*.2);if(m.lb)[lo,hi]=[hi,lo];
    vis=gauge(v,{lo,hi,band:[a,b],ends:m.lb?['Slower','Faster']:['Lower','Higher'],bandL:`${fmt(a,m.d)}–${fmt(b,m.d)}`});
-   const below=m.lb?v>b:v<a,above=m.lb?v<a:v>b;st=below?['Below range',A]:above?['Above range',G]:['In range',G];}
+   {const rs=refStatus(c,key,v);st=[rs.t,rs.s==='below'?A:G]}}
   else{vis=spark(c,m);st=['Own baseline',N]}
   const grp=rf?'the reference range used in this report':'';
   return {title:clin?m.l:P[0],v,dp:m.d,unit:m.u,vis,st,
@@ -2629,7 +2635,7 @@ function highlightSection(c){
  const nm=t=>`<b>${esc(t.title.replace(/ \((.*)\)$/,''))}</b>`;
  const ins=[good.length?`${good.map(nm).join(', ')} ${good.length===1?'sits':'sit'} within or above the reference range.`:'',gap.length?`${nm(gap[0])} is below the reference range and may be an area to develop.`:''].filter(Boolean).join(' ');
  return `<section class="sec first"><div class="eb">Highlights</div><h2 class="h2">${head}</h2>
-  <p class="lead">${clin?'Latest value against the reference band; marker shows position.':'Each bar runs across the reference range for that test. The marker is where you sit.'}</p>
+  <p class="lead">${clin?'Latest value against the reference band. Labels use one rule across the report: outside the band by more than the metric\'s typical error = above/below typical.':'The shaded band is the reference range for each test; the marker is where you sit. A result is only called above or below typical when it is clearly outside the band, by more than the test\'s normal variation, so a marker just past the band edge still reads as typical.'}</p>
   <div class="hlgrid">${T.map(t=>`<article class="hl bk"><div class="hlh"><span class="eb">${esc(t.title)}</span></div>
    <div class="hlv">${fmt(t.v,t.dp)}<small>${esc(t.unit)}</small></div><span class="chip ${t.st[1]}">${esc(t.st[0])}</span>${t.vis}
    <p class="hlm">${esc(clin?t.clin:t.plain)}</p><p class="hld">${t.sub}</p></article>`).join('')}</div>
