@@ -928,7 +928,7 @@ table.at.th td{font-size:12.5px}
 <tfoot><tr><td><div class="pft"></div></td></tr></tfoot></table>
 
 <script>
-const BUILD='Build 92 · 3 Dec 2026';
+const BUILD='Build 93 · 3 Dec 2026';
 const LOGO=document.getElementById('ffLogo').getAttribute('src');
 /* ---------- test battery (FootballFit Results tab) ---------- */
 const M=[
@@ -1436,7 +1436,7 @@ const valTxt=(k,v)=>{const m=MK[k];return `${fmt(v,m.d)}${m.u?' '+m.u:''}`};
 function cur(c,k){const m=MK[k];if(!m)return null;const t=last(c,m);if(!t)return null;const v=rep(t,m);return v==null?null:{t,v,st:refStatus(c,k,v),q:qOf(c,t,k)}}
 const STW={above:4,upper:3,within:2,lower:1,below:0};
 function rankFindings(c){
- const rows=[];DOMS.forEach(d=>d.keys.forEach(k=>{const x=cur(c,k);if(x&&x.st.s!=='none'&&!x.q.some(q=>q.state==='review'))rows.push({k,d,...x,caution:x.q.some(q=>q.state==='caution')})}));
+ const rows=[];DOMS.forEach(d=>d.keys.forEach(k=>{const x=cur(c,k);if(x&&x.st.s!=='none'&&!x.q.some(q=>q.state==='review'))rows.push({k,d,...x,caution:S.mode==='clin'&&x.q.some(q=>q.state==='caution')})}));
  const str=rows.filter(r=>r.st.s==='above'&&!r.caution).sort((a,b)=>(b.st.p||0)-(a.st.p||0));
  const dev=rows.filter(r=>r.st.s==='below'&&!r.caution).sort((a,b)=>margin(c,b)-margin(c,a));
  return {rows,str,dev};
@@ -1464,7 +1464,7 @@ function tellsUs(c,k,x){
  if(k==='cmj'){const t=x.t,dp=t.v.cmj_depth,ecc=t.v.cmj_ecc_dur,ct=t.v.cmj_ct;
   if(dp!=null&&(ecc!=null||ct!=null)){const long=(dp>38)||(ct!=null&&ct>=900)||(ecc!=null&&ecc>=550);
    s+=` You produced this jump with a ${fmt(dp,0)} cm dip${ecc!=null?` and ${fmt(ecc)} ms of downward loading`:ct!=null?` and ${fmt(ct)} ms from start to take-off`:''}.`+(long?' This suggests that you currently create jump height through a longer, deeper dip. This may indicate an opportunity to develop faster force application, but it is one interpretation from several jump measures.':' This describes your current jump strategy; it is one of several jump measures.')}}
- if(k==='dj_rsi'&&x.q.some(q=>q.state==='caution'))s+=' The effective drop height was lower than the box height, so this result should be interpreted cautiously. We will use consistent testing technique before drawing firm conclusions about your reactive strength.';
+ if(S.mode==='clin'&&k==='dj_rsi'&&x.q.some(q=>q.state==='caution'))s+=' The effective drop height was lower than the box height, so this result should be interpreted cautiously. We will use consistent testing technique before drawing firm conclusions about your reactive strength.';
  if(k==='dsi')s=`Your dynamic strength index is ${fmt(x.v,2)} (CMJ peak force ÷ IMTP peak force). `+(x.v<0.6?'Your result suggests that your strength is relatively high compared with the force you express during a jump. This may indicate an opportunity to develop faster force application, but it is one interpretation and should be considered alongside your other results.':x.v>0.8?'Your result suggests that the force you express in a jump is high relative to your maximal strength. This may indicate that maximal strength is a useful area to keep building, but it is one interpretation and should be considered alongside your other results.':'Your jump force and your maximal strength are in proportion with each other. This should be considered alongside your other results.');
  return s;
 }
@@ -1534,7 +1534,7 @@ function notesList(c,coach){
  // quality issues on the latest value of each metric
  const seen=new Set();[...c.tests].reverse().forEach(t=>(t.q||[]).forEach(q=>{const id=q.k+q.state;if(seen.has(id))return;seen.add(id);
   if(q.state==='review')N.push(coach?`${MK[q.k]?MK[q.k].l:q.k} (${fdate(t.date)}): excluded or flagged due to a test-quality/protocol issue. ${q.why}`:q.k==='eur'?'Eccentric utilisation ratio (CMJ ÷ squat jump): not calculated, because your CMJ and squat jump were measured on different devices.':`${TC[q.k]?TC[q.k].name:MK[q.k]?MK[q.k].l:q.k}: not used in this report because the value is outside the expected range for this test and needs to be checked or repeated.`);
-  else if(q.state==='caution')N.push(coach?`${MK[q.k].l} (${fdate(t.date)}): ${q.why} Excluded from strengths, focuses and domain labels.`:`Drop jump: ${q.why.replace('the athlete lowered or stepped down','you lowered or stepped down')} It is not counted in your strengths or your reactive strength label.`);
+  else if(q.state==='caution'){if(coach)N.push(`${MK[q.k].l} (${fdate(t.date)}): ${q.why} Excluded from coach focuses; the athlete report shows the result normally, without this flag.`);}
   else if(q.state==='note'&&coach)N.push(`${fdate(t.date)}: ${q.why}`)}));
  // not tested (key tests)
  const nt=ATH_ORDER.filter(k=>k!=='dsi'&&!series(c,MK[k]).length).map(k=>TC[k].name);
@@ -1749,7 +1749,7 @@ function profileSection(c){
   else d.keys.forEach(k=>{const m=MK[k];if(!m)return;const x=cur(c,k);if(!x)return;const p=testPos(c,k,x.v);
    const f=series(c,m).find(t=>rep(t,m)!=null),was=f&&f!==x.t?testPos(c,k,rep(f,m)):null;
    if(p!=null)groups.add(TYPICAL[k]?TYPICAL[k].pop:(REF_META[k]?REF_META[k].pop.split(',')[0]+(REF_META[k].type.startsWith('target')?' (target band)':''):'Reference range'));
-   const caut=x.q.some(q=>q.state==='caution');
+   const caut=S.mode==='clin'&&x.q.some(q=>q.state==='caution');
    tests.push({l:TC[k]?TC[k].name:m.l,val:valTxt(k,x.v),p:caut?null:p,pv:p,was,lab:p==null?'Compared with your own results':(caut?plab(p)+' · interpret cautiously (see testing notes)':plab(p)+(/lower edge/.test(x.st.t)?', lower edge':/upper edge/.test(x.st.t)?', upper edge':''))+` (${bandTxt(c,k)}${refDesc(k,x.v)?' · '+refDesc(k,x.v):''})`})});
   const sc=tests.filter(t=>t.p!=null);
   if(!sc.length)return `<div class="scg pg nt"><div class="sct"><span>${d.n}</span><b class="plab0">Not tested this block</b></div><div class="pbody"><p class="pse mut">No reliable test in this domain this block, so it is not labelled.</p></div></div>`;
@@ -2150,7 +2150,7 @@ function powerSection(c){
    def:clin?'Drop jump: fast SSC under 250 ms contact (Flanagan & Comyns 2008). RSI = jump height (m) ÷ contact time (s).':'You dropped from a box and jumped again as quickly and as high as you could. RSI compares jump height with time on the ground.',
    vis:(djh!=null?hbars([['Height back up',djh,'cm','f-dark',1]]):'')+`<div class="hbl" style="margin-top:12px"><span>Time on the ground</span><b>${fmt(ct)} <small>ms</small></b></div>`+gauge(ct,{lo:400,hi:120,band:[250,120],ends:['Long contact','Short contact'],bandL:'Fast: < 250 ms'}),
    rname:'Drop jump RSI',rv:fmt(rsi,2),chip:st,rvis:rf?gauge(rsi,{lo:Math.min(rf.r[0]*.6,rsi*.9),hi:Math.max(rf.r[1]*1.3,rsi*1.1),band:rf.r,ends:['Lower','Higher'],bandL:`${fmt(rf.r[0],1)}–${fmt(rf.r[1],1)}`}):'',
-   read:(clin?`Contact ${fmt(ct)} ms: ${ct<250?'fast':'slow'} SSC. RSI ${fmt(rsi,2)}${rf?`, reference ${fmt(rf.r[0],1)}–${fmt(rf.r[1],1)} (McMahon 2021)`:''}.${lt('dri')!=null?` DRI ${fmt(lt('dri'),2)} (${DRI_TIERS[driTier(lt('dri'))].n}).`:''}`:`A good RSI comes from jumping high while spending little time on the ground. On Flanagan's drop-jump scale, under 1.5 is low, 1.5–2.0 moderate, 2.0–2.5 well established, 2.5–3.0 high and above 3.0 world class. Yours is ${fmt(rsi,2)}: ${rsiTier(rsi).toLowerCase()}. ${ct<250?`Your contact time (${fmt(ct)} ms) is already short, so jump height off the box is where your RSI can grow.`:`Your contact time (${fmt(ct)} ms) is on the longer side, so both a quicker contact and more height off the box would lift your RSI.`} We read it over repeated tests, as technique and drop height affect it.`)+dropRead(c,clin)}))} else missing.push('drop jump with contact time');
+   read:(clin?`Contact ${fmt(ct)} ms: ${ct<250?'fast':'slow'} SSC. RSI ${fmt(rsi,2)}${rf?`, reference ${fmt(rf.r[0],1)}–${fmt(rf.r[1],1)} (Flanagan 2021 scale: ${rsiTier(rsi).toLowerCase()})`:''}.${lt('dri')!=null?` DRI ${fmt(lt('dri'),2)} (${DRI_TIERS[driTier(lt('dri'))].n}).`:''}`:`A good RSI comes from jumping high while spending little time on the ground. On Flanagan's drop-jump scale, under 1.5 is low, 1.5–2.0 moderate, 2.0–2.5 well established, 2.5–3.0 high and above 3.0 world class. Yours is ${fmt(rsi,2)}: ${rsiTier(rsi).toLowerCase()}. ${ct<250?`Your contact time (${fmt(ct)} ms) is already short, so jump height off the box is where your RSI can grow.`:`Your contact time (${fmt(ct)} ms) is on the longer side, so both a quicker contact and more height off the box would lift your RSI.`} We read it over repeated tests, as technique and drop height affect it.`)+dropRead(c,clin)}))} else missing.push('drop jump with contact time');
  if(!P.length)return `<section class="sec"><div class="eb">Power profile</div><h2 class="h2">How ${esc(who)} produces power</h2><p class="lead">Test IMTP, squat jump, CMJ (with force) and a drop jump to build the power profile.</p></section>`;
  const ew=null,fw=dsi==null?null:'DSI '+fmt(dsi,2),rw=rsi==null?null:'RSI '+fmt(rsi,2)+' · '+refStatus(c,'dj_rsi',rsi).t.replace(' reference range',' range');
  return `<section class="sec"><div class="eb">Power profile</div><h2 class="h2">How ${esc(who)} produces power</h2>
@@ -2272,7 +2272,7 @@ function driScale(v){
 // Within ±10% of the box counts as a clean drop (VALO working cut-off, not a published standard).
 function dropQ(t){const b=t&&t.v.dj_height,e=t&&t.v.dj_edh;if(b==null||e==null||!b)return null;const r=e/b;return {b,e,r,k:r<0.9?'short':r>1.1?'high':'ok'}}
 const DROPQ={ok:['Clean drop','c-sage'],short:['Dropped short','c-amber'],high:['Jumped off the box','c-amber']};
-function dropRead(c,clin){
+function dropRead(c,clin){if(!clin)return '';
  const ts=c.tests.filter(t=>t.v.dj_ct!=null);if(!ts.length)return '';
  const t=ts[ts.length-1],q=dropQ(t),edhs=ts.filter(x=>x.v.dj_edh!=null);
  if(!q)return t.v.dj_height!=null?(clin?' EDH not entered: DRI is using box height, which assumes a perfect step-off.':' Add the effective drop height from the force plate next time so the score reflects the drop you actually did.'):'';
