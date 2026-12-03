@@ -928,7 +928,7 @@ table.at.th td{font-size:12.5px}
 <tfoot><tr><td><div class="pft"></div></td></tr></tfoot></table>
 
 <script>
-const BUILD='Build 90 · 3 Dec 2026';
+const BUILD='Build 91 · 3 Dec 2026';
 const LOGO=document.getElementById('ffLogo').getAttribute('src');
 /* ---------- test battery (FootballFit Results tab) ---------- */
 const M=[
@@ -1291,7 +1291,7 @@ function protoPass(t,c,g,gv){
  else if(t.v.cmj!=null)t.proto.cmj=fd?'VALD ForceDecks':'Jump mat / other device';
  else if(fd)t.proto.cmj='VALD ForceDecks';
  if(gv('cmj_rsimod')!=null)t.v.cmj_mrsi=gv('cmj_rsimod');else if(t.v.cmj&&t.v.cmj_ct)t.v.cmj_mrsi=(t.v.cmj/100)/(t.v.cmj_ct/1000);
- const sjFd=gv('sj_jh')!=null?gv('sj_jh'):g('sj_fd_cm')!=null?g('sj_fd_cm'):g('sj jump height (imp-mom) [cm]');if(sjFd!=null){t.v.sj=sjFd;t.proto.sj='VALD ForceDecks'}else if(t.v.sj!=null)t.proto.sj='Jump mat / other device';
+ const sjFd=gv('sj_jh')!=null?gv('sj_jh'):g('sj_fd_cm')!=null?g('sj_fd_cm'):g('sj jump height (imp-mom) [cm]');if(sjFd!=null){t.v.sj=sjFd;t.proto.sj='VALD ForceDecks'}else if(t.v.sj!=null)t.proto.sj=t.proto.cmj||'Jump mat / other device'; // a squat jump in sj_cm is taken as the same device as that session's CMJ
  const djFd=gv('dj_jh')!=null||gv('dj_height')!=null||gv('dj_edh')!=null||g('contact time [s]')!=null;
  if(gv('dj_jh')!=null){t.v.dj=gv('dj_jh');if(gv('dj_ct')!=null)t.v.dj_ct=gv('dj_ct')}
  if(t.v.dj!=null||t.v.dj_rsi!=null)t.proto.dj=djFd?'VALD ForceDecks':'Jump mat / other device';
