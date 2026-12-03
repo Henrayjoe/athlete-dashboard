@@ -928,7 +928,7 @@ table.at.th td{font-size:12.5px}
 <tfoot><tr><td><div class="pft"></div></td></tr></tfoot></table>
 
 <script>
-const BUILD='Build 93 · 3 Dec 2026';
+const BUILD='Build 95 · 3 Dec 2026';
 const LOGO=document.getElementById('ffLogo').getAttribute('src');
 /* ---------- test battery (FootballFit Results tab) ---------- */
 const M=[
@@ -1309,7 +1309,7 @@ function protoPass(t,c,g,gv){
 const ST={above:'Above reference range',upper:'Upper part of reference range',within:'Within reference range',lower:'Lower part of reference range',below:'Below reference range',none:'No suitable reference available',first:'First result; personal baseline',insuff:'Insufficient data to interpret'};
 function refStatus(c,k,v){
  const rf=refFor(c,k),m=MK[k];if(!rf||v==null)return {s:'none',t:ST.none};
- const lo=Math.min(...rf.r),hi=Math.max(...rf.r),meta=REF_META[k]||{};
+ const rd=x=>+(+x).toFixed(m.d);v=rd(v);const lo=rd(Math.min(...rf.r)),hi=rd(Math.max(...rf.r)),meta=REF_META[k]||{};
  if(meta.type==='target band'){return v<lo?{s:'below',t:'Below the target band'}:v>hi?{s:'above',t:'Above the target band'}:{s:'within',t:'Within the target band'}}
  // one rule everywhere: typical range = reference range, widened by the test's normal variation
  const p=testPos(c,k,v),out=m.lb?(v>hi?'low':v<lo?'high':''):(v<lo?'low':v>hi?'high':'');
@@ -1319,6 +1319,7 @@ function refStatus(c,k,v){
  if(p>0.5)return {s:'above',t:'Above typical range',p};
  return {s:p>=0?'upper':'lower',t:out==='low'?'Typical range (lower edge)':out==='high'?'Typical range (upper edge)':'Typical range',p};
 }
+const refBand=(c,k)=>{const rf=refFor(c,k);return rf?[Math.min(...rf.r),Math.max(...rf.r)]:[0,0]};
 const bandTxt=(c,k)=>{const rf=refFor(c,k),m=MK[k];if(!rf)return '—';const lo=Math.min(...rf.r),hi=Math.max(...rf.r);return `${fmt(lo,m.d)}–${fmt(hi,m.d)} ${m.u}`.trim()};
 
 // Change against the previous comparable result
@@ -1711,13 +1712,14 @@ function rsiTier(v){return v<1.5?'Low reactive strength':v<2.0?'Moderate reactiv
 function mrsiPct(v){if(v<MRSI_PCT[0][0])return 'below the 3rd percentile';if(v>MRSI_PCT[MRSI_PCT.length-1][0])return 'above the 97th percentile';let p=3;MRSI_PCT.forEach(([x,q])=>{if(v>=x)p=q});return 'about the '+p+(p%10===1&&p!==11?'st':p%10===2&&p!==12?'nd':p%10===3&&p!==13?'rd':'th')+' percentile'}
 function refDesc(k,v){if(v==null)return '';if(k==='dj_rsi')return rsiTier(v).toLowerCase()+' on Flanagan\'s scale';if(k==='cmj_mrsi')return mrsiPct(v)+' of male NCAA D-I athletes';return ''}
 function testPos(c,k,v){
- if(SCALES[k]&&v!=null&&!(S.refs&&S.refs[k])){const P=SCALES[k];if(v<=P[0][0])return P[0][1];if(v>=P[P.length-1][0])return P[P.length-1][1];for(let i=1;i<P.length;i++)if(v<=P[i][0]){const [x0,y0]=P[i-1],[x1,y1]=P[i];const p=y0+(v-x0)/(x1-x0)*(y1-y0);return Math.abs(p)===0.5?p:p}}
+ if(v!=null&&MK[k])v=+(+v).toFixed(MK[k].d); // classify what is shown: value at display precision
+ if(SCALES[k]&&v!=null&&!(S.refs&&S.refs[k])){const P=SCALES[k].map(([x,y])=>[+x.toFixed(MK[k].d),y]);if(v<=P[0][0])return P[0][1];if(v>=P[P.length-1][0])return P[P.length-1][1];for(let i=1;i<P.length;i++)if(v<=P[i][0]){const [x0,y0]=P[i-1],[x1,y1]=P[i];const p=y0+(v-x0)/(x1-x0)*(y1-y0);return Math.abs(p)===0.5?p:p}}
  const m=MK[k],ty=TYPICAL[k],rf=ty?{r:ty.r}:refFor(c,k);if(!rf||v==null)return null;
- const lo=Math.min(...rf.r),hi=Math.max(...rf.r),w=(hi-lo)||Math.abs(hi)*0.1||1,tol=Math.abs(v)*(MC[k]||5)/100;
+ const rd=x=>+(+x).toFixed(m.d),lo=rd(Math.min(...rf.r)),hi=rd(Math.max(...rf.r)),w=(hi-lo)||Math.abs(hi)*0.1||1,tol=0; // classification is strictly by the stated range
  const b=m.lb?-v:v,bl=m.lb?-hi:lo,bh=m.lb?-lo:hi;let p;
  if(b>=bl-tol&&b<=bh+tol)p=clamp((b-bl)/w-0.5,-0.5,0.5);
- else if(b>bh+tol)p=Math.min(2,0.5+0.001+(b-bh-tol)/w);
- else p=Math.max(-2,-0.5-0.001-(bl-tol-b)/w);
+ else if(b>bh+tol)p=Math.min(2,0.5+0.001+(b-bh-tol)/(2*w)); // well above = more than one range-width past the edge
+ else p=Math.max(-2,-0.5-0.001-(bl-tol-b)/(2*w));
  return p;
 }
 function symPos(r){const d=r.diff,t=r.thr;return d<t?clamp(0.5-d/t,-0.5,0.5):Math.max(-2,-0.5-0.001-(d-t)/t)}
@@ -1750,7 +1752,7 @@ function profileSection(c){
    const f=series(c,m).find(t=>rep(t,m)!=null),was=f&&f!==x.t?testPos(c,k,rep(f,m)):null;
    if(p!=null)groups.add(TYPICAL[k]?TYPICAL[k].pop:(REF_META[k]?REF_META[k].pop.split(',')[0]+(REF_META[k].type.startsWith('target')?' (target band)':''):'Reference range'));
    const caut=S.mode==='clin'&&x.q.some(q=>q.state==='caution');
-   tests.push({l:TC[k]?TC[k].name:m.l,val:valTxt(k,x.v),p:caut?null:p,pv:p,was,lab:p==null?'Compared with your own results':(caut?plab(p)+' · interpret cautiously (see testing notes)':plab(p)+(/lower edge/.test(x.st.t)?', lower edge':/upper edge/.test(x.st.t)?', upper edge':''))+` (${bandTxt(c,k)}${refDesc(k,x.v)?' · '+refDesc(k,x.v):''})`})});
+   tests.push({l:TC[k]?TC[k].name:m.l,val:valTxt(k,x.v),p:caut?null:p,pv:p,was,lab:p==null?'Compared with your own results':(caut?plab(p)+' · interpret cautiously (see testing notes)':plab(p))+` (${bandTxt(c,k)}${refDesc(k,x.v)?' · '+refDesc(k,x.v):''})`})});
   const sc=tests.filter(t=>t.p!=null);
   if(!sc.length)return `<div class="scg pg nt"><div class="sct"><span>${d.n}</span><b class="plab0">Not tested this block</b></div><div class="pbody"><p class="pse mut">No reliable test in this domain this block, so it is not labelled.</p></div></div>`;
   const med=median(sc.map(t=>t.p)),lab=plab(med),lows=sc.filter(t=>t.p<-0.5),highs=sc.filter(t=>t.p>0.5);
@@ -1759,7 +1761,7 @@ function profileSection(c){
    <div class="pts">${tests.map(t=>`<div class="pt"><span class="ptl">${esc(t.l)}</span><span class="ptv">${esc(t.val)}</span><span class="ptb">${t.pv!=null||t.p!=null?pbar(t.p!=null?t.p:t.pv,t.was,false):''}</span><span class="ptlab">${esc(t.lab)}</span></div>`).join('')}</div></div></div>`;
  }).join('');
  return `<section class="sec"><div class="eb">Athletic profile</div><h2 class="h2">Your athletic profile</h2>
-  <p class="lead">Each domain shows where the middle of your test results sits, so one result never sets the whole domain. A result counts as above or below typical only when it sits clearly outside the range in brackets, by more than that test's normal variation; a result just outside it is marked lower or upper edge.</p>
+  <p class="lead">Each domain shows where the middle of your test results sits, so one result never sets the whole domain. A test is typical when it sits inside the range in brackets, and below or above typical when it sits outside it.</p>
   <div class="pscale"><span></span><span>Well below typical</span><span>Below typical</span><span>Typical range</span><span>Above typical</span><span>Well above typical</span></div>
   <div class="sc prof">${rows}</div>
   <div class="pkey"><span><i class="pn"></i>Latest result</span><span><i class="pw"></i>First result</span><span><i class="pzk"></i>Typical range</span></div>
@@ -2107,7 +2109,7 @@ function chg(c,m){
 }
 function scScore(c,k,kind,t){
  const m=MK[k];
- if(kind==='lsi'){const v=lsiOf(c,t,m);if(v==null)return null;return {v,txt:fmt(v,0)+'%',s:v>=95?3:v>=90?2:v>=80?1:0}}
+ if(kind==='lsi'){const v=lsiOf(c,t,m);if(v==null)return null;const th=SYM_THR[k]||15,d=100-v;return {v,txt:fmt(v,0)+'%',s:d<th/2?3:d<th?2:d<2*th?1:0}}
  const v=rep(t,m);if(v==null)return null;const txt=fmt(v,m.d)+(m.u?' '+m.u.replace(/^\//,'/'):'');
  if(kind==='visa')return {v,txt,s:v>=80?3:v>=70?2:v>=50?1:0};
  if(kind==='pain')return {v,txt,s:v<=1?3:v<=3?2:v<=5?1:0};
@@ -2184,9 +2186,9 @@ function hlTile(c,key){
  if(key.startsWith('lsi:')){
   const k=key.slice(4),m=MK[k],l=lastLsi(c,m);if(!l)return null;const v=l.v,d=l.n>1?v-l.first:null;
   return {title:clin?`${m.l} symmetry`:`${PLAIN_LSI[k]||m.l}: ${c.side?'sore vs good leg':'left vs right'}`,v,dp:0,unit:'%',
-   vis:gauge(v,{lo:50,hi:100,band:[90,100],ends:['Gap','Even'],bandL:'90%+'}),
-   st:v>=90?['Similar',G]:v>=80?['Some difference',A]:['Worth monitoring',A],
-   plain:v>=90?'Both legs are within 10% of each other.':`One leg is at ${fmt(v,0)}% of the other. A side-to-side difference is common and is not a diagnosis; we may monitor it over repeated tests.`,
+   vis:gauge(v,{lo:50,hi:100,band:[100-(SYM_THR[k]||15),100],ends:['Bigger difference','Even'],bandL:'under '+(SYM_THR[k]||15)+'% difference'}),
+   st:(100-v)<(SYM_THR[k]||15)?['Typical difference',G]:['Worth monitoring',A],
+   plain:(100-v)<(SYM_THR[k]||15)?`Both legs are within ${SYM_THR[k]||15}% of each other, the typical difference for this test.`:`One leg is at ${fmt(v,0)}% of the other. A side-to-side difference is common and is not a diagnosis; we may monitor it over repeated tests.`,
    clin:`${m.l} LSI ${fmt(v,0)}% (${c.side?'affected ÷ unaffected':'weaker ÷ stronger'}). 90% threshold.`,
    sub:d!=null?`<span class="${d>=0?'up':'down'}">${d>=0?'+':''}${fmt(d,0)} pts</span> since first test`:'First test'};
  }
@@ -2209,15 +2211,15 @@ function hlTile(c,key){
  if(key==='dsi'){
   const t=last(c,m),how=t&&t.dsiFrom==='calc'?'CMJ concentric peak force ÷ IMTP peak force':'the force-plate DSI export';
   return {title:clin?'Dynamic strength index (DSI)':'Jump force vs maximal strength (DSI)',v,dp:2,unit:'',
-   vis:gauge(v,{lo:0.3,hi:1.1,band:[0.6,0.8],ends:['Lower','Higher'],bandL:'0.6–0.8'}),
-   st:v<0.6?['Below the target band',A]:v<=0.8?['Within the target band',G]:['Above the target band',A],
-   plain:v<0.6?'Your strength is relatively high compared with the force you express in a jump. This may indicate an opportunity to develop faster force application; it is one interpretation alongside your other results.':v<=0.8?'Your jump force and your maximal strength are in proportion with each other.':'The force you express in a jump is high relative to your maximal strength. This may make maximal strength a useful area to keep building; it is one interpretation alongside your other results.',
+   vis:gauge(v,{lo:0.3,hi:1.1,band:refBand(c,'dsi'),ends:['Lower','Higher'],bandL:bandTxt(c,'dsi')}),
+   st:(rs=>[rs.t,rs.s==='within'?G:A])(refStatus(c,'dsi',v)),
+   plain:refStatus(c,'dsi',v).s==='below'?'Your strength is relatively high compared with the force you express in a jump. This may indicate an opportunity to develop faster force application; it is one interpretation alongside your other results.':refStatus(c,'dsi',v).s==='within'?'Your jump force and your maximal strength are in proportion with each other.':'The force you express in a jump is high relative to your maximal strength. This may make maximal strength a useful area to keep building; it is one interpretation alongside your other results.',
    clin:`DSI ${fmt(v,2)} = ${how}. Band 0.6–0.8 (Sheppard 2011): a supporting metric, not a standalone prescription tool; confirm with repeated jump testing, sprint performance and training response. The value depends on the method (Comfort 2018).`,sub:since(m)};
  }
  if(key==='eur'){
   return {title:clin?'Eccentric utilisation ratio (EUR)':'CMJ vs squat jump (EUR)',v,dp:2,unit:'',
-   vis:gauge(v,{lo:0.7,hi:1.35,band:[0.9,1.15],ends:['Lower','Higher'],bandL:'0.9–1.15'}),
-   st:v<0.9?['Below the target band',A]:v<=1.15?['Within the target band',G]:['Above the target band',A],
+   vis:gauge(v,{lo:0.7,hi:1.35,band:refBand(c,'eur'),ends:['Lower','Higher'],bandL:bandTxt(c,'eur')}),
+   st:(rs=>[rs.t,rs.s==='within'?G:A])(refStatus(c,'eur',v)),
    plain:'Compares your jump with a quick dip (CMJ) and from a still squat. It can change because either jump changes, so it is read alongside your other jump results.',
    clin:`EUR ${fmt(v,2)} = CMJ height ÷ squat jump height (McGuigan 2006). Band 0.9–1.15: a supporting ratio: it can change because either jump changes and does not directly measure tendon stiffness or SSC function.`,sub:since(m)};
  }
@@ -2656,7 +2658,7 @@ function highlightSection(c){
  const nm=t=>`<b>${esc(t.title.replace(/ \((.*)\)$/,''))}</b>`;
  const ins=[good.length?`${good.map(nm).join(', ')} ${good.length===1?'sits':'sit'} within or above the reference range.`:'',gap.length?`${nm(gap[0])} is below the reference range and may be an area to develop.`:''].filter(Boolean).join(' ');
  return `<section class="sec first"><div class="eb">Highlights</div><h2 class="h2">${head}</h2>
-  <p class="lead">${clin?'Latest value against the reference band. Labels use one rule across the report: outside the band by more than the metric\'s typical error = above/below typical.':'The shaded band is the reference range for each test; the marker is where you sit. A result is only called above or below typical when it is clearly outside the band, by more than the test\'s normal variation, so a marker just past the band edge still reads as typical.'}</p>
+  <p class="lead">${clin?'Latest value against the reference band. One rule across the report: inside the band = typical, outside = below/above typical. Meaningful change still uses each metric\'s typical error.':'The shaded band is the reference range for each test; the marker is where you sit. Inside the band is typical; outside it is below or above typical.'}</p>
   <div class="hlgrid">${T.map(t=>`<article class="hl bk"><div class="hlh"><span class="eb">${esc(t.title)}</span></div>
    <div class="hlv">${fmt(t.v,t.dp)}<small>${esc(t.unit)}</small></div><span class="chip ${t.st[1]}">${esc(t.st[0])}</span>${t.vis}
    <p class="hlm">${esc(clin?t.clin:t.plain)}</p><p class="hld">${t.sub}</p></article>`).join('')}</div>
@@ -2703,7 +2705,7 @@ function scorecardSection(c){
 }
 function kindOf(m){return m.k==='visa_p'||m.k==='visa_a'?'visa':m.g==='Tendon'?'pain':m.k==='dsi'||m.k==='eur'?'band':m.k==='dri'?'dri':'ref'}
 function bandOf(c,m,kind){
- if(kind==='visa')return [80,100];if(kind==='pain')return [0,3];if(kind==='dri')return [1.25,2.0];if(kind==='lsi')return [90,100];
+ if(kind==='visa')return [80,100];if(kind==='pain')return [0,3];if(kind==='dri')return [1.25,2.0];if(kind==='lsi')return [100-(SYM_THR[m.k]||15),100];
  const rf=refFor(c,m.k);return rf?[Math.min(...rf.r),Math.max(...rf.r)]:null;
 }
 function tbRow(c,m,kind,label,sub){
