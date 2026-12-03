@@ -928,7 +928,7 @@ table.at.th td{font-size:12.5px}
 <tfoot><tr><td><div class="pft"></div></td></tr></tfoot></table>
 
 <script>
-const BUILD='Build 91 · 3 Dec 2026';
+const BUILD='Build 92 · 3 Dec 2026';
 const LOGO=document.getElementById('ffLogo').getAttribute('src');
 /* ---------- test battery (FootballFit Results tab) ---------- */
 const M=[
@@ -1050,8 +1050,8 @@ const RES_SECROW=RES_SECTIONS.flatMap(([n,cs])=>cs.map((c,i)=>i?'':n));
 
 /* reference ranges: [low end, high end]; for lower-is-better tests the low end is the slower/worse number */
 const REF_DEFAULT={
- cmj:[35,55],cmj_flight:[35,55],sj:[30,50],sj_flight:[30,50],cmj_con_force:[25.7,31.4],eur:[0.90,1.15],cmj_mrsi:[0.80,1.40],
- dj_rsi:[1.00,1.80],dj:[30,50],dsi:[0.60,0.80],broad_jump:[220,260],triple_hop:[560,704],triple_hop_norm:[3.2,4.0],
+ cmj:[35,55],cmj_flight:[35,55],sj:[30,50],sj_flight:[30,50],cmj_con_force:[25.7,31.4],eur:[0.90,1.15],cmj_mrsi:[0.352,0.492],
+ dj_rsi:[1.50,2.50],dj:[30,50],dsi:[0.60,0.80],broad_jump:[220,260],triple_hop:[560,704],triple_hop_norm:[3.2,4.0],
  mas:[4.5,5.0],vo2max:[58,68],sq_1rm_bw:[1.5,2.0],tb_1rm_bw:[2.0,2.8],bp_1rm_bw:[0.9,1.3],imtp:[30,45],
  cmj_ppbm:[51.7,60.4],cmj_fzv:[22.5,27.0],slcmj:[18.4,23.2],hop_rsi:[1.41,1.76],nordic:[417,517],hip_add:[176,257],hip_abd:[189,252],calf_reps:[15,30],sts_reps:[8,20],ktw:[6,13],
  beep_level:[13,16],bronco:[280,240],yoyo_ir2:[640,1200],sprint10:[1.92,1.74],sprint20:[3.05,2.85],max_vel:[8.3,9.5],
@@ -1060,7 +1060,7 @@ const REF_SRC={
  cmj:'Badby et al. 2025; VALD ForceDecks normative data.',cmj_flight:'Systematic review: 33.6–57.2 cm across 54 studies, senior professional soccer.',
  sj:'Professional football literature.',sj_flight:'Professional football literature.',cmj_con_force:'EFL professional soccer benchmarks 2025 (relative peak propulsive force).',
  eur:'Target band 0.9–1.15 (CMJ ÷ squat jump height; McGuigan et al. 2006). Below: the dip adds little; above: concentric-only power lags.',
- cmj_mrsi:'McMahon et al. 2022; Badby et al. 2025.',dj_rsi:'McMahon et al. 2021.',dj:'Professional football literature.',
+ cmj_mrsi:'Sole, Suchomel & Stone 2018: male NCAA Division I athletes, 25th–75th percentile (0.352–0.492).',dj_rsi:'Flanagan 2021 drop-jump RSI scale: 1.5–2.0 moderate, 2.0–2.5 well established, 2.5–3.0 high, above 3.0 world class.',dj:'Professional football literature.',
  dsi:'Training band 0.6–0.8 (Sheppard et al. 2011; Thomas et al. 2017). Below: bias ballistic work; above: bias maximal strength. A training guide, not a population percentile.',
  broad_jump:'Loturco et al.; professional football literature.',triple_hop:'Myers et al. 2014 (collegiate soccer and basketball, not pro-specific).',
  triple_hop_norm:'Normalisation per Compound Hop Index, JCM 2022 (first-league soccer).',mas:'Professional soccer 4.5–5.0 m/s (Buchheit and Laursen).',
@@ -1203,7 +1203,7 @@ const RM=(pop,level,device,ver,type,age)=>({pop,level,pos:'All positions',age:ag
 const REF_META={
  cmj:RM('Senior professional male soccer, ranges across published studies','Professional','Mixed: force plate and jump mat','Badby et al. 2025; systematic review','descriptive'),
  cmj_flight:RM('Senior professional male soccer, flight-time method','Professional','Jump mat / flight time','Systematic review','descriptive'),
- cmj_mrsi:RM('Professional male soccer','Professional','Force plate','McMahon et al. 2022; Badby et al. 2025','descriptive'),
+ cmj_mrsi:RM('Male NCAA Division I athletes (collegiate, mixed sports, not football-specific)','Collegiate','Force plate, impulse-momentum','Sole, Suchomel & Stone 2018','normative (percentiles)'),
  cmj_ppbm:RM('Premier League senior male players','Elite','VALD ForceDecks','VALD normative data 2025/26','normative (25th–75th percentile)'),
  cmj_con_force:RM('English Football League male players','Professional','Force plate','EFL benchmarks 2025','descriptive'),
  cmj_fzv:RM('Premier League senior male players','Elite','VALD ForceDecks','VALD normative data 2025/26','normative (25th–75th percentile)'),
@@ -1211,7 +1211,7 @@ const REF_META={
  sj_flight:RM('Professional male soccer, flight-time method','Professional','Jump mat / flight time','Literature range','descriptive'),
  eur:RM('Training band, not a population range','—','CMJ ÷ squat jump on the same device','McGuigan et al. 2006','target band'),
  dj:RM('Professional male soccer, published ranges','Professional','Force plate / jump mat','Literature range','descriptive'),
- dj_rsi:RM('Professional male soccer','Professional','Force plate','McMahon et al. 2021','descriptive'),
+ dj_rsi:RM('Drop-jump RSI scale for athletes (not football-specific)','Athletes, mixed sports','Drop jump, jump height (flight time) ÷ contact time','Flanagan 2021','tiered scale'),
  slcmj:RM('Premier League senior male players','Elite','VALD ForceDecks single-leg jump','VALD normative data 2025/26','normative (25th–75th percentile)'),
  hop_rsi:RM('Premier League senior male players (single-leg drop jump, used as a proxy for the 10/5 hop)','Elite','VALD ForceDecks','VALD normative data 2025/26','normative (proxy test)'),
  broad_jump:RM('Professional male soccer','Professional','Tape','Loturco et al.','descriptive'),
@@ -1701,7 +1701,17 @@ function athPart(c,names){const h=athleteReport(c);return names.map(n=>{const i=
 const TYPICAL={};
 const PL=['Well below typical','Below typical','Typical range','Above typical','Well above typical'];
 const plab=p=>p<=-1?PL[0]:p<-0.5?PL[1]:p<=0.5?PL[2]:p<1?PL[3]:PL[4];
+// published scales mapped onto the five labels: [value, position] points (−0.5..0.5 = typical)
+const SCALES={
+ dj_rsi:[[0.5,-2],[1.0,-1],[1.5,-0.5],[2.5,0.5],[3.0,1],[4.0,2]],                 // Flanagan 2021: <1.5 low, 1.5–2.5 moderate/well established, 2.5–3.0 high, >3.0 world class
+ cmj_mrsi:[[0.15,-2],[0.257,-1],[0.352,-0.5],[0.492,0.5],[0.604,1],[0.75,2]],       // Sole et al. 2018 male NCAA: 5th, 25th, 75th, 95th percentiles
+};
+const MRSI_PCT=[[0.216,3],[0.257,5],[0.308,10],[0.316,15],[0.331,20],[0.352,25],[0.366,30],[0.369,35],[0.376,40],[0.398,45],[0.419,50],[0.448,55],[0.461,60],[0.476,65],[0.487,70],[0.492,75],[0.508,80],[0.523,85],[0.547,90],[0.604,95],[0.63,97]];
+function rsiTier(v){return v<1.5?'Low reactive strength':v<2.0?'Moderate reactive strength':v<2.5?'Well-established reactive strength':v<=3.0?'High reactive strength':'World-class reactive strength'}
+function mrsiPct(v){if(v<MRSI_PCT[0][0])return 'below the 3rd percentile';if(v>MRSI_PCT[MRSI_PCT.length-1][0])return 'above the 97th percentile';let p=3;MRSI_PCT.forEach(([x,q])=>{if(v>=x)p=q});return 'about the '+p+(p%10===1&&p!==11?'st':p%10===2&&p!==12?'nd':p%10===3&&p!==13?'rd':'th')+' percentile'}
+function refDesc(k,v){if(v==null)return '';if(k==='dj_rsi')return rsiTier(v).toLowerCase()+' on Flanagan\'s scale';if(k==='cmj_mrsi')return mrsiPct(v)+' of male NCAA D-I athletes';return ''}
 function testPos(c,k,v){
+ if(SCALES[k]&&v!=null&&!(S.refs&&S.refs[k])){const P=SCALES[k];if(v<=P[0][0])return P[0][1];if(v>=P[P.length-1][0])return P[P.length-1][1];for(let i=1;i<P.length;i++)if(v<=P[i][0]){const [x0,y0]=P[i-1],[x1,y1]=P[i];const p=y0+(v-x0)/(x1-x0)*(y1-y0);return Math.abs(p)===0.5?p:p}}
  const m=MK[k],ty=TYPICAL[k],rf=ty?{r:ty.r}:refFor(c,k);if(!rf||v==null)return null;
  const lo=Math.min(...rf.r),hi=Math.max(...rf.r),w=(hi-lo)||Math.abs(hi)*0.1||1,tol=Math.abs(v)*(MC[k]||5)/100;
  const b=m.lb?-v:v,bl=m.lb?-hi:lo,bh=m.lb?-lo:hi;let p;
@@ -1740,7 +1750,7 @@ function profileSection(c){
    const f=series(c,m).find(t=>rep(t,m)!=null),was=f&&f!==x.t?testPos(c,k,rep(f,m)):null;
    if(p!=null)groups.add(TYPICAL[k]?TYPICAL[k].pop:(REF_META[k]?REF_META[k].pop.split(',')[0]+(REF_META[k].type.startsWith('target')?' (target band)':''):'Reference range'));
    const caut=x.q.some(q=>q.state==='caution');
-   tests.push({l:TC[k]?TC[k].name:m.l,val:valTxt(k,x.v),p:caut?null:p,pv:p,was,lab:p==null?'Compared with your own results':(caut?plab(p)+' · interpret cautiously (see testing notes)':plab(p)+(/lower edge/.test(x.st.t)?', lower edge':/upper edge/.test(x.st.t)?', upper edge':''))+` (${bandTxt(c,k)})`})});
+   tests.push({l:TC[k]?TC[k].name:m.l,val:valTxt(k,x.v),p:caut?null:p,pv:p,was,lab:p==null?'Compared with your own results':(caut?plab(p)+' · interpret cautiously (see testing notes)':plab(p)+(/lower edge/.test(x.st.t)?', lower edge':/upper edge/.test(x.st.t)?', upper edge':''))+` (${bandTxt(c,k)}${refDesc(k,x.v)?' · '+refDesc(k,x.v):''})`})});
   const sc=tests.filter(t=>t.p!=null);
   if(!sc.length)return `<div class="scg pg nt"><div class="sct"><span>${d.n}</span><b class="plab0">Not tested this block</b></div><div class="pbody"><p class="pse mut">No reliable test in this domain this block, so it is not labelled.</p></div></div>`;
   const med=median(sc.map(t=>t.p)),lab=plab(med),lows=sc.filter(t=>t.p<-0.5),highs=sc.filter(t=>t.p>0.5);
@@ -2140,7 +2150,7 @@ function powerSection(c){
    def:clin?'Drop jump: fast SSC under 250 ms contact (Flanagan & Comyns 2008). RSI = jump height (m) ÷ contact time (s).':'You dropped from a box and jumped again as quickly and as high as you could. RSI compares jump height with time on the ground.',
    vis:(djh!=null?hbars([['Height back up',djh,'cm','f-dark',1]]):'')+`<div class="hbl" style="margin-top:12px"><span>Time on the ground</span><b>${fmt(ct)} <small>ms</small></b></div>`+gauge(ct,{lo:400,hi:120,band:[250,120],ends:['Long contact','Short contact'],bandL:'Fast: < 250 ms'}),
    rname:'Drop jump RSI',rv:fmt(rsi,2),chip:st,rvis:rf?gauge(rsi,{lo:Math.min(rf.r[0]*.6,rsi*.9),hi:Math.max(rf.r[1]*1.3,rsi*1.1),band:rf.r,ends:['Lower','Higher'],bandL:`${fmt(rf.r[0],1)}–${fmt(rf.r[1],1)}`}):'',
-   read:(clin?`Contact ${fmt(ct)} ms: ${ct<250?'fast':'slow'} SSC. RSI ${fmt(rsi,2)}${rf?`, reference ${fmt(rf.r[0],1)}–${fmt(rf.r[1],1)} (McMahon 2021)`:''}.${lt('dri')!=null?` DRI ${fmt(lt('dri'),2)} (${DRI_TIERS[driTier(lt('dri'))].n}).`:''}`:`A good RSI comes from jumping high while spending little time on the ground: ${rf?`in professional football, drop-jump RSI usually sits around ${fmt(rf.r[0],1)}–${fmt(rf.r[1],1)}. Yours is ${fmt(rsi,2)}, ${stPhrase(rs)}.`:`yours is ${fmt(rsi,2)}.`} ${ct<250?`Your contact time (${fmt(ct)} ms) is already short, so jump height off the box is where your RSI can grow.`:`Your contact time (${fmt(ct)} ms) is on the longer side, so both a quicker contact and more height off the box would lift your RSI.`} We read it over repeated tests, as technique and drop height affect it.`)+dropRead(c,clin)}))} else missing.push('drop jump with contact time');
+   read:(clin?`Contact ${fmt(ct)} ms: ${ct<250?'fast':'slow'} SSC. RSI ${fmt(rsi,2)}${rf?`, reference ${fmt(rf.r[0],1)}–${fmt(rf.r[1],1)} (McMahon 2021)`:''}.${lt('dri')!=null?` DRI ${fmt(lt('dri'),2)} (${DRI_TIERS[driTier(lt('dri'))].n}).`:''}`:`A good RSI comes from jumping high while spending little time on the ground. On Flanagan's drop-jump scale, under 1.5 is low, 1.5–2.0 moderate, 2.0–2.5 well established, 2.5–3.0 high and above 3.0 world class. Yours is ${fmt(rsi,2)}: ${rsiTier(rsi).toLowerCase()}. ${ct<250?`Your contact time (${fmt(ct)} ms) is already short, so jump height off the box is where your RSI can grow.`:`Your contact time (${fmt(ct)} ms) is on the longer side, so both a quicker contact and more height off the box would lift your RSI.`} We read it over repeated tests, as technique and drop height affect it.`)+dropRead(c,clin)}))} else missing.push('drop jump with contact time');
  if(!P.length)return `<section class="sec"><div class="eb">Power profile</div><h2 class="h2">How ${esc(who)} produces power</h2><p class="lead">Test IMTP, squat jump, CMJ (with force) and a drop jump to build the power profile.</p></section>`;
  const ew=null,fw=dsi==null?null:'DSI '+fmt(dsi,2),rw=rsi==null?null:'RSI '+fmt(rsi,2)+' · '+refStatus(c,'dj_rsi',rsi).t.replace(' reference range',' range');
  return `<section class="sec"><div class="eb">Power profile</div><h2 class="h2">How ${esc(who)} produces power</h2>
