@@ -855,6 +855,10 @@ table.at.th td{font-size:12.5px}
 .pscale{padding:0 0 0 164px!important}
 @media(max-width:640px){.sc.prof .scg.pg{grid-template-columns:1fr}.pscale{padding:0!important}}
 @media print{.sc.prof .scg.pg{grid-template-columns:120px minmax(0,1fr);gap:10px}.pscale{padding-left:130px!important}.scg.pg .sct b.plab0{font-size:13px}}
+.qpk{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);float:right;cursor:pointer}
+.qcard.qon{outline:2px solid #4F74DB;outline-offset:-2px}
+@media print{.qcard.qnp,.qsec.qnone{display:none!important} .qsec .qgrid{grid-template-columns:1fr 1fr}}
+@media print{.qcard.qon{outline:0}}
 
 </style>
 <table class="ptab" role="presentation"><thead><tr><td><div class="prh"><img class="plogo" src="data:image/png;base64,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" alt="FootballFit"><span id="phdTxt"></span></div></td></tr></thead>
@@ -913,7 +917,7 @@ table.at.th td{font-size:12.5px}
 <tfoot><tr><td><div class="pft"></div></td></tr></tfoot></table>
 
 <script>
-const BUILD='Build 86 · 3 Dec 2026';
+const BUILD='Build 87 · 3 Dec 2026';
 const LOGO=document.getElementById('ffLogo').getAttribute('src');
 /* ---------- test battery (FootballFit Results tab) ---------- */
 const M=[
@@ -1061,7 +1065,7 @@ const NORM_SETS={pro:{label:'reference range',short:'Pro'}};
 
 /* ---------- storage ---------- */
 const KEY='ff-dash-v2';
-let S={summary:{},refs:{},cloud:true,cq:{x:'imtp',y:'cmj'},qref:'ref',mode:'clin',printClin:false,printMP:false,mpRef:'study',examples:true};
+let S={summary:{},refs:{},cloud:true,cq:{x:'imtp',y:'cmj'},qref:'ref',qprint:[],mode:'clin',printClin:false,printMP:false,mpRef:'study',examples:true};
 function load(){try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 load();
@@ -1904,11 +1908,13 @@ function quadSection(c){
  const n=Math.max(0,...cards.map(x=>x.r?x.r.n:0)),who=firstName(c);
  const modeTxt=S.qref==='roster'?`Dividers sit at the roster median for each test; the shaded box is the middle 50% of your athletes.`:`Dividers sit at the middle of the ${NORM_SETS.pro.label}; the shaded box is that range on both tests.`;
  const capOf=r=>r.mode==='roster-fallback'?'No reference range for one of these tests, so the dividers use the roster.':r.mode==='ref'&&S.qref==='roster'?'Fewer than two athletes have both tests, so the dividers use the reference range.':'';
- return `<section class="sec"><div class="eb">Quadrants</div><h2 class="h2">Where ${esc(who)} sits on two qualities at once</h2>
+ const qp=(S.qprint||[]).filter(id=>cards.some(x=>x.q.id===id&&x.r));
+ return `<section class="sec qsec${qp.length?'':' qnone'}"><div class="eb">Quadrants</div><h2 class="h2">Where ${esc(who)} sits on two qualities at once</h2>
   <p class="lead">${modeTxt} Light-blue dots trace ${esc(who)}'s sessions and the black dot is the latest. Grey dots are the other athletes on the roster with both tests, using each one's latest result${S.cloud?'; the shading shows where they cluster':''}. On sprint times the axis is flipped, so faster is always up or right.</p>
   <div class="btns screen"><div class="seg2" role="group" aria-label="Compare against"><button type="button" data-qref="ref" aria-pressed="${S.qref!=='roster'}">Reference range</button><button type="button" data-qref="roster" aria-pressed="${S.qref==='roster'}">My roster</button></div>
-   <label class="msg" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cloudTg" ${S.cloud?'checked':''}> Heat map</label></div>
-  <div class="qgrid">${cards.map(({q,r})=>`<div class="qcard"><div class="eb">${esc(q.s)}</div><h3>${esc(q.t)}</h3>
+   <label class="msg" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cloudTg" ${S.cloud?'checked':''}> Heat map</label>
+   <span class="msg">Tick up to two charts to include in the PDF${qp.length?` (${qp.length} selected)`:'; none selected, so this section is left out of the PDF'}.</span></div>
+  <div class="qgrid">${cards.map(({q,r})=>`<div class="qcard${qp.includes(q.id)?' qon':' qnp'}">${r?`<label class="qpk screen"><input type="checkbox" data-qp="${q.id}" ${qp.includes(q.id)?'checked':''}> Include in PDF</label>`:''}<div class="eb">${esc(q.s)}</div><h3>${esc(q.t)}</h3>
    ${q.id==='custom'?`<div class="qsel screen"><select id="cqX" aria-label="Horizontal axis">${opts(S.cq.x)}</select><select id="cqY" aria-label="Vertical axis">${opts(S.cq.y)}</select></div>`:''}
    ${r?r.svg:`<p class="msg" style="padding:30px 0">${esc(who)} has no results for one of these tests.</p>`}
    ${r?`<p class="cap">Compared with ${r.n} other athlete${r.n===1?'':'s'}.${r.mixed?' The two tests were done on different days.':''} ${capOf(r)}</p>`:''}</div>`).join('')}</div></section>`;
@@ -2755,6 +2761,7 @@ function renderClient(){
   if([...c.tests].some(t=>t.v.cmj_ecc_dur!=null&&t.v.cmj_con_dur!=null))h+=jumpSection(c);
   h+=aerobicSection(c);
   h+=runsSection(c);
+  h+=quadSection(c);
   if(tested.length){h+=testBattery(c);h+=buildingSection(c,tested)}
   h+=athPart(c,['How this may influence training','Testing notes','Next testing']);
   if(!runsSection(c))h+=motorSection(c);
@@ -2769,7 +2776,7 @@ function renderClient(){
   const rp=runPattern(c,true);if(rp)h+=`<section class="sec"><div class="eb">Running pattern</div><h2 class="h2">Acceleration and top-speed running pattern</h2>${rp}</section>`;
   const sb=symBlock(c,true);if(sb)h+=`<section class="sec"><div class="eb">Left vs right</div><h2 class="h2">Side-to-side differences</h2>${sb}</section>`;
   h+=motorSection(c);
-  const q=quadSection(c);if(q)h+=more('Two-variable profiles','Quadrant charts',q.replace('class="sec"','class="sec inmore"'),true);
+  const q=quadSection(c);if(q){let w=more('Two-variable profiles','Quadrant charts',q.replace('class="sec qsec','class="sec inmore qsec'),true);if(/qnone/.test(q))w=w.replace('<details class="more','<details class="more noprint');h+=w}
   if(c.tests.length)h+=more('Test history','Every test, every date',testHistory(c),true);
   const rs=refSourcesTable(c);if(rs)h+=more('Reference sources','Population, device and type for each range',rs,false);
   if(tested.length){h+=(testBattery(c)+buildingSection(c,tested)).replace(/<section class="/g,'<section class="noprint ')}
@@ -2789,6 +2796,7 @@ function renderClient(){
  document.body.classList.toggle('printClin',!!S.printClin);document.body.classList.toggle('printMP',!!S.printMP);
  main.querySelectorAll('a.ref').forEach(a=>a.addEventListener('click',()=>{const d=main.querySelector('details.refs');if(d)d.open=true}));
  const ct=document.getElementById('cloudTg');if(ct)ct.addEventListener('change',()=>keepY(()=>{S.cloud=ct.checked;save()}));
+ main.querySelectorAll('[data-qp]').forEach(b=>b.addEventListener('change',()=>keepY(()=>{let a=(S.qprint||[]).filter(x=>x!==b.dataset.qp);if(b.checked){a.push(b.dataset.qp);if(a.length>2)a=a.slice(-2)}S.qprint=a;save()})));
  main.querySelectorAll('[data-qref]').forEach(b=>b.addEventListener('click',()=>keepY(()=>{S.qref=b.dataset.qref;save()})));
  main.querySelectorAll('[data-mpref]').forEach(b=>b.addEventListener('click',()=>keepY(()=>{S.mpRef=b.dataset.mpref;save()})));
  ['cqX','cqY'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>keepY(()=>{S.cq[id==='cqX'?'x':'y']=el.value;save()}))});
